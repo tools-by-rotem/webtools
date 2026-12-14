@@ -27,7 +27,17 @@
     .intro p{margin:0;color:var(--muted);font-size:17px}
     .workspace{display:grid;grid-template-columns:minmax(310px,390px) minmax(0,1fr);gap:22px;align-items:start}
     .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .settings{padding:22px;position:sticky;top:94px}
+    [hidden]{display:none!important}
+    .settings{padding:22px;position:sticky;top:94px;max-height:calc(100vh - 110px);overflow-y:auto}
+    .stepper{display:flex;justify-content:space-between;align-items:flex-start;position:relative;margin:0 0 24px;padding:0 6px}
+    .stepper:before{content:"";position:absolute;top:15px;right:12%;left:12%;height:2px;background:var(--line);z-index:0}
+    .stepper-btn{position:relative;z-index:1;flex:1;background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#98a1b1;font-size:12px;font-weight:700}
+    .stepper-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);font-size:13px;font-weight:800;transition:all .2s}
+    .stepper-btn.done .stepper-dot{background:var(--soft);border-color:#9eb0fa;color:var(--primary)}
+    .stepper-btn.active{color:var(--primary)}
+    .stepper-btn.active .stepper-dot{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 0 0 4px #3157d51f}
+    .wizard-nav{display:flex;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+    .wizard-nav .btn{flex:1}
     .section-heading{display:flex;align-items:center;gap:10px;margin:0 0 17px;font-size:18px;font-weight:750}
     .step{width:28px;height:28px;display:inline-grid;place-items:center;background:var(--soft);color:var(--primary);border-radius:9px;font-size:13px;font-weight:800;flex:none}
     .field{margin-bottom:17px}
@@ -113,9 +123,9 @@
     .footer-section{display:flex;flex-direction:column;gap:12px;align-items:flex-start}.footer-section p{font-weight:750;margin:0;color:#fff}.footer-section ul{list-style:none;padding:0;margin:0}.footer-section li{margin-bottom:7px}.footer-section a{color:#d8dde2;text-decoration:none;font-size:14px}.footer-section a:hover{color:#8fb8ff}
     .social-icons{display:flex;gap:13px}.social-icons img{width:24px;height:24px;object-fit:contain}
     .footer-bottom{text-align:center;border-top:1px solid #4a5153;margin:25px auto 0;padding:17px 20px 0;color:#d8dde2;font-size:13px}
-    @media(max-width:900px){.workspace{grid-template-columns:1fr}.settings{position:static}.preview-panel{min-height:0}.canvas-stage{min-height:360px}}
+    @media(max-width:900px){.workspace{grid-template-columns:1fr}.settings{position:static;max-height:none;overflow:visible}.preview-panel{min-height:0}.canvas-stage{min-height:360px}}
     @media(max-width:600px){.main-content{padding:27px 13px 10px}.header-container{padding:0 14px}.logo img{height:48px}.settings,.preview-panel{padding:16px}.infographic{padding:24px 18px 20px}.canvas-stage{padding:8px;min-height:300px}.chart-box{height:260px}.stat-grid{grid-template-columns:1fr 1fr}.stat-card{padding:12px}.export-actions{flex-direction:column}.export-actions .btn{width:100%}.footer-container{grid-template-columns:1fr;text-align:center}.footer-section{align-items:center}}
-    @media print{body{background:#fff}.main-header,.settings,.preview-top,.export-actions,.embed-panel,.howto,.main-footer{display:none!important}.main-content{padding:0;margin:0;width:100%}.workspace{display:block}.preview-panel{padding:0;border:0;box-shadow:none}.canvas-stage{border:0;background:#fff;padding:0;min-height:0}.infographic{box-shadow:none;max-width:100%}}
+    @media print{body{background:#fff}.main-header,.settings,.preview-top,.export-actions,.embed-panel,.howto,.guide-article,.main-footer{display:none!important}.main-content{padding:0;margin:0;width:100%}.workspace{display:block}.preview-panel{padding:0;border:0;box-shadow:none}.canvas-stage{border:0;background:#fff;padding:0;min-height:0}.infographic{box-shadow:none;max-width:100%}}
   </style>
 </head>
 <body>
@@ -129,6 +139,13 @@
 
     <div class="workspace">
       <aside class="panel settings" aria-label="הגדרות האינפוגרפיקה">
+        <nav class="stepper" id="stepper" aria-label="שלבי יצירת האינפוגרפיקה">
+          <button type="button" class="stepper-btn active" data-goto="1"><span class="stepper-dot">1</span>נתונים</button>
+          <button type="button" class="stepper-btn" data-goto="2"><span class="stepper-dot">2</span>סוג</button>
+          <button type="button" class="stepper-btn" data-goto="3"><span class="stepper-dot">3</span>עיצוב</button>
+        </nav>
+
+        <div class="wizard-step" data-step="1">
         <h2 class="section-heading"><span class="step">1</span> הנתונים שלכם</h2>
         <div class="field">
           <label for="graphicTitle">כותרת האינפוגרפיקה</label>
@@ -154,7 +171,9 @@
           <small>הזינו תווית וערך מספרי בכל שורה. אפשר להשתמש בעברית, באנגלית ובמספרים עשרוניים.</small>
         </div>
 
-        <div class="divider"></div>
+        </div>
+
+        <div class="wizard-step" data-step="2" hidden>
         <h2 class="section-heading"><span class="step">2</span> סוג האינפוגרפיקה</h2>
         <div class="type-grid" id="typeGrid">
           <button type="button" class="type-option active" data-type="bar"><span class="type-icon">▥</span> גרף עמודות</button>
@@ -166,7 +185,9 @@
           <button type="button" class="type-option" data-type="table"><span class="type-icon">▤</span> טבלה מעוצבת</button>
         </div>
 
-        <div class="divider"></div>
+        </div>
+
+        <div class="wizard-step" data-step="3" hidden>
         <h2 class="section-heading"><span class="step">3</span> התאמה אישית</h2>
         <div class="field">
           <span class="field-label">ערכת צבעים</span>
@@ -185,7 +206,13 @@
           <label for="footerText">כיתוב תחתון</label>
           <input id="footerText" type="text" maxlength="100" value="נוצר באמצעות Tools by Rotem">
         </div>
-        <button class="btn btn-primary btn-block" id="updateBtn" type="button">עדכון התצוגה</button>
+        </div>
+
+        <div class="wizard-nav">
+          <button class="btn btn-outline" id="backBtn" type="button" hidden>→ חזור</button>
+          <button class="btn btn-primary" id="nextBtn" type="button">הבא ←</button>
+          <button class="btn btn-primary" id="updateBtn" type="button" hidden>עדכון התצוגה</button>
+        </div>
         <div id="message" class="message" role="status" aria-live="polite"></div>
         <p class="privacy-note"><span aria-hidden="true">🔒</span><span>הנתונים מעובדים בדפדפן שלכם. הם אינם נשלחים לשרת לצורך יצירת הגרף.</span></p>
       </aside>
@@ -216,62 +243,62 @@
             <div class="table-actions"><button class="btn btn-primary btn-small" id="copyEmbedBtn" type="button">העתקת הקוד</button><button class="btn btn-outline btn-small" id="downloadHtmlBtn" type="button">הורדת קובץ HTML</button></div>
           </div>
         </div>
+
+        <article class="guide-article">
+          <h2>איך משתמשים ביוצר הגרפים?</h2>
+          <p>1. הזינו כותרת, כותרת משנה ונתונים בעורך. בכל שורה יש להוסיף תווית וערך מספרי.</p>
+          <p>2. בחרו את סוג התצוגה המתאים: גרף עמודות, גרף אופקי, גרף קווי, גרף עוגה, גרף טבעת, כרטיסי נתונים או טבלה.</p>
+          <p>3. בחרו ערכת צבעים והחליטו אם להציג ערכים, מקרא וכיתוב תחתון.</p>
+          <p>4. הורידו את האינפוגרפיקה כתמונת PNG, הדפיסו אותה או העתיקו קוד HTML להטמעה באתר.</p>
+          <p>הערה: גרפי עוגה וטבעת מתאימים להצגת חלוקה של ערכים חיוביים. גרף קווי מתאים במיוחד להצגת מגמה או שינוי לאורך סדרת תוויות.</p>
+          <h2>איך תרשימים ויזואליים עוזרים להסביר מידע בצורה ברורה יותר?</h2>
+          <p class="article-lead">כשמסבירים רעיון, מציגים נתונים או מנסים לשכנע בנקודה מסוימת, לא תמיד מספיק להסתמך על טקסט. תרשים חזותי שמציג את המידע בצורה מסודרת יכול לעזור לקוראים להבין את המסר במהירות, לזהות קשרים בין נתונים ולהבחין במה שחשוב באמת.</p>
+
+          <p>שילוב נכון של תרשימים בהסברים אינו רק עניין של עיצוב. הוא מאפשר להפוך נתונים מורכבים למידע שקל יותר לקלוט ולזכור. במקום לבקש מהקוראים להשוות בעצמם בין מספרים שמופיעים בפסקאות או ברשימה ארוכה, אפשר להציג את ההבדלים, המגמות והיחסים ביניהם באופן חזותי. התהליך הזה נקרא לעיתים ויזואליזציה של נתונים, והוא שימושי במאמרים, מדריכים, מצגות, דוחות, חומרי לימוד ותוכן שיווקי.</p>
+
+          <h2>למה כדאי לשלב תרשימים בתוך הסברים?</h2>
+          <p>תרשים טוב מחזק את ההסבר במקום להחליף אותו. הוא נותן לקוראים נקודת התייחסות ברורה ומאפשר להם לראות את הרעיון המרכזי, ולא רק לקרוא עליו. לדוגמה, אם מסבירים כיצד השתנו מחירי מוצר לאורך השנה, תרשים מגמה יכול להמחיש את העליות והירידות בצורה ברורה יותר מרשימה של שנים ומחירים.</p>
+          <p>גם כאשר אין הרבה נתונים, הצגה חזותית יכולה להדגיש נקודה חשובה. השוואה בין שתי חלופות, הצגת חלוקה של תקציב או המחשת שלבים בתהליך עשויות להיות ברורות יותר כאשר בוחרים בתרשים שמתאים למטרה. במובן הזה, ויזואליזציה של מידע היא כלי שעוזר לארגן את המסר, להבליט את העיקר ולתת לקוראים דרך נוספת להבין את התוכן.</p>
+
+          <h2>איזה סוג תרשים מתאים לכל סוג הסבר?</h2>
+          <p>אין תרשים אחד שמתאים לכל מצב. הבחירה צריכה להתבסס על השאלה שעליה רוצים לענות: האם משווים בין פריטים, מציגים שינוי לאורך זמן, מתארים חלקים מתוך שלם או מדגישים כמה נתונים מרכזיים? אלה כמה מהאפשרויות הנפוצות:</p>
+
+          <h3>גרף עמודות להשוואה בין קטגוריות</h3>
+          <p>גרף עמודות מתאים כאשר רוצים להשוות בין ערכים של קבוצות או קטגוריות שונות. אפשר להשתמש בו, למשל, כדי להציג מכירות לפי אזור, מספר משתמשים לפי פלטפורמה, הוצאות לפי סעיף או תוצאות של כמה אפשרויות בסקר. ככל שהפערים בין העמודות ברורים יותר, כך קל יותר לזהות מי מוביל ואילו קטגוריות דומות זו לזו.</p>
+          <p>כאשר שמות הקטגוריות ארוכים, גרף עמודות אופקי עשוי להיות נוח יותר לקריאה. כדאי לשמור על סדר הגיוני, כמו מיון מהערך הגבוה לנמוך, אם הסדר הזה תורם להבנת ההשוואה.</p>
+
+          <h3>גרף קווי להצגת שינוי לאורך זמן</h3>
+          <p>כאשר ההסבר עוסק במגמה או בהתפתחות, גרף קווי הוא בדרך כלל בחירה מתאימה. הוא יכול להציג שינוי במספר המכירות מדי חודש, תנועה של מדד לאורך שנים או התקדמות של תהליך לאורך נקודות זמן. הקו מחבר בין המדידות ומקל לזהות עלייה, ירידה, יציבות ונקודות שבהן חל שינוי משמעותי.</p>
+          <p>חשוב שהנקודות יוצגו בסדר כרונולוגי ושמרווחי הזמן יהיו מובנים. אם משווים כמה סדרות נתונים, כדאי להשתמש בצבעים מובחנים ולצמצם את מספר הקווים כדי למנוע עומס.</p>
+
+          <h3>תרשים עוגה או טבעת להצגת חלקים מתוך שלם</h3>
+          <p>תרשים עוגה מתאים להצגת חלוקה של שלם למספר חלקים, כאשר רוצים להמחיש איזה חלק מכלל הנתונים שייך לכל קטגוריה. למשל, אפשר להציג את חלוקת התקציב בין סעיפים, את התפלגות התשובות בסקר או את החלק היחסי של כל מקור תנועה באתר.</p>
+          <p>תרשים כזה יעיל במיוחד כאשר יש מספר קטן יחסית של קטגוריות וההבדלים ביניהן ברורים. כאשר יש הרבה פלחים, ערכים דומים או צורך בהשוואה מדויקת, עדיף לעיתים לבחור בגרף עמודות. תרשים טבעת מציג את אותו עיקרון עם חלל במרכז, ויכול להתאים לעיצוב נקי שבו רוצים להוסיף במרכז נתון מסכם.</p>
+
+          <h3>כרטיסי נתונים להבלטת מספרים מרכזיים</h3>
+          <p>לא כל הסבר זקוק לגרף. כאשר המטרה היא להציג כמה מדדים חשובים, כמו מספר משתמשים, שיעור צמיחה, זמן ממוצע או היקף מכירות, כרטיסי נתונים יכולים להיות פתרון ברור וממוקד. כל כרטיס מציג נתון אחד בצורה בולטת, לצד תווית קצרה שמסבירה מה הוא מייצג.</p>
+          <p>כרטיסים מתאימים במיוחד לפתיחה של דוח או לסיכום של פרק, משום שהם מאפשרים לקוראים לקלוט במהירות את הנתונים המרכזיים לפני שהם ממשיכים להסבר המפורט.</p>
+
+          <h3>טבלה כאשר חשוב להציג ערכים מדויקים</h3>
+          <p>טבלה מתאימה כאשר הקוראים צריכים לבדוק ערכים מדויקים, להשוות פרטים רבים או לאתר נתון מסוים. היא שימושית במיוחד כאשר יש כמה מאפיינים לכל פריט, למשל שם, כמות, מחיר ואחוז שינוי. במקרים כאלה תרשים עשוי להמחיש את התמונה הכללית, אבל הטבלה תאפשר לבדוק את המספרים עצמם.</p>
+          <p>אפשר גם לשלב בין השניים: להציג תרשים שמבליט את המסקנה העיקרית, ומתחתיו טבלה עם הנתונים המלאים למי שרוצה להעמיק.</p>
+
+          <h2>איך ליצור תרשים שמחזק את המסר ולא מסיח ממנו?</h2>
+          <p>לפני שמתחילים בתהליך של יצירת גרף, כדאי לנסח במשפט אחד מה רוצים שהקוראים יבינו ממנו. אם המטרה היא להראות פערים, בוחרים בתרשים שמקל על השוואה. אם רוצים להראות מגמה, מציגים את הנתונים לפי זמן. אם רוצים להציג חלוקה, בוחרים תרשים שממחיש חלקים מתוך שלם.</p>
+          <ul>
+            <li><strong>תנו לתרשים כותרת ברורה:</strong> הכותרת צריכה להסביר מה מוצג, ולא להסתפק בשם כללי כמו "נתונים".</li>
+            <li><strong>הוסיפו הקשר:</strong> ציינו תקופת זמן, יחידות מדידה או מקור נתונים כאשר הם נחוצים להבנת המספרים.</li>
+            <li><strong>הימנעו מעומס:</strong> יותר מדי צבעים, תוויות וקישוטים עלולים להקשות על הקריאה. הדגישו רק את מה שמשרת את ההסבר.</li>
+            <li><strong>השתמשו בצבעים בעקביות:</strong> אם צבע מסוים מייצג קטגוריה אחת, שמרו על אותה משמעות לאורך כל המסמך.</li>
+            <li><strong>אל תסתמכו על צבע בלבד:</strong> הוסיפו שמות, ערכים או סימונים כדי שהמידע יהיה מובן גם למי שמתקשה להבחין בין צבעים.</li>
+            <li><strong>שמרו על קנה מידה הוגן:</strong> בצירי גרפים, ובמיוחד בגרפי עמודות, התחילו בדרך כלל מאפס כדי לא ליצור רושם מוגזם לגבי גודל הפערים.</li>
+            <li><strong>הציגו את המקור:</strong> כאשר הנתונים מבוססים על מחקר, סקר או מקור חיצוני, ציינו מאיפה הגיעו ומתי נאספו.</li>
+          </ul>
+          <h2>להפוך נתונים להסבר שאפשר להבין במבט אחד</h2>
+          <p>שילוב תרשימים במאמרים, מדריכים ומצגות יכול להפוך הסבר ארוך לנגיש וממוקד יותר, בתנאי שבוחרים את סוג התרשים לפי המידע שרוצים להציג. גרף עמודות מסייע להשוות בין קטגוריות, גרף קווי מציג מגמות, תרשים עוגה ממחיש חלוקה, כרטיסים מדגישים מדדים וטבלה מאפשרת לבדוק פרטים מדויקים.</p>
+        </article>
       </section>
     </div>
-	  
-    <article class="guide-article">
-		<h2>איך משתמשים ביוצר הגרפים?</h2>
-      <p>1. הזינו כותרת, כותרת משנה ונתונים בעורך. בכל שורה יש להוסיף תווית וערך מספרי.</p>
-      <p>2. בחרו את סוג התצוגה המתאים: גרף עמודות, גרף אופקי, גרף קווי, גרף עוגה, גרף טבעת, כרטיסי נתונים או טבלה.</p>
-      <p>3. בחרו ערכת צבעים והחליטו אם להציג ערכים, מקרא וכיתוב תחתון.</p>
-      <p>4. הורידו את האינפוגרפיקה כתמונת PNG, הדפיסו אותה או העתיקו קוד HTML להטמעה באתר.</p>
-      <p>הערה: גרפי עוגה וטבעת מתאימים להצגת חלוקה של ערכים חיוביים. גרף קווי מתאים במיוחד להצגת מגמה או שינוי לאורך סדרת תוויות.</p>
-      <h2>איך תרשימים ויזואליים עוזרים להסביר מידע בצורה ברורה יותר?</h2>
-      <p class="article-lead">כשמסבירים רעיון, מציגים נתונים או מנסים לשכנע בנקודה מסוימת, לא תמיד מספיק להסתמך על טקסט. תרשים חזותי שמציג את המידע בצורה מסודרת יכול לעזור לקוראים להבין את המסר במהירות, לזהות קשרים בין נתונים ולהבחין במה שחשוב באמת.</p>
-
-      <p>שילוב נכון של תרשימים בהסברים אינו רק עניין של עיצוב. הוא מאפשר להפוך נתונים מורכבים למידע שקל יותר לקלוט ולזכור. במקום לבקש מהקוראים להשוות בעצמם בין מספרים שמופיעים בפסקאות או ברשימה ארוכה, אפשר להציג את ההבדלים, המגמות והיחסים ביניהם באופן חזותי. התהליך הזה נקרא לעיתים ויזואליזציה של נתונים, והוא שימושי במאמרים, מדריכים, מצגות, דוחות, חומרי לימוד ותוכן שיווקי.</p>
-
-      <h2>למה כדאי לשלב תרשימים בתוך הסברים?</h2>
-      <p>תרשים טוב מחזק את ההסבר במקום להחליף אותו. הוא נותן לקוראים נקודת התייחסות ברורה ומאפשר להם לראות את הרעיון המרכזי, ולא רק לקרוא עליו. לדוגמה, אם מסבירים כיצד השתנו מחירי מוצר לאורך השנה, תרשים מגמה יכול להמחיש את העליות והירידות בצורה ברורה יותר מרשימה של שנים ומחירים.</p>
-      <p>גם כאשר אין הרבה נתונים, הצגה חזותית יכולה להדגיש נקודה חשובה. השוואה בין שתי חלופות, הצגת חלוקה של תקציב או המחשת שלבים בתהליך עשויות להיות ברורות יותר כאשר בוחרים בתרשים שמתאים למטרה. במובן הזה, ויזואליזציה של מידע היא כלי שעוזר לארגן את המסר, להבליט את העיקר ולתת לקוראים דרך נוספת להבין את התוכן.</p>
-
-      <h2>איזה סוג תרשים מתאים לכל סוג הסבר?</h2>
-      <p>אין תרשים אחד שמתאים לכל מצב. הבחירה צריכה להתבסס על השאלה שעליה רוצים לענות: האם משווים בין פריטים, מציגים שינוי לאורך זמן, מתארים חלקים מתוך שלם או מדגישים כמה נתונים מרכזיים? אלה כמה מהאפשרויות הנפוצות:</p>
-
-      <h3>גרף עמודות להשוואה בין קטגוריות</h3>
-      <p>גרף עמודות מתאים כאשר רוצים להשוות בין ערכים של קבוצות או קטגוריות שונות. אפשר להשתמש בו, למשל, כדי להציג מכירות לפי אזור, מספר משתמשים לפי פלטפורמה, הוצאות לפי סעיף או תוצאות של כמה אפשרויות בסקר. ככל שהפערים בין העמודות ברורים יותר, כך קל יותר לזהות מי מוביל ואילו קטגוריות דומות זו לזו.</p>
-      <p>כאשר שמות הקטגוריות ארוכים, גרף עמודות אופקי עשוי להיות נוח יותר לקריאה. כדאי לשמור על סדר הגיוני, כמו מיון מהערך הגבוה לנמוך, אם הסדר הזה תורם להבנת ההשוואה.</p>
-
-      <h3>גרף קווי להצגת שינוי לאורך זמן</h3>
-      <p>כאשר ההסבר עוסק במגמה או בהתפתחות, גרף קווי הוא בדרך כלל בחירה מתאימה. הוא יכול להציג שינוי במספר המכירות מדי חודש, תנועה של מדד לאורך שנים או התקדמות של תהליך לאורך נקודות זמן. הקו מחבר בין המדידות ומקל לזהות עלייה, ירידה, יציבות ונקודות שבהן חל שינוי משמעותי.</p>
-      <p>חשוב שהנקודות יוצגו בסדר כרונולוגי ושמרווחי הזמן יהיו מובנים. אם משווים כמה סדרות נתונים, כדאי להשתמש בצבעים מובחנים ולצמצם את מספר הקווים כדי למנוע עומס.</p>
-
-      <h3>תרשים עוגה או טבעת להצגת חלקים מתוך שלם</h3>
-      <p>תרשים עוגה מתאים להצגת חלוקה של שלם למספר חלקים, כאשר רוצים להמחיש איזה חלק מכלל הנתונים שייך לכל קטגוריה. למשל, אפשר להציג את חלוקת התקציב בין סעיפים, את התפלגות התשובות בסקר או את החלק היחסי של כל מקור תנועה באתר.</p>
-      <p>תרשים כזה יעיל במיוחד כאשר יש מספר קטן יחסית של קטגוריות וההבדלים ביניהן ברורים. כאשר יש הרבה פלחים, ערכים דומים או צורך בהשוואה מדויקת, עדיף לעיתים לבחור בגרף עמודות. תרשים טבעת מציג את אותו עיקרון עם חלל במרכז, ויכול להתאים לעיצוב נקי שבו רוצים להוסיף במרכז נתון מסכם.</p>
-
-      <h3>כרטיסי נתונים להבלטת מספרים מרכזיים</h3>
-      <p>לא כל הסבר זקוק לגרף. כאשר המטרה היא להציג כמה מדדים חשובים, כמו מספר משתמשים, שיעור צמיחה, זמן ממוצע או היקף מכירות, כרטיסי נתונים יכולים להיות פתרון ברור וממוקד. כל כרטיס מציג נתון אחד בצורה בולטת, לצד תווית קצרה שמסבירה מה הוא מייצג.</p>
-      <p>כרטיסים מתאימים במיוחד לפתיחה של דוח או לסיכום של פרק, משום שהם מאפשרים לקוראים לקלוט במהירות את הנתונים המרכזיים לפני שהם ממשיכים להסבר המפורט.</p>
-
-      <h3>טבלה כאשר חשוב להציג ערכים מדויקים</h3>
-      <p>טבלה מתאימה כאשר הקוראים צריכים לבדוק ערכים מדויקים, להשוות פרטים רבים או לאתר נתון מסוים. היא שימושית במיוחד כאשר יש כמה מאפיינים לכל פריט, למשל שם, כמות, מחיר ואחוז שינוי. במקרים כאלה תרשים עשוי להמחיש את התמונה הכללית, אבל הטבלה תאפשר לבדוק את המספרים עצמם.</p>
-      <p>אפשר גם לשלב בין השניים: להציג תרשים שמבליט את המסקנה העיקרית, ומתחתיו טבלה עם הנתונים המלאים למי שרוצה להעמיק.</p>
-
-      <h2>איך ליצור תרשים שמחזק את המסר ולא מסיח ממנו?</h2>
-      <p>לפני שמתחילים בתהליך של יצירת גרף, כדאי לנסח במשפט אחד מה רוצים שהקוראים יבינו ממנו. אם המטרה היא להראות פערים, בוחרים בתרשים שמקל על השוואה. אם רוצים להראות מגמה, מציגים את הנתונים לפי זמן. אם רוצים להציג חלוקה, בוחרים תרשים שממחיש חלקים מתוך שלם.</p>
-      <ul>
-        <li><strong>תנו לתרשים כותרת ברורה:</strong> הכותרת צריכה להסביר מה מוצג, ולא להסתפק בשם כללי כמו "נתונים".</li>
-        <li><strong>הוסיפו הקשר:</strong> ציינו תקופת זמן, יחידות מדידה או מקור נתונים כאשר הם נחוצים להבנת המספרים.</li>
-        <li><strong>הימנעו מעומס:</strong> יותר מדי צבעים, תוויות וקישוטים עלולים להקשות על הקריאה. הדגישו רק את מה שמשרת את ההסבר.</li>
-        <li><strong>השתמשו בצבעים בעקביות:</strong> אם צבע מסוים מייצג קטגוריה אחת, שמרו על אותה משמעות לאורך כל המסמך.</li>
-        <li><strong>אל תסתמכו על צבע בלבד:</strong> הוסיפו שמות, ערכים או סימונים כדי שהמידע יהיה מובן גם למי שמתקשה להבחין בין צבעים.</li>
-        <li><strong>שמרו על קנה מידה הוגן:</strong> בצירי גרפים, ובמיוחד בגרפי עמודות, התחילו בדרך כלל מאפס כדי לא ליצור רושם מוגזם לגבי גודל הפערים.</li>
-        <li><strong>הציגו את המקור:</strong> כאשר הנתונים מבוססים על מחקר, סקר או מקור חיצוני, ציינו מאיפה הגיעו ומתי נאספו.</li>
-      </ul>
-      <h2>להפוך נתונים להסבר שאפשר להבין במבט אחד</h2>
-      <p>שילוב תרשימים במאמרים, מדריכים ומצגות יכול להפוך הסבר ארוך לנגיש וממוקד יותר, בתנאי שבוחרים את סוג התרשים לפי המידע שרוצים להציג. גרף עמודות מסייע להשוות בין קטגוריות, גרף קווי מציג מגמות, תרשים עוגה ממחיש חלוקה, כרטיסים מדגישים מדדים וטבלה מאפשרת לבדוק פרטים מדויקים.</p>
-    </article>
   </main>
 
   <footer class="main-footer">
@@ -453,6 +480,30 @@
     document.querySelectorAll('.color-choice').forEach(button=>button.addEventListener('click',()=>{state.palette=button.dataset.palette;setActiveButtons();updatePreview();}));
     ['graphicTitle','graphicSubtitle','footerText','showValues','showLegend','showFooter'].forEach(id=>$(id).addEventListener('input',markDirty));
     $('updateBtn').addEventListener('click',updatePreview);
+
+    const TOTAL_STEPS=3;let currentStep=1;
+    function goToStep(n){
+      currentStep=Math.min(Math.max(n,1),TOTAL_STEPS);
+      document.querySelectorAll('.wizard-step').forEach(s=>{s.hidden=Number(s.dataset.step)!==currentStep;});
+      document.querySelectorAll('.stepper-btn').forEach(b=>{
+        const i=Number(b.dataset.goto);
+        b.classList.toggle('active',i===currentStep);
+        b.classList.toggle('done',i<currentStep);
+        if(i===currentStep)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+      });
+      $('backBtn').hidden=currentStep===1;
+      $('nextBtn').hidden=currentStep===TOTAL_STEPS;
+      $('updateBtn').hidden=currentStep!==TOTAL_STEPS;
+      document.querySelector('.settings').scrollTop=0;
+    }
+    function nextStep(){
+      if(currentStep===1&&getRows().length<1){showMessage('יש להזין לפחות שורה אחת עם תווית וערך מספרי.','error');return;}
+      if(!$('previewStatus').textContent.includes('מעודכנת'))updatePreview();
+      goToStep(currentStep+1);
+    }
+    $('nextBtn').addEventListener('click',nextStep);
+    $('backBtn').addEventListener('click',()=>goToStep(currentStep-1));
+    document.querySelectorAll('.stepper-btn').forEach(b=>b.addEventListener('click',()=>goToStep(Number(b.dataset.goto))));
     $('downloadPngBtn').addEventListener('click',downloadPNG);
     $('embedBtn').addEventListener('click',()=>{try{$('embedCode').value=buildEmbedCode();$('embedPanel').classList.add('show');$('embedPanel').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){showMessage(e.message,'error');}});
     $('copyEmbedBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('embedCode').value);showMessage('קוד ההטמעה הועתק.');}catch(e){$('embedCode').focus();$('embedCode').select();document.execCommand('copy');showMessage('קוד ההטמעה הועתק.');}});
