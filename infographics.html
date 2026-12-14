@@ -3,471 +3,463 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מחולל אינפוגרפיקות ותרשימים - לאתרים ומצגות | Tools by Rotem</title>
-    <meta name="description" content="מחולל אינפוגרפיקות ותרשימים אינטואיטיבי ליצירת עיצובים מרהיבים עבור אתרים, מצגות ודוחות. הכלי המושלם להצגת נתונים באופן מקצועי וברור והטמעתם בקלות בעמודי האתר >>>">
+    <title>יצירת גרפים ותרשימים - לאתרים ומצגות | Tools by Rotem</title>
+    <meta name="description" content="יצירת גרפים ותרשימים אינטרקטיביים להפקת עיצובים מרהיבים עבור אתרים, מצגות ודוחות. הכלי המושלם להצגת נתונים באופן מקצועי וברור והטמעתם בקלות בעמודי האתר >>>">
     <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/infographics" />
     <link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background-color: #f5f5f5;
-            color: #333;
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .main-header {
-            background-color: #2d3436;
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 60px;
-            width: auto;
-        }
-
-        .main-content {
-            flex: 1;
-            margin-top: 2rem;
-            padding: 20px;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #2d3436;
-        }
-
-        form {
-            margin: 0 auto 20px;
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            max-width: 500px;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-
-        textarea {
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            margin-bottom: 10px;
-            font-size: 16px;
-            height: 100px;
-            direction: rtl;
-        }
-
-        button {
-            padding: 10px;
-            background-color: #0984e3;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            margin: 5px 0;
-            transition: background-color 0.3s ease;
-        }
-
-        button:hover {
-            background-color: #0060a8;
-        }
-
-        #chartContainer img {
-            max-width: 60%;
-            height: auto;
-            margin: 20px auto;
-            display: block;
-        }
-
-        #tableContainer table {
-            width: 60%;
-            max-width: 800px;
-            margin: 20px auto;
-            border-collapse: collapse;
-        }
-
-        #tableContainer th,
-        #tableContainer td {
-            padding: 10px;
-            border: 1px solid #ddd;
-            text-align: right;
-        }
-
-        #tableContainer th {
-            background-color: #f5f5f5;
-        }
-        
-        #embedCode {
-            margin-top: 20px;
-            display: none;
-            border: 1px solid #ccc;
-            padding: 10px;
-            background: #f9f9f9;
-            border-radius: 5px;
-            overflow-x: auto;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            max-width: 100%;
-            direction: ltr;*/
-        }
-
-        #embedButton, #copyButton {
-            display: none;
-            margin: 10px auto;
-            width: fit-content;
-            align-items: center;
-            
-        }
-
-        .main-footer {
-            background-color: #2d3436;
-            color: white;
-            padding: 3rem 0 1.5rem;
-            margin-top: 4rem;
-        }
-
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .footer-section {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            align-items: flex-start;
-        }
-
-        .footer-section p {
-            color: white;
-            margin-bottom: 1rem;
-	font-weight: bold;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-section a {
-            color: #ddd;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: #0984e3;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-right: -4px;
-        }
-
-        .social-icons img {
-            width: 24px;
-            height: 24px;
-            transition: opacity 0.3s ease;
-            margin-right: -4px;
-        }
-
-        .social-icons a:hover img {
-            opacity: 0.8;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            margin-top: 2rem;
-            padding-top: 1rem;
-            border-top: 1px solid #444;
-        }
-
-        /* Responsive Styles */
-        @media (max-width: 768px) {
-            .header-container {
-                padding: 0 1rem;
-            }
-
-            .logo img {
-                height: 50px;
-            }
-
-            form {
-                width: 90%;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .footer-section {
-                align-items: center;
-            }
-
-            .footer-section ul {
-                text-align: center;
-            }
-        }
-    </style>
-    <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root{--ink:#18212f;--muted:#687386;--line:#e4e8ef;--surface:#fff;--bg:#f5f7fb;--primary:#3157d5;--primary-dark:#2445b4;--soft:#eef2ff;--radius:18px;--shadow:0 12px 35px rgba(25,39,70,.07)}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    html{direction:rtl;scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;text-align:right}
+    button,input,textarea,select{font:inherit;direction:rtl;text-align:right}
+    button{cursor:pointer}
+    .main-header{background:#2d3436;color:#fff;padding:12px 0;position:sticky;top:0;z-index:20;box-shadow:0 3px 15px #10182020}
+    .header-container{max-width:1240px;margin:auto;padding:0 24px;display:flex;justify-content:center;align-items:center}
+    .logo img{height:56px;width:auto;display:block}
+    .main-content{width:min(1240px,100%);margin:0 auto;padding:42px 24px 20px;flex:1}
+    .intro{text-align:center;margin:0 auto 30px;max-width:760px}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;background:#e9edff;color:#304fc1;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px}
+    h1{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 12px;letter-spacing:-.8px}
+    .intro p{margin:0;color:var(--muted);font-size:17px}
+    .workspace{display:grid;grid-template-columns:minmax(310px,390px) minmax(0,1fr);gap:22px;align-items:start}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .settings{padding:22px;position:sticky;top:94px}
+    .section-heading{display:flex;align-items:center;gap:10px;margin:0 0 17px;font-size:18px;font-weight:750}
+    .step{width:28px;height:28px;display:inline-grid;place-items:center;background:var(--soft);color:var(--primary);border-radius:9px;font-size:13px;font-weight:800;flex:none}
+    .field{margin-bottom:17px}
+    .field label,.field-label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+    .field small,.hint{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+    input[type="text"],input[type="number"],textarea,select{width:100%;border:1px solid #d9dfeb;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);outline:none;transition:border .2s,box-shadow .2s}
+    input:focus,textarea:focus,select:focus{border-color:#8197ef;box-shadow:0 0 0 3px #3157d51a}
+    input[type="number"]{direction:ltr;text-align:right}
+    .data-table-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .data-table{width:100%;border-collapse:collapse;table-layout:fixed}
+    .data-table th{background:#f7f8fc;color:#657086;font-size:12px;font-weight:700;padding:9px;text-align:right}
+    .data-table td{padding:6px;border-top:1px solid #edf0f5}
+    .data-table th:first-child{width:44%}.data-table th:nth-child(2){width:42%}.data-table th:last-child{width:14%}
+    .data-table input{padding:8px 9px;border-radius:8px;min-width:0}
+    .row-remove{width:30px;height:34px;border:0;background:transparent;color:#98a1b1;border-radius:7px;font-size:19px;line-height:1}
+    .row-remove:hover{background:#fff0f0;color:#c33}
+    .table-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+    .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;transition:background .2s,transform .2s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dark)}
+    .btn-light{background:#f0f3f8;color:#344054}.btn-light:hover{background:#e5eaf2}
+    .btn-outline{background:#fff;border:1px solid var(--line);color:#344054}.btn-outline:hover{background:#f7f8fc}
+    .btn-danger{background:#fff1f1;color:#b42318}.btn-danger:hover{background:#ffe3e3}
+    .btn-block{width:100%}
+    .btn-small{padding:7px 10px;font-size:13px}
+    .divider{height:1px;background:var(--line);margin:21px 0}
+    .type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .type-option{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 8px;color:#475467;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;text-align:right}
+    .type-option .type-icon{width:27px;height:27px;display:grid;place-items:center;background:#f2f4f8;border-radius:8px;font-size:16px}
+    .type-option.active{border-color:#7188e8;background:#f4f6ff;color:#2848bc;box-shadow:0 0 0 2px #3157d510}
+    .type-option.active .type-icon{background:#e3e9ff}
+    .color-options{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .color-choice{width:31px;height:31px;border-radius:50%;border:3px solid #fff;outline:1px solid #d6dce7;padding:0}
+    .color-choice.active{outline:2px solid #253f9c;outline-offset:2px}
+    .check-row{display:flex;align-items:center;gap:9px;font-size:13px;color:#475467;margin:9px 0}
+    .check-row input{width:16px;height:16px;accent-color:var(--primary)}
+    .preview-column{min-width:0}
+    .preview-panel{padding:22px;min-height:540px}
+    .preview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+    .preview-top h2{font-size:19px;margin:0}
+    .preview-status{font-size:12px;color:#667085;background:#f2f4f7;padding:5px 10px;border-radius:999px}
+    .canvas-stage{background:#eef1f6;border:1px dashed #d5dbe6;border-radius:15px;padding:18px;min-height:430px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}
+    .infographic{background:#fff;width:100%;max-width:760px;min-height:400px;padding:34px 38px 26px;border-radius:5px;box-shadow:0 8px 30px #1b2a4414;color:#18212f;overflow:hidden}
+    .graphic-kicker{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#788397;margin-bottom:8px}
+    .graphic-title{font-size:clamp(22px,3vw,31px);line-height:1.25;font-weight:800;margin:0 0 7px;overflow-wrap:anywhere}
+    .graphic-subtitle{font-size:14px;color:#697586;margin:0 0 22px;overflow-wrap:anywhere}
+    .chart-box{position:relative;width:100%;height:310px;direction:ltr}
+    .chart-box canvas{width:100%!important;height:100%!important}
+    .graphic-footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #edf0f4;margin-top:17px;padding-top:12px;color:#8a94a6;font-size:10px}
+    .stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .stat-card{border:1px solid #e9edf3;border-radius:13px;padding:17px;min-width:0;position:relative;overflow:hidden}
+    .stat-card:before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--card-color)}
+    .stat-label{font-size:13px;color:#697586;margin-bottom:8px;overflow-wrap:anywhere}
+    .stat-value{font-size:clamp(24px,4vw,34px);font-weight:850;letter-spacing:-.8px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+    .table-preview{width:100%;border-collapse:collapse;font-size:14px}
+    .table-preview th,.table-preview td{padding:12px 13px;text-align:right;border-bottom:1px solid #e9edf3}
+    .table-preview th{background:#f6f8fb;font-size:12px;color:#667085}
+    .table-preview tbody tr:nth-child(even){background:#fafbfc}
+    .export-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+    .export-actions .btn{flex:1;min-width:150px}
+    .embed-panel{display:none;margin-top:15px;padding:17px;border:1px solid var(--line);border-radius:13px;background:#fbfcfe}
+    .embed-panel.show{display:block}
+    .embed-panel h3{font-size:15px;margin:0 0 8px}
+    .embed-panel textarea{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;min-height:150px;resize:vertical;white-space:pre}
+    .message{display:none;margin-top:12px;padding:10px 12px;border-radius:9px;font-size:13px}
+    .message.show{display:block}.message.error{background:#fff1f0;color:#b42318}.message.success{background:#ecfdf3;color:#027a48}
+    .privacy-note{font-size:12px;color:#778196;margin-top:15px;display:flex;gap:7px;align-items:flex-start}
+    .howto{margin:35px 0 0;padding:25px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+    .howto h2{font-size:20px;margin:0 0 13px}.howto p{color:var(--muted);margin:0 0 10px}
+    .guide-article{margin:22px 0 0;padding:clamp(22px,4vw,38px);background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .guide-article h2{font-size:clamp(23px,3vw,30px);line-height:1.3;margin:0 0 16px;letter-spacing:-.35px}
+    .guide-article h3{font-size:19px;line-height:1.4;margin:28px 0 9px;color:#25324a}
+    .guide-article p{margin:0 0 14px;color:#536075;line-height:1.85}
+    .guide-article ul{margin:0 0 17px;padding:0 22px 0 0;color:#536075;line-height:1.85}
+    .guide-article li{padding-right:3px;margin-bottom:5px}
+    .guide-article strong{color:#25324a}
+    .guide-article .article-lead{font-size:17px;color:#46536a}
+    .guide-article .article-tip{margin:20px 0;padding:17px 19px;border-right:4px solid var(--primary);background:#f4f6ff;border-radius:10px;color:#43516b;line-height:1.8}
+    .guide-article .article-tip strong{display:block;margin-bottom:4px}
+    .guide-article .article-ending{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+    .main-footer{background:#2d3436;color:#fff;padding:3rem 0 1.5rem;margin-top:55px}
+    .footer-container{max-width:1200px;margin:auto;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2rem}
+    .footer-section{display:flex;flex-direction:column;gap:12px;align-items:flex-start}.footer-section p{font-weight:750;margin:0;color:#fff}.footer-section ul{list-style:none;padding:0;margin:0}.footer-section li{margin-bottom:7px}.footer-section a{color:#d8dde2;text-decoration:none;font-size:14px}.footer-section a:hover{color:#8fb8ff}
+    .social-icons{display:flex;gap:13px}.social-icons img{width:24px;height:24px;object-fit:contain}
+    .footer-bottom{text-align:center;border-top:1px solid #4a5153;margin:25px auto 0;padding:17px 20px 0;color:#d8dde2;font-size:13px}
+    @media(max-width:900px){.workspace{grid-template-columns:1fr}.settings{position:static}.preview-panel{min-height:0}.canvas-stage{min-height:360px}}
+    @media(max-width:600px){.main-content{padding:27px 13px 10px}.header-container{padding:0 14px}.logo img{height:48px}.settings,.preview-panel{padding:16px}.infographic{padding:24px 18px 20px}.canvas-stage{padding:8px;min-height:300px}.chart-box{height:260px}.stat-grid{grid-template-columns:1fr 1fr}.stat-card{padding:12px}.export-actions{flex-direction:column}.export-actions .btn{width:100%}.footer-container{grid-template-columns:1fr;text-align:center}.footer-section{align-items:center}}
+    @media print{body{background:#fff}.main-header,.settings,.preview-top,.export-actions,.embed-panel,.howto,.main-footer{display:none!important}.main-content{padding:0;margin:0;width:100%}.workspace{display:block}.preview-panel{padding:0;border:0;box-shadow:none}.canvas-stage{border:0;background:#fff;padding:0;min-height:0}.infographic{box-shadow:none;max-width:100%}}
+  </style>
 </head>
 <body>
-    <header class="main-header">
-        <div class="header-container">
-            <a href="https://tools-by-rotem.github.io/webtools/" class="logo">
-                <img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו">
-            </a>
+  <header class="main-header"><div class="header-container"><a href="https://tools-by-rotem.github.io/webtools/" class="logo"><img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו"></a></div></header>
+
+  <main class="main-content">
+    <section class="intro">
+      <h1>יצירת גרפים</h1>
+      <p>הפכו נתונים פשוטים לגרפים, טבלאות וכרטיסי מידע מעוצבים בקלות ובמהירות.</p>
+    </section>
+
+    <div class="workspace">
+      <aside class="panel settings" aria-label="הגדרות האינפוגרפיקה">
+        <h2 class="section-heading"><span class="step">1</span> הנתונים שלכם</h2>
+        <div class="field">
+          <label for="graphicTitle">כותרת האינפוגרפיקה</label>
+          <input id="graphicTitle" type="text" maxlength="100" value="השוואת נתונים" placeholder="לדוגמה: השוואת מכירות לפי מדינה">
         </div>
-    </header>
-
-    <main class="main-content">
-        <h1>כלי ליצירת אינפוגרפיקות</h1>
-        <form id="dataForm">
-            <label for="data">הזינו את הנתונים (אחד לשורה)</label>
-            <textarea id="data" required></textarea>
-            <button type="button" onclick="createChart('bar')">עמודות</button>
-            <button type="button" onclick="createChart('pie')">עוגה</button>
-            <button type="button" onclick="createTable()">טבלה</button>
-        </form>
-        
-        <div id="chartContainer"></div>
-        <div id="tableContainer" style="display:none;"></div>
-        
-        <button id="embedButton" type="button" onclick="showEmbedCode()" style="display:none;">הטמעת התוצר</button>
-        <div id="embedCode"></div>
-        <button id="copyButton" type="button" onclick="copyEmbedCode()" style="display:none;">העתקת קוד להטמעה</button>
-    </main>
-
-    <footer class="main-footer">
-        <div class="footer-container">
-            <div class="footer-section">
-                <p>רשתות חברתיות</p>
-                <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/rotem-kanon" target="_blank">
-                        <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
-                    </a>
-                    <a href="https://github.com/tools-by-rotem" target="_blank">
-                        <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub">
-                    </a>
-                    <a href="https://www.tiktok.com/@rotemkanon" target="_blank">
-                        <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="Tiktok">
-                    </a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <p>ניווט באתר</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
-		    		<li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>כמויות חיפושים</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד </a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים </a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>תצוגה מקדימה</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>אופטימיזציה</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>יצירה ועיצוב</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>נגישות</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>שונות</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
-		   		    <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
-		   		    <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג’לים</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
-                </ul>
-            </div>
+        <div class="field">
+          <label for="graphicSubtitle">כותרת משנה <span class="hint" style="display:inline">(לא חובה)</span></label>
+          <input id="graphicSubtitle" type="text" maxlength="160" placeholder="הוסיפו הסבר קצר או תקופת זמן">
         </div>
-        <div class="footer-bottom">
-            <p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p>
-			<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+        <div class="field">
+          <span class="field-label">עריכת תוויות וערכים</span>
+          <div class="data-table-wrap">
+            <table class="data-table" aria-label="עורך נתונים">
+              <thead><tr><th scope="col">תווית</th><th scope="col">ערך</th><th scope="col" aria-label="מחיקה"></th></tr></thead>
+              <tbody id="dataRows"></tbody>
+            </table>
+          </div>
+          <div class="table-actions">
+            <button class="btn btn-light btn-small" id="addRowBtn" type="button">＋ הוספת שורה</button>
+            <button class="btn btn-outline btn-small" id="clearRowsBtn" type="button">ניקוי נתונים</button>
+          </div>
+          <small>הזינו תווית וערך מספרי בכל שורה. אפשר להשתמש בעברית, באנגלית ובמספרים עשרוניים.</small>
         </div>
-    </footer>
-	
-    <script src="https://unpkg.com/compromise"></script>
-    <script>
-        function formatNumber(num) {
-            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        }
 
-        function parseInput(input) {
-            const doc = nlp(input);
-            const quantities = doc.numbers().out('array').map(Number);
-            const labels = doc.nouns().out('array');
-            return { labels, data: quantities };
-        }
+        <div class="divider"></div>
+        <h2 class="section-heading"><span class="step">2</span> סוג האינפוגרפיקה</h2>
+        <div class="type-grid" id="typeGrid">
+          <button type="button" class="type-option active" data-type="bar"><span class="type-icon">▥</span> גרף עמודות</button>
+          <button type="button" class="type-option" data-type="horizontal"><span class="type-icon">☰</span> גרף אופקי</button>
+          <button type="button" class="type-option" data-type="line"><span class="type-icon">⌁</span> גרף קווי</button>
+          <button type="button" class="type-option" data-type="doughnut"><span class="type-icon">◉</span> גרף טבעת</button>
+          <button type="button" class="type-option" data-type="pie"><span class="type-icon">◔</span> גרף עוגה</button>
+          <button type="button" class="type-option" data-type="cards"><span class="type-icon">▦</span> כרטיסי נתונים</button>
+          <button type="button" class="type-option" data-type="table"><span class="type-icon">▤</span> טבלה מעוצבת</button>
+        </div>
 
-        function createChart(type) {
-            const inputData = document.getElementById('data').value;
-            const { labels, data } = parseInput(inputData);
+        <div class="divider"></div>
+        <h2 class="section-heading"><span class="step">3</span> התאמה אישית</h2>
+        <div class="field">
+          <span class="field-label">ערכת צבעים</span>
+          <div class="color-options" id="paletteOptions" aria-label="בחירת ערכת צבעים">
+            <button type="button" class="color-choice active" data-palette="blue" style="background:#3157d5" aria-label="כחול" title="כחול"></button>
+            <button type="button" class="color-choice" data-palette="teal" style="background:#0f8b82" aria-label="טורקיז" title="טורקיז"></button>
+            <button type="button" class="color-choice" data-palette="purple" style="background:#7856c9" aria-label="סגול" title="סגול"></button>
+            <button type="button" class="color-choice" data-palette="orange" style="background:#e47735" aria-label="כתום" title="כתום"></button>
+            <button type="button" class="color-choice" data-palette="mono" style="background:#475569" aria-label="מונוכרומטי" title="מונוכרומטי"></button>
+          </div>
+        </div>
+        <label class="check-row"><input type="checkbox" id="showValues" checked> הצגת ערכים על הגרף</label>
+        <label class="check-row"><input type="checkbox" id="showLegend" checked> הצגת מקרא בגרפי עוגה וטבעת</label>
+        <label class="check-row"><input type="checkbox" id="showFooter" checked> הצגת כיתוב תחתון</label>
+        <div class="field" style="margin-top:14px">
+          <label for="footerText">כיתוב תחתון</label>
+          <input id="footerText" type="text" maxlength="100" value="נוצר באמצעות Tools by Rotem">
+        </div>
+        <button class="btn btn-primary btn-block" id="updateBtn" type="button">עדכון התצוגה</button>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+        <p class="privacy-note"><span aria-hidden="true">🔒</span><span>הנתונים מעובדים בדפדפן שלכם. הם אינם נשלחים לשרת לצורך יצירת הגרף.</span></p>
+      </aside>
 
-            if (labels.length === 0 || data.length === 0) {
-                alert("אנא הזינו נתונים תקינים.");
-                return;
-            }
+      <section class="preview-column">
+        <div class="panel preview-panel">
+          <div class="preview-top"><h2>תצוגה מקדימה</h2><span class="preview-status" id="previewStatus">התצוגה מעודכנת</span></div>
+          <div class="canvas-stage">
+            <article class="infographic" id="infographic" aria-label="תצוגה מקדימה של האינפוגרפיקה">
+              <div class="graphic-kicker">DATA OVERVIEW</div>
+              <h2 class="graphic-title" id="previewTitle">השוואת נתונים</h2>
+              <p class="graphic-subtitle" id="previewSubtitle" hidden></p>
+              <div id="visualContent">
+                <div class="chart-box"><canvas id="dataChart" role="img" aria-label="גרף השוואת נתונים"></canvas></div>
+              </div>
+              <div class="graphic-footer" id="graphicFooter"><span id="footerPreview">נוצר באמצעות Tools by Rotem</span><span>TOOLS BY ROTEM</span></div>
+            </article>
+          </div>
+          <div class="export-actions">
+            <button class="btn btn-primary" id="downloadPngBtn" type="button">↓ הורדת PNG</button>
+            <button class="btn btn-outline" id="embedBtn" type="button">{ } קוד HTML להטמעה</button>
+            <button class="btn btn-light" id="printBtn" type="button">הדפסה / שמירה כ-PDF</button>
+          </div>
+          <div class="embed-panel" id="embedPanel">
+            <h3>קוד HTML להטמעה</h3>
+            <p class="hint">הקוד כולל את הנתונים והעיצוב. בגרפים נעשה שימוש בספריית Chart.js דרך CDN.</p>
+            <textarea id="embedCode" readonly spellcheck="false" aria-label="קוד HTML להטמעה"></textarea>
+            <div class="table-actions"><button class="btn btn-primary btn-small" id="copyEmbedBtn" type="button">העתקת הקוד</button><button class="btn btn-outline btn-small" id="downloadHtmlBtn" type="button">הורדת קובץ HTML</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+	  
+    <article class="guide-article">
+		<h2>איך משתמשים ביוצר הגרפים?</h2>
+      <p>1. הזינו כותרת, כותרת משנה ונתונים בעורך. בכל שורה יש להוסיף תווית וערך מספרי.</p>
+      <p>2. בחרו את סוג התצוגה המתאים: גרף עמודות, גרף אופקי, גרף קווי, גרף עוגה, גרף טבעת, כרטיסי נתונים או טבלה.</p>
+      <p>3. בחרו ערכת צבעים והחליטו אם להציג ערכים, מקרא וכיתוב תחתון.</p>
+      <p>4. הורידו את האינפוגרפיקה כתמונת PNG, הדפיסו אותה או העתיקו קוד HTML להטמעה באתר.</p>
+      <p>הערה: גרפי עוגה וטבעת מתאימים להצגת חלוקה של ערכים חיוביים. גרף קווי מתאים במיוחד להצגת מגמה או שינוי לאורך סדרת תוויות.</p>
+      <h2>איך תרשימים ויזואליים עוזרים להסביר מידע בצורה ברורה יותר?</h2>
+      <p class="article-lead">כשמסבירים רעיון, מציגים נתונים או מנסים לשכנע בנקודה מסוימת, לא תמיד מספיק להסתמך על טקסט. תרשים חזותי שמציג את המידע בצורה מסודרת יכול לעזור לקוראים להבין את המסר במהירות, לזהות קשרים בין נתונים ולהבחין במה שחשוב באמת.</p>
 
-            const colors = [
-                'rgba(255, 99, 132, 0.5)',
-                'rgba(54, 162, 235, 0.5)',
-                'rgba(255, 206, 86, 0.5)',
-                'rgba(75, 192, 192, 0.5)',
-                'rgba(153, 102, 255, 0.5)',
-                'rgba(255, 159, 64, 0.5)'
-            ];
+      <p>שילוב נכון של תרשימים בהסברים אינו רק עניין של עיצוב. הוא מאפשר להפוך נתונים מורכבים למידע שקל יותר לקלוט ולזכור. במקום לבקש מהקוראים להשוות בעצמם בין מספרים שמופיעים בפסקאות או ברשימה ארוכה, אפשר להציג את ההבדלים, המגמות והיחסים ביניהם באופן חזותי. התהליך הזה נקרא לעיתים ויזואליזציה של נתונים, והוא שימושי במאמרים, מדריכים, מצגות, דוחות, חומרי לימוד ותוכן שיווקי.</p>
 
-            const chartConfig = {
-                type: type,
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: 'נתונים',
-                        data: data,
-                        backgroundColor: type === 'pie' ? colors.slice(0, data.length) : colors.slice(0, labels.length),
-                    }]
-                }
-            };
+      <h2>למה כדאי לשלב תרשימים בתוך הסברים?</h2>
+      <p>תרשים טוב מחזק את ההסבר במקום להחליף אותו. הוא נותן לקוראים נקודת התייחסות ברורה ומאפשר להם לראות את הרעיון המרכזי, ולא רק לקרוא עליו. לדוגמה, אם מסבירים כיצד השתנו מחירי מוצר לאורך השנה, תרשים מגמה יכול להמחיש את העליות והירידות בצורה ברורה יותר מרשימה של שנים ומחירים.</p>
+      <p>גם כאשר אין הרבה נתונים, הצגה חזותית יכולה להדגיש נקודה חשובה. השוואה בין שתי חלופות, הצגת חלוקה של תקציב או המחשת שלבים בתהליך עשויות להיות ברורות יותר כאשר בוחרים בתרשים שמתאים למטרה. במובן הזה, ויזואליזציה של מידע היא כלי שעוזר לארגן את המסר, להבליט את העיקר ולתת לקוראים דרך נוספת להבין את התוכן.</p>
 
-            const chartURL = `https://quickchart.io/chart?c=${encodeURIComponent(JSON.stringify(chartConfig))}`;
-            
-            document.getElementById('chartContainer').innerHTML = `<img src="${chartURL}" alt="Chart">`;
-            document.getElementById('tableContainer').style.display = 'none';
-            document.getElementById('embedButton').style.display = 'inline-block';
-        }
+      <h2>איזה סוג תרשים מתאים לכל סוג הסבר?</h2>
+      <p>אין תרשים אחד שמתאים לכל מצב. הבחירה צריכה להתבסס על השאלה שעליה רוצים לענות: האם משווים בין פריטים, מציגים שינוי לאורך זמן, מתארים חלקים מתוך שלם או מדגישים כמה נתונים מרכזיים? אלה כמה מהאפשרויות הנפוצות:</p>
 
-        function createTable() {
-            const inputData = document.getElementById('data').value;
-            const { labels, data } = parseInput(inputData);
-            
-            if (labels.length === 0 || data.length === 0) {
-                alert("אנא הזן נתונים תקינים.");
-                return;
-            }
+      <h3>גרף עמודות להשוואה בין קטגוריות</h3>
+      <p>גרף עמודות מתאים כאשר רוצים להשוות בין ערכים של קבוצות או קטגוריות שונות. אפשר להשתמש בו, למשל, כדי להציג מכירות לפי אזור, מספר משתמשים לפי פלטפורמה, הוצאות לפי סעיף או תוצאות של כמה אפשרויות בסקר. ככל שהפערים בין העמודות ברורים יותר, כך קל יותר לזהות מי מוביל ואילו קטגוריות דומות זו לזו.</p>
+      <p>כאשר שמות הקטגוריות ארוכים, גרף עמודות אופקי עשוי להיות נוח יותר לקריאה. כדאי לשמור על סדר הגיוני, כמו מיון מהערך הגבוה לנמוך, אם הסדר הזה תורם להבנת ההשוואה.</p>
 
-            let tableHTML = '<table><tr><th>תווית</th><th>ערך</th></tr>';
-            for (let i = 0; i < labels.length; i++) {
-                tableHTML += `<tr><td>${labels[i]}</td><td>${formatNumber(data[i])}</td></tr>`;
-            }
-            tableHTML += '</table>';
-            
-            document.getElementById('tableContainer').innerHTML = tableHTML;
-            document.getElementById('tableContainer').style.display = 'block';
-            document.getElementById('chartContainer').innerHTML = '';
-            document.getElementById('embedButton').style.display = 'inline-block';
-        }
+      <h3>גרף קווי להצגת שינוי לאורך זמן</h3>
+      <p>כאשר ההסבר עוסק במגמה או בהתפתחות, גרף קווי הוא בדרך כלל בחירה מתאימה. הוא יכול להציג שינוי במספר המכירות מדי חודש, תנועה של מדד לאורך שנים או התקדמות של תהליך לאורך נקודות זמן. הקו מחבר בין המדידות ומקל לזהות עלייה, ירידה, יציבות ונקודות שבהן חל שינוי משמעותי.</p>
+      <p>חשוב שהנקודות יוצגו בסדר כרונולוגי ושמרווחי הזמן יהיו מובנים. אם משווים כמה סדרות נתונים, כדאי להשתמש בצבעים מובחנים ולצמצם את מספר הקווים כדי למנוע עומס.</p>
 
-        function showEmbedCode() {
-            const chartImage = document.querySelector('#chartContainer img');
-            if (!chartImage) {
-                alert("אין גרף להטמעה.");
-                return;
-            }
+      <h3>תרשים עוגה או טבעת להצגת חלקים מתוך שלם</h3>
+      <p>תרשים עוגה מתאים להצגת חלוקה של שלם למספר חלקים, כאשר רוצים להמחיש איזה חלק מכלל הנתונים שייך לכל קטגוריה. למשל, אפשר להציג את חלוקת התקציב בין סעיפים, את התפלגות התשובות בסקר או את החלק היחסי של כל מקור תנועה באתר.</p>
+      <p>תרשים כזה יעיל במיוחד כאשר יש מספר קטן יחסית של קטגוריות וההבדלים ביניהן ברורים. כאשר יש הרבה פלחים, ערכים דומים או צורך בהשוואה מדויקת, עדיף לעיתים לבחור בגרף עמודות. תרשים טבעת מציג את אותו עיקרון עם חלל במרכז, ויכול להתאים לעיצוב נקי שבו רוצים להוסיף במרכז נתון מסכם.</p>
 
-            const chartURL = chartImage.src;
-            const embedHTML = `<img src="${chartURL}" alt="Embedded Chart" style="max-width: 100%; height: auto;">`;
-            const embedCodeContainer = document.getElementById('embedCode');
-            embedCodeContainer.textContent = embedHTML;
-            embedCodeContainer.style.display = 'block';
-            document.getElementById('copyButton').style.display = 'block';
-        }
+      <h3>כרטיסי נתונים להבלטת מספרים מרכזיים</h3>
+      <p>לא כל הסבר זקוק לגרף. כאשר המטרה היא להציג כמה מדדים חשובים, כמו מספר משתמשים, שיעור צמיחה, זמן ממוצע או היקף מכירות, כרטיסי נתונים יכולים להיות פתרון ברור וממוקד. כל כרטיס מציג נתון אחד בצורה בולטת, לצד תווית קצרה שמסבירה מה הוא מייצג.</p>
+      <p>כרטיסים מתאימים במיוחד לפתיחה של דוח או לסיכום של פרק, משום שהם מאפשרים לקוראים לקלוט במהירות את הנתונים המרכזיים לפני שהם ממשיכים להסבר המפורט.</p>
 
-        function copyEmbedCode() {
-            const embedCode = document.getElementById('embedCode').innerText;
-            if (!embedCode) {
-                alert("אין קוד להעתקה.");
-                return;
-            }
+      <h3>טבלה כאשר חשוב להציג ערכים מדויקים</h3>
+      <p>טבלה מתאימה כאשר הקוראים צריכים לבדוק ערכים מדויקים, להשוות פרטים רבים או לאתר נתון מסוים. היא שימושית במיוחד כאשר יש כמה מאפיינים לכל פריט, למשל שם, כמות, מחיר ואחוז שינוי. במקרים כאלה תרשים עשוי להמחיש את התמונה הכללית, אבל הטבלה תאפשר לבדוק את המספרים עצמם.</p>
+      <p>אפשר גם לשלב בין השניים: להציג תרשים שמבליט את המסקנה העיקרית, ומתחתיו טבלה עם הנתונים המלאים למי שרוצה להעמיק.</p>
 
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = embedCode;
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextArea);
+      <h2>איך ליצור תרשים שמחזק את המסר ולא מסיח ממנו?</h2>
+      <p>לפני שמתחילים בתהליך של יצירת גרף, כדאי לנסח במשפט אחד מה רוצים שהקוראים יבינו ממנו. אם המטרה היא להראות פערים, בוחרים בתרשים שמקל על השוואה. אם רוצים להראות מגמה, מציגים את הנתונים לפי זמן. אם רוצים להציג חלוקה, בוחרים תרשים שממחיש חלקים מתוך שלם.</p>
+      <ul>
+        <li><strong>תנו לתרשים כותרת ברורה:</strong> הכותרת צריכה להסביר מה מוצג, ולא להסתפק בשם כללי כמו "נתונים".</li>
+        <li><strong>הוסיפו הקשר:</strong> ציינו תקופת זמן, יחידות מדידה או מקור נתונים כאשר הם נחוצים להבנת המספרים.</li>
+        <li><strong>הימנעו מעומס:</strong> יותר מדי צבעים, תוויות וקישוטים עלולים להקשות על הקריאה. הדגישו רק את מה שמשרת את ההסבר.</li>
+        <li><strong>השתמשו בצבעים בעקביות:</strong> אם צבע מסוים מייצג קטגוריה אחת, שמרו על אותה משמעות לאורך כל המסמך.</li>
+        <li><strong>אל תסתמכו על צבע בלבד:</strong> הוסיפו שמות, ערכים או סימונים כדי שהמידע יהיה מובן גם למי שמתקשה להבחין בין צבעים.</li>
+        <li><strong>שמרו על קנה מידה הוגן:</strong> בצירי גרפים, ובמיוחד בגרפי עמודות, התחילו בדרך כלל מאפס כדי לא ליצור רושם מוגזם לגבי גודל הפערים.</li>
+        <li><strong>הציגו את המקור:</strong> כאשר הנתונים מבוססים על מחקר, סקר או מקור חיצוני, ציינו מאיפה הגיעו ומתי נאספו.</li>
+      </ul>
+      <h2>להפוך נתונים להסבר שאפשר להבין במבט אחד</h2>
+      <p>שילוב תרשימים במאמרים, מדריכים ומצגות יכול להפוך הסבר ארוך לנגיש וממוקד יותר, בתנאי שבוחרים את סוג התרשים לפי המידע שרוצים להציג. גרף עמודות מסייע להשוות בין קטגוריות, גרף קווי מציג מגמות, תרשים עוגה ממחיש חלוקה, כרטיסים מדגישים מדדים וטבלה מאפשרת לבדוק פרטים מדויקים.</p>
+    </article>
+  </main>
 
-            alert("הקוד הועתק ומוכן להטמעה!");
-        }
-    </script>
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-section"><p>רשתות חברתיות</p><div class="social-icons">
+        <a href="https://www.linkedin.com/in/rotem-kanon"><img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn"></a>
+        <a href="https://github.com/tools-by-rotem"><img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub"></a>
+        <a href="https://www.tiktok.com/@rotemkanon"><img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="TikTok"></a>
+      </div></div>
+      <div class="footer-section"><p>ניווט באתר</p><ul>
+        <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
+      </ul></div>
+      <div class="footer-section"><p>כמויות חיפושים</p><ul>
+        <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים</a></li>
+      </ul></div>
+      <div class="footer-section"><p>תצוגה מקדימה</p><ul>
+        <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
+      </ul></div>
+      <div class="footer-section"><p>אופטימיזציה</p><ul>
+        <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
+      </ul></div>
+      <div class="footer-section"><p>יצירה ועיצוב</p><ul>
+        <li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
+      </ul></div>
+      <div class="footer-section"><p>נגישות</p><ul>
+        <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
+      </ul></div>
+      <div class="footer-section"><p>שונות</p><ul>
+        <li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג’לים</a></li>
+        <li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> כל הזכויות שמורות לרותם קנון</div>
+  </footer>
+
+  <script>
+    'use strict';
+    const palettes = {
+      blue: ['#3157d5','#6e8bf0','#9eb0fa','#233f9e','#c8d2ff','#5473df'],
+      teal: ['#0f8b82','#35aaa0','#75c9c0','#08645e','#a8e0db','#4b9f98'],
+      purple: ['#7856c9','#9a7be0','#bda9ee','#5637a8','#d8cef5','#896bcf'],
+      orange: ['#e47735','#f09a5f','#f6bd91','#b95119','#f9d7bd','#d66b2e'],
+      mono: ['#475569','#64748b','#94a3b8','#334155','#cbd5e1','#7b8798']
+    };
+    const state = {type:'bar',palette:'blue',chart:null,rows:[{label:'ישראל',value:120},{label:'ארה״ב',value:85},{label:'גרמניה',value:64},{label:'יפן',value:48}]};
+    const $ = id => document.getElementById(id);
+    const numberFormat = new Intl.NumberFormat('he-IL',{maximumFractionDigits:2});
+    if (window.ChartDataLabels) Chart.register(ChartDataLabels);
+
+    function showMessage(text,type='success'){
+      const box=$('message'); box.textContent=text; box.className=`message show ${type}`;
+      window.clearTimeout(showMessage.timer); showMessage.timer=window.setTimeout(()=>box.className='message',3500);
+    }
+    function markDirty(){ $('previewStatus').textContent='יש שינויים שלא עודכנו'; }
+    function renderRows(){
+      const body=$('dataRows'); body.replaceChildren();
+      state.rows.forEach((row,index)=>{
+        const tr=document.createElement('tr');
+        const labelCell=document.createElement('td'); const label=document.createElement('input');
+        label.type='text'; label.maxLength=70; label.value=row.label; label.placeholder='לדוגמה: ישראל'; label.setAttribute('aria-label',`תווית בשורה ${index+1}`);
+        label.addEventListener('input',()=>{state.rows[index].label=label.value;markDirty();}); labelCell.append(label);
+        const valueCell=document.createElement('td'); const value=document.createElement('input');
+        value.type='number'; value.step='any'; value.value=row.value; value.placeholder='0'; value.setAttribute('aria-label',`ערך בשורה ${index+1}`);
+        value.addEventListener('input',()=>{state.rows[index].value=value.value;markDirty();}); valueCell.append(value);
+        const actionCell=document.createElement('td'); const remove=document.createElement('button');
+        remove.type='button';remove.className='row-remove';remove.textContent='×';remove.title=`מחיקת שורה ${index+1}`;remove.setAttribute('aria-label',`מחיקת שורה ${index+1}`);
+        remove.addEventListener('click',()=>{state.rows.splice(index,1);renderRows();markDirty();});actionCell.append(remove);
+        tr.append(labelCell,valueCell,actionCell);body.append(tr);
+      });
+    }
+    function getRows(){
+      return state.rows.filter(r=>String(r.label??'').trim()!==''&&String(r.value??'').trim()!=='').map(r=>({label:String(r.label).trim(),value:Number(r.value)})).filter(r=>Number.isFinite(r.value));
+    }
+    function setActiveButtons(){
+      document.querySelectorAll('.type-option').forEach(b=>b.classList.toggle('active',b.dataset.type===state.type));
+      document.querySelectorAll('.color-choice').forEach(b=>b.classList.toggle('active',b.dataset.palette===state.palette));
+    }
+    function getChartConfig(rows){
+      const colors=palettes[state.palette]; const isCircular=['pie','doughnut'].includes(state.type);
+      const config={type:state.type==='horizontal'?'bar':state.type,data:{labels:rows.map(r=>r.label),datasets:[{
+        label:'נתונים',data:rows.map(r=>r.value),backgroundColor:isCircular?rows.map((_,i)=>colors[i%colors.length]):state.type==='line'?colors[0]:rows.map((_,i)=>colors[i%colors.length]),
+        borderColor:isCircular?rows.map((_,i)=>colors[i%colors.length]):colors[0],borderWidth:state.type==='line'?3:1,borderRadius:state.type==='bar'||state.type==='horizontal'?7:0,
+        borderSkipped:false,fill:state.type==='line'?false:undefined,tension:.35,pointRadius:state.type==='line'?4:0,pointHoverRadius:6
+      }]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:350},indexAxis:state.type==='horizontal'?'y':'x',layout:{padding:{top:state.type==='line'?12:8,right:8,left:8,bottom:4},},plugins:{legend:{display:isCircular&&$('showLegend').checked,position:'bottom',rtl:true,textDirection:'rtl',labels:{usePointStyle:true,boxWidth:8,padding:18,font:{family:'system-ui',size:11}}},tooltip:{enabled:true,rtl:true},datalabels:{display:$('showValues').checked,anchor:'end',align:state.type==='line'?'top':'end',color:'#526071',font:{family:'system-ui',weight:'700',size:11},formatter:(value)=>numberFormat.format(value)}},scales:isCircular?{}:{x:{grid:{display:false},ticks:{color:'#697586',font:{family:'system-ui',size:11}}},y:{beginAtZero:true,grid:{color:'#edf0f4'},ticks:{color:'#697586',font:{family:'system-ui',size:11}}}}}};
+      if(state.type==='horizontal')config.options.scales={x:{beginAtZero:true,grid:{color:'#edf0f4'},ticks:{color:'#697586'}},y:{grid:{display:false},ticks:{color:'#697586'}}};
+      if($('showValues').checked){
+        config.options.plugins.tooltip.callbacks={label:(ctx)=>`${ctx.dataset.label}: ${numberFormat.format(ctx.parsed.y??ctx.parsed)}`};
+      }
+      return config;
+    }
+    function renderTable(rows){
+      const table=document.createElement('table');table.className='table-preview';
+      const thead=document.createElement('thead');const headRow=document.createElement('tr');
+      ['תווית','ערך'].forEach(t=>{const th=document.createElement('th');th.scope='col';th.textContent=t;headRow.append(th);});thead.append(headRow);
+      const tbody=document.createElement('tbody');
+      rows.forEach(r=>{const tr=document.createElement('tr');const td1=document.createElement('td');const td2=document.createElement('td');td1.textContent=r.label;td2.textContent=numberFormat.format(r.value);tr.append(td1,td2);tbody.append(tr);});
+      table.append(thead,tbody);return table;
+    }
+    function renderCards(rows){
+      const grid=document.createElement('div');grid.className='stat-grid';const colors=palettes[state.palette];
+      rows.forEach((r,i)=>{const card=document.createElement('div');card.className='stat-card';card.style.setProperty('--card-color',colors[i%colors.length]);
+        const label=document.createElement('div');label.className='stat-label';label.textContent=r.label;
+        const value=document.createElement('div');value.className='stat-value';value.textContent=numberFormat.format(r.value);
+        card.append(label,value);grid.append(card);});return grid;
+    }
+    function updatePreview(){
+      const rows=getRows();
+      if(rows.length<1){if(state.chart){state.chart.destroy();state.chart=null;} $('visualContent').replaceChildren();$('previewStatus').textContent='אין נתונים להצגה';showMessage('יש להזין לפחות שורה אחת עם תווית וערך מספרי.','error');return;}
+      if(['pie','doughnut'].includes(state.type)&&rows.some(r=>r.value<0)){showMessage('בגרף עוגה או טבעת יש להשתמש בערכים חיוביים או באפס.','error');return;}
+      $('previewTitle').textContent=$('graphicTitle').value.trim()||'ללא כותרת';
+      const subtitle=$('graphicSubtitle').value.trim();$('previewSubtitle').textContent=subtitle;$('previewSubtitle').hidden=!subtitle;
+      $('graphicFooter').style.display=$('showFooter').checked?'flex':'none';$('footerPreview').textContent=$('footerText').value.trim();
+      const content=$('visualContent');content.replaceChildren();
+      if(state.chart){state.chart.destroy();state.chart=null;}
+      if(state.type==='table')content.append(renderTable(rows));
+      else if(state.type==='cards')content.append(renderCards(rows));
+      else{
+        const chartBox=document.createElement('div');chartBox.className='chart-box';const canvas=document.createElement('canvas');canvas.id='dataChart';canvas.setAttribute('dir','rtl');canvas.setAttribute('role','img');canvas.setAttribute('aria-label','גרף נתונים');chartBox.append(canvas);content.append(chartBox);
+        state.chart=new Chart(canvas,getChartConfig(rows));
+      }
+      $('previewStatus').textContent='התצוגה מעודכנת';$('embedPanel').classList.remove('show');
+    }
+    function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+    function buildTableHTML(rows){
+      const body=rows.map(r=>`<tr><td>${escapeHTML(r.label)}</td><td>${escapeHTML(numberFormat.format(r.value))}</td></tr>`).join('');
+      return `<div dir="rtl" style="font-family:Arial,sans-serif;max-width:900px;margin:20px auto;color:#18212f"><h2>${escapeHTML($('graphicTitle').value.trim()||'')}</h2>${$('graphicSubtitle').value.trim()?`<p>${escapeHTML($('graphicSubtitle').value.trim())}</p>`:''}<table style="width:100%;border-collapse:collapse;text-align:right"><thead><tr><th style="padding:12px;background:#f2f4f7;border-bottom:2px solid #dfe4ec">תווית</th><th style="padding:12px;background:#f2f4f7;border-bottom:2px solid #dfe4ec">ערך</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    }
+    function buildEmbedCode(){
+      const rows=getRows();if(!rows.length)throw new Error('אין נתונים תקינים לייצוא.');
+      if(state.type==='table')return buildTableHTML(rows);
+      if(state.type==='cards'){
+        const colors=palettes[state.palette];const cards=rows.map((r,i)=>`<div style="border:1px solid #e7ebf1;border-right:4px solid ${colors[i%colors.length]};border-radius:12px;padding:18px"><div style="color:#687386;font-size:14px">${escapeHTML(r.label)}</div><strong style="font-size:30px">${escapeHTML(numberFormat.format(r.value))}</strong></div>`).join('');
+        return `<section dir="rtl" style="font-family:Arial,sans-serif;max-width:900px;margin:20px auto;color:#18212f"><h2>${escapeHTML($('graphicTitle').value.trim())}</h2>${$('graphicSubtitle').value.trim()?`<p>${escapeHTML($('graphicSubtitle').value.trim())}</p>`:''}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">${cards}</div></section>`;
+      }
+      const config=getChartConfig(rows);config.options.responsive=true;config.options.maintainAspectRatio=false;
+      const safeConfig=JSON.stringify(config).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+      return `<div dir="rtl" style="font-family:Arial,sans-serif;max-width:900px;margin:20px auto;color:#18212f"><h2>${escapeHTML($('graphicTitle').value.trim())}</h2>${$('graphicSubtitle').value.trim()?`<p>${escapeHTML($('graphicSubtitle').value.trim())}</p>`:''}<div style="height:380px;position:relative"><canvas id="rotemInfographicChart"></canvas></div></div>\n<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"><\/script>\n<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"><\/script>\n<script>Chart.register(ChartDataLabels);new Chart(document.getElementById('rotemInfographicChart'),${safeConfig});<\/script>`;
+    }
+    async function downloadPNG(){
+      if(!$('previewStatus').textContent.includes('מעודכנת'))updatePreview();
+      if(!$('previewStatus').textContent.includes('מעודכנת'))return;
+      const target=$('infographic');
+      try{
+        const canvas=await html2canvas(target,{backgroundColor:'#ffffff',scale:2,useCORS:true,logging:false});
+        const link=document.createElement('a');link.download='tools-by-rotem-infographic.png';link.href=canvas.toDataURL('image/png');link.click();showMessage('קובץ PNG נוצר בהצלחה.');
+      }catch(error){console.error(error);showMessage('לא הצלחנו ליצור תמונה. נסו שוב או השתמשו בהדפסה.','error');}
+    }
+    function downloadTextFile(content,filename,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);}
+
+    $('addRowBtn').addEventListener('click',()=>{state.rows.push({label:'',value:''});renderRows();markDirty();const inputs=$('dataRows').querySelectorAll('input[type="text"]');inputs[inputs.length-1]?.focus();});
+    $('clearRowsBtn').addEventListener('click',()=>{state.rows=[];renderRows();markDirty();});
+    document.querySelectorAll('.type-option').forEach(button=>button.addEventListener('click',()=>{state.type=button.dataset.type;setActiveButtons();updatePreview();}));
+    document.querySelectorAll('.color-choice').forEach(button=>button.addEventListener('click',()=>{state.palette=button.dataset.palette;setActiveButtons();updatePreview();}));
+    ['graphicTitle','graphicSubtitle','footerText','showValues','showLegend','showFooter'].forEach(id=>$(id).addEventListener('input',markDirty));
+    $('updateBtn').addEventListener('click',updatePreview);
+    $('downloadPngBtn').addEventListener('click',downloadPNG);
+    $('embedBtn').addEventListener('click',()=>{try{$('embedCode').value=buildEmbedCode();$('embedPanel').classList.add('show');$('embedPanel').scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){showMessage(e.message,'error');}});
+    $('copyEmbedBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('embedCode').value);showMessage('קוד ההטמעה הועתק.');}catch(e){$('embedCode').focus();$('embedCode').select();document.execCommand('copy');showMessage('קוד ההטמעה הועתק.');}});
+    $('downloadHtmlBtn').addEventListener('click',()=>downloadTextFile($('embedCode').value,'infographic-embed.html','text/html;charset=utf-8'));
+    $('printBtn').addEventListener('click',()=>{if(!$('previewStatus').textContent.includes('מעודכנת'))updatePreview();window.print();});
+    $('year').textContent=new Date().getFullYear();
+    renderRows();updatePreview();
+  </script>
 </body>
 </html>
