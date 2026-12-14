@@ -1,35 +1,38 @@
+
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מדיניות פרטיות - פרטיות במקום הראשון | Tools by Rotem</title>
-    <meta name="description" content="זוהי מדיניות הפרטיות של ספריית הכלים של רותם קנון - כאן תוכלו לקרוא על הגדרות הפרטיות והצעדים הננקטים כדי לשמור על פרטיותכם בעת השימוש באתר">
-    <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/privacy-policy" />
+    <title>מדיניות פרטיות - ספריית הכלים של רותם קנון | Tools by Rotem</title>
+    <meta name="description" content="מדיניות הפרטיות של ספריית הכלים של רותם קנון. מידע על איסוף נתונים, שימוש בשירותים חיצוניים והעברת מידע במסגרת השימוש בכלים באתר.">
+    <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/privacy-policy">
     <link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
-<style>
-    body {
-        background-color: white;
-        color: black;
-        font-family: Arial, sans-serif;
-        line-height: 1.6;
-        max-width: 100%;
-        margin: 0;
-        direction: rtl;
-    }
-    h1 {
-        font-size: 1.8em;
-        margin-bottom: 10px;
-    }
-    h2 {
-        font-size: 1.3em;
-        margin-top: 20px;
-        margin-bottom: 10px;
-    }
-    p {
-        margin-bottom: 10px;
-    }
-  .main-header {
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            direction: rtl;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .main-header {
             background-color: #2d3436;
             color: white;
             padding: 1rem 0;
@@ -52,11 +55,77 @@
             height: 60px;
             width: auto;
         }
-  .main-footer {
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 900px;
+            width: 90%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            color: #444;
+            font-size: 1.35rem;
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        h3 {
+            color: #444;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 1rem;
+            padding-right: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.4rem;
+        }
+
+        .updated-date {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .container a {
+            color: #0984e3;
+            text-decoration: underline;
+        }
+
+        .container a:hover {
+            color: #065da0;
+        }
+
+        .main-footer {
             background-color: #2d3436;
             color: white;
             padding: 3rem 0 1.5rem;
-            margin-top: 4rem;
+            margin-top: auto;
         }
 
         .footer-container {
@@ -75,13 +144,15 @@
             align-items: flex-start;
         }
 
-        .footer-section h3 {
+        .footer-section p {
             color: white;
             margin-bottom: 1rem;
+            font-weight: bold;
         }
 
         .footer-section ul {
             list-style: none;
+            padding: 0;
         }
 
         .footer-section ul li {
@@ -109,7 +180,6 @@
             width: 24px;
             height: 24px;
             transition: opacity 0.3s ease;
-            margin-right: -4px;
         }
 
         .social-icons a:hover img {
@@ -122,83 +192,335 @@
             padding-top: 1rem;
             border-top: 1px solid #444;
         }
-</style>
-  <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+
+        .footer-bottom p {
+            margin-bottom: 0;
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 1.2rem;
+                width: 95%;
+                margin: 1rem auto;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 0 1rem;
+            }
+
+            .footer-section {
+                align-items: center;
+            }
+
+            .footer-section ul {
+                width: 100%;
+                padding: 0;
+            }
+
+            .footer-section ul li {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
 </head>
+
 <body>
-  <header class="main-header">
+
+    <header class="main-header">
         <div class="header-container">
             <a href="https://tools-by-rotem.github.io/webtools/" class="logo">
                 <img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו">
             </a>
         </div>
     </header>
-  
-    <h1>מדיניות פרטיות - ספריית הכלים של רותם קנון</h1>
-    <p><strong>עודכנה לאחרונה:</strong> אוגוסט 2025</p>
 
-    <p>ברוכים הבאים לאתר <strong>"ספריית הכלים של רותם"</strong> (להלן: "האתר"). שמירה על פרטיות הגולשים חשובה לנו. במדיניות זו נסביר בקצרה ובפשטות כיצד האתר מתנהל בכל הנוגע למידע אישי.</p>
+    <main class="main-content">
+        <div class="container">
 
-    <h2>איסוף מידע אישי</h2>
-    <p>האתר <strong>אינו אוסף, שומר או מעבד כל מידע אישי אודות הגולשים</strong>. אין באתר טפסי הרשמה, אזורי משתמשים, איסוף כתובות אימייל, שימוש בעוגיות (Cookies) או אחסון פרטי גלישה מזהים.</p>
+            <h1>מדיניות פרטיות - ספריית הכלים של רותם קנון</h1>
 
-    <h2>שירותי צד שלישי</h2>
-    <p>האתר מחובר ל־<strong>Google Search Console</strong> לצורך ניטור ביצועי האתר במנוע החיפוש. המידע שנאסף באמצעות שירות זה אינו כולל פרטים אישיים של הגולשים, אלא נתוני שימוש כלליים ואנונימיים.</p>
+            <p class="updated-date">
+                <strong>עודכנה לאחרונה:</strong> דצמבר 2026
+            </p>
 
-    <h2>שיתוף מידע עם צדדים שלישיים</h2>
-    <p>מכיוון שלא נאסף מידע אישי — אין העברת מידע לצדדים שלישיים.</p>
+            <p>
+                ברוכים הבאים לאתר <strong>"ספריית הכלים של רותם"</strong> (להלן: "האתר").
+                שמירה על פרטיות הגולשים חשובה לי. המדיניות הזו נועדה להסביר בצורה ברורה איזה מידע עשוי לעבור בעת השימוש באתר ובכלים השונים, לאילו שירותים חיצוניים הוא מועבר ומה נעשה בו.
+            </p>
 
-    <h2>שמירת מידע ואבטחה</h2>
-    <p>האתר אינו שומר מידע אישי ולכן לא נדרשים אמצעי אבטחת מידע ייעודיים מעבר לאבטחת השרת עליו הוא מאוחסן.</p>
+            <h2>איסוף מידע אישי</h2>
 
-	<h2>מעקב אחר לחיצות כפתור</h2>
-	<p>בכלי "<a href="https://tools-by-rotem.github.io/webtools/free-entry-events" target="_blank">מציאת הופעות ואירועים בכניסה חופשית</a>" מוטמע סקריפט הסופר את מספר הלחיצות על הכפתור "מעבר לתוצאות".</p>
-	<p>הנתונים הנאספים כוללים אך ורק את תאריך ושעת הלחיצה והעיר שנבחרה, וכל זאת <strong>באופן אנונימי לחלוטין</strong>.</p>
-	<p>הנתונים מאוחסנים בקובץ Google Sheets פרטי, המאוחסן בחשבון Google Drive המוגן בסיסמה.</p>
-	
-    <h2>פניות בנושא פרטיות</h2>
-    <p>לכל שאלה או הבהרה ניתן לפנות אל ממונה הגנת הפרטיות: <strong>רותם</strong> – <a href="mailto:rotemkanon.dev@gmail.com">rotemkanon.dev@gmail.com</a></p>
+            <p>
+                האתר אינו כולל מערכת הרשמה, אזור משתמשים או טפסים לאיסוף פרטים אישיים כמו שם, כתובת דוא"ל או מספר טלפון. האתר אינו מפעיל מאגר משתמשים אישי.
+            </p>
 
-    <h2>שינויים במדיניות</h2>
-    <p>אנו שומרים לעצמנו את הזכות לעדכן מדיניות זו בכל עת. הגרסה המעודכנת תפורסם בעמוד זה.</p>
+            <p>
+                עם זאת, חלק מהכלים באתר נעזרים בשירותים חיצוניים לצורך ביצוע הפעולות המבוקשות. במסגרת השימוש בכלים אלה עשוי לעבור מידע שהמשתמש מזין, כגון מילות חיפוש, כתובות אתרים, תמונות או טקסטים, אל ספקי השירות הרלוונטיים.
+            </p>
 
-    <h2>עמידה בדרישות החוק</h2>
-    <p>האתר פועל בהתאם להוראות <strong>חוק הגנת הפרטיות, התשמ"א–1981</strong> ולתיקון מס' 13 לחוק, במידה והן חלות עליו. מאחר והאתר אינו אוסף או מעבד מידע אישי, הוראות החוק והתקנות הנוגעות לאיסוף ועיבוד מידע אינן נדרשות ליישום בפועל, אך אנו מחויבים לשמירה על עקרונות ההגנה על פרטיות הגולשים.</p>
+            <p>
+                בנוסף, בעת טעינת קבצים ושירותים חיצוניים, שרתים אלה עשויים לקבל מידע טכני הנלווה לבקשת הדפדפן, כגון כתובת IP, סוג הדפדפן, מערכת ההפעלה וכתובת העמוד שממנו הגיעה הבקשה.
+            </p>
 
-  <footer class="main-footer">
+            <h2>שירותים חיצוניים שבהם נעשה שימוש בכלי האתר</h2>
+
+            <p>
+                להלן פירוט הכלים שבהם נעשה שימוש בשירותים חיצוניים, סוג המידע שעשוי לעבור אליהם ומטרת העברת המידע:
+            </p>
+
+            <h3>1. בדיקת נפח חיפוש בגוגל</h3>
+
+            <p>
+                <a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כלי בדיקת נפח החיפוש בגוגל</a>
+                נעזר בשירות של <strong>seodata.dev</strong>.
+                מילת המפתח שהמשתמש מזין נשלחת לשירות לצורך קבלת הערכה של כמות החיפושים החודשית.
+            </p>
+
+            <p>
+                המידע שנשלח במסגרת הפעולה כולל את מילת המפתח שנבחרה ואת המדינה שעבורה מתבצעת הבדיקה.
+            </p>
+
+            <h3>2. תצוגה מקדימה לקישורים ברשתות חברתיות</h3>
+
+            <p>
+                <a href="https://tools-by-rotem.github.io/webtools/social-link-preview">כלי התצוגה המקדימה לקישורים</a>
+                נעזר בשירות <strong>linkpreview.net</strong>.
+                כתובת האתר שהמשתמש מזין מועברת לשירות לצורך שליפת המידע הדרוש ליצירת תצוגה מקדימה, כגון כותרת, תיאור ותמונה.
+            </p>
+
+            <h3>3. הסרת רקע מתמונה</h3>
+
+            <p>
+                <a href="https://tools-by-rotem.github.io/webtools/background-remover">כלי הסרת הרקע מתמונה</a>
+                נעזר בשירות <strong>remove.bg</strong>.
+                התמונה שהמשתמש מעלה מועברת לשרתים של השירות לצורך עיבוד והסרת הרקע.
+            </p>
+
+            <p>
+                מומלץ שלא להעלות תמונות המכילות מידע אישי או רגיש, אלא אם המשתמש מעוניין להעביר מידע זה לצורך ביצוע הפעולה.
+            </p>
+
+            <h3>4. התאמת קורות חיים לסורקים אוטומטיים</h3>
+
+            <p>
+                <a href="https://tools-by-rotem.github.io/webtools/resume-scanner">כלי התאמת קורות החיים</a>
+                משתמש בקבצים חיצוניים המאוחסנים בשרתים של <strong>jsdelivr.net</strong>.
+                בעת טעינת הקבצים והשימוש בכלי, עשוי לעבור לשרתים אלה מידע טכני הנלווה לבקשת הדפדפן, לרבות כתובת IP, סוג הדפדפן וכתובת העמוד שממנו הגיעה הבקשה.
+            </p>
+
+            <h3>5. בדיקת מהירות טעינת אתר</h3>
+
+            <p>
+                <a href="https://tools-by-rotem.github.io/webtools/page-speed-test">כלי בדיקת מהירות טעינת האתר</a>
+                נעזר בשירות <strong>Google PageSpeed Insights</strong>.
+                כתובת האתר שהמשתמש מזין מועברת ל-Google לצורך בדיקת מהירות הטעינה והפקת תוצאות.
+            </p>
+
+            <h3>6. זיהוי צבעים בתמונה</h3>
+
+            <p>
+                <a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">כלי זיהוי הצבעים בתמונה</a>
+                משתמש בקובץ JavaScript חיצוני המאוחסן בשרתים של <strong>chir.ag</strong>.
+                בעת טעינת הקובץ, הדפדפן פונה לשרתים אלה, ובמסגרת הבקשה עשוי לעבור מידע טכני כגון כתובת IP ונתוני דפדפן.
+            </p>
+
+            <h3>7. מחולל קישורי ניווט</h3>
+
+            <p>
+                <a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי הניווט</a>
+                משתמש בספריית המפות Leaflet, הנטענת משרתים של <strong>unpkg.com</strong>.
+                בעת טעינת הספרייה, הדפדפן פונה לשרתים אלה ועשוי להעביר מידע טכני כגון כתובת IP, סוג הדפדפן וכתובת העמוד שממנו הגיעה הבקשה.
+            </p>
+
+            <h3>8. בדיקת נגישות לאתרי אינטרנט</h3>
+
+            <p>
+                <a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">כלי בדיקת הנגישות</a>
+                נעזר בשירות <strong>AllOrigins</strong> לצורך טעינת העמוד שאותו המשתמש מעוניין לבדוק.
+            </p>
+
+            <p>
+                כתובת האתר שהמשתמש מזין נשלחת לשרתים של AllOrigins. השירות מביא את קוד ה-HTML של העמוד ומחזיר אותו לדפדפן של המשתמש. בדיקות הנגישות עצמן מתבצעות בדפדפן, על בסיס קוד העמוד שהתקבל.
+            </p>
+
+            <p>
+                בהתאם לכך, כתובת האתר הנבדקת וקוד ה-HTML של העמוד עוברים דרך שירות AllOrigins. השירות עשוי לקבל גם מידע טכני הנלווה לבקשת הדפדפן, כגון כתובת IP.
+            </p>
+
+            <p>
+                יצירת דוח הבדיקה והפקת קובץ ה-PDF מתבצעות בדפדפן של המשתמש. הכלי אינו שולח את דוח הבדיקה עצמו לשרת חיצוני.
+            </p>
+
+            <h3>9. מפות Google</h3>
+
+            <p>
+                חלק מהכלים באתר, ובהם מפות ייעודיות לטיולים ולעגלות קפה, מאפשרים מעבר למפות חיצוניות של <strong>Google Maps</strong>.
+                לחיצה על הקישורים מעבירה את המשתמש לאתר או לשירות של Google.
+            </p>
+
+            <p>
+                מרגע המעבר לשירות החיצוני, השימוש כפוף למדיניות הפרטיות ולתנאי השימוש של Google. במסגרת הגלישה בשירות עשוי לעבור ל-Google מידע טכני על המשתמש והשימוש שלו בשירות.
+            </p>
+
+            <h3>10. מחולל תמונות AI</h3>
+
+            <p>
+                <a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל התמונות באמצעות AI</a>
+                נעזר בשני שירותים חיצוניים לצורך יצירת התמונות.
+            </p>
+
+            <p>
+                תחילה, הטקסט שהמשתמש מזין נשלח לשירות התרגום של <strong>Google Translate</strong>, לצורך המרתו לאנגלית. לאחר מכן, הטקסט המתורגם מועבר לשירות <strong>Pollinations</strong>, באמצעות כתובת השירות image.pollinations.ai</a>, לצורך יצירת התמונה.
+            </p>
+
+            <p>
+                לכן, הטקסט שהוזן בכלי עשוי לעבור הן ל-Google והן ל-Pollinations. מומלץ שלא להזין תיאורים הכוללים פרטים אישיים או מידע רגיש.
+            </p>
+
+            <h2>שירותים חיצוניים נוספים</h2>
+
+            <p>
+                חלק מהעמודים באתר טוענים ספריות קוד, קובצי JavaScript, רכיבי נגישות וקובצי עיצוב משרתים חיצוניים, לרבות jsdelivr.net, cdnjs.cloudflare.com, unpkg.com ושירותים נוספים.
+            </p>
+
+            <p>
+                בעת טעינת קבצים אלה, שרתי הספקים עשויים לקבל מידע טכני הנלווה לבקשת הדפדפן, כגון כתובת IP, סוג הדפדפן וכתובת העמוד שממנו הגיעה הבקשה.
+            </p>
+
+            <h2>כלים למעקב אחר ביצועי האתר במנועי חיפוש</h2>
+
+            <p>
+                האתר מחובר לשירות <strong>Google Search Console</strong> לצורך מעקב אחר ביצועי האתר בתוצאות החיפוש של Google. השירות מספק נתונים על חשיפות, כניסות וחיפושים שהובילו גולשים לאתר.
+            </p>
+
+            <p>
+                בנוסף, האתר מחובר לשירות <strong>Bing Webmaster Tools</strong> של Microsoft, המאפשר לעקוב אחר ביצועי האתר במנוע החיפוש Bing. השירות מספק נתונים על חשיפות, כניסות, מילות חיפוש שהובילו לאתר, סריקת עמודים ואינדוקס שלהם.
+            </p>
+
+            <p>
+                השירותים משמשים לצורך מעקב אחר נראות האתר במנועי החיפוש, ניתוח ביצועיו ושיפור התוכן והעמודים באתר.
+            </p>
+
+            <h2>מעקב אחר לחיצות כפתור</h2>
+
+            <p>
+                בכלי
+                <a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות ואירועים בכניסה חופשית</a>
+                מוטמע סקריפט הסופר את מספר הלחיצות על הכפתור "מעבר לתוצאות".
+            </p>
+
+            <p>
+                הנתונים הנאספים במסגרת זו כוללים את תאריך ושעת הלחיצה ואת העיר שנבחרה. הנתונים אינם כוללים שם, כתובת דוא"ל או פרטי קשר של המשתמש.
+            </p>
+
+            <p>
+                הנתונים נשמרים בקובץ Google Sheets פרטי, המאוחסן בחשבון Google Drive המוגן בסיסמה, ומשמשים לצורך הבנת דפוסי השימוש בכלי ושיפורו.
+            </p>
+
+            <h2>שיתוף מידע עם צדדים שלישיים</h2>
+
+            <p>
+                כפי שפורט לעיל, חלק מהכלים באתר מעבירים מידע לספקי שירות חיצוניים לצורך ביצוע הפעולות שהמשתמש ביקש. העברת המידע מתבצעת בהתאם לאופי הכלי ולשירות שבו הוא משתמש.
+            </p>
+
+            <p>
+                ספקי השירות החיצוניים עשויים לעבד את המידע בהתאם למדיניות הפרטיות ולתנאי השימוש שלהם. אין לי שליטה על אופן עיבוד המידע, השמירה שלו או משך השמירה אצל אותם ספקים.
+            </p>
+
+            <p>
+                מומלץ לעיין במדיניות הפרטיות של השירותים החיצוניים לפני השימוש בהם, במיוחד כאשר מועברים אליהם תמונות, טקסטים או כתובות אתרים.
+            </p>
+
+            <h2>שמירת מידע ואבטחה</h2>
+
+            <p>
+                האתר אינו מפעיל מאגר משתמשים אישי ואינו שומר פרטי הרשמה או פרטי קשר של גולשים. עם זאת, חלק מהנתונים הנשלחים לשירותים חיצוניים עשויים להישמר או להיות מעובדים אצל אותם ספקים בהתאם למדיניות שלהם.
+            </p>
+
+            <p>
+                נעשה מאמץ להשתמש בשירותים מוכרים ולשמור על פעילות תקינה ובטוחה של האתר. יחד עם זאת, לא ניתן להבטיח את אופן הטיפול במידע או את רמת האבטחה של מערכות חיצוניות שאינן בשליטתי.
+            </p>
+
+            <h2>אחריות המשתמש</h2>
+
+            <p>
+                השימוש בכלים באתר הוא באחריות המשתמש. לפני שליחת מידע לשירות חיצוני, מומלץ לוודא שאין בו פרטים אישיים, סודות מסחריים או מידע רגיש שאינכם מעוניינים להעביר לצד שלישי.
+            </p>
+
+            <h2>פניות בנושא פרטיות</h2>
+
+            <p>
+                לכל שאלה, בקשה או הבהרה בנושא מדיניות הפרטיות והשימוש במידע ניתן לפנות אל:
+                <strong>רותם קנון</strong>, באמצעות כתובת הדוא"ל:
+                <a href="mailto:rotemkanon.dev@gmail.com">rotemkanon.dev@gmail.com</a>.
+            </p>
+
+            <h2>שינויים במדיניות</h2>
+
+            <p>
+                מדיניות זו עשויה להתעדכן מעת לעת, בין היתר בעקבות הוספת כלים חדשים, שינוי בשירותים חיצוניים או שינוי באופן שבו האתר פועל. הגרסה המעודכנת תפורסם בעמוד זה, ותאריך העדכון האחרון יצוין בראש העמוד.
+            </p>
+
+            <h2>עמידה בדרישות החוק</h2>
+
+            <p>
+                האתר פועל תוך שאיפה לשמור על פרטיות המשתמשים ובהתאם להוראות הדין הרלוונטיות, לרבות חוק הגנת הפרטיות, התשמ"א-1981, ותיקוניו, ככל שהם חלים על פעילות האתר.
+            </p>
+
+        </div>
+    </main>
+
+    <footer class="main-footer">
+
         <div class="footer-container">
+
             <div class="footer-section">
                 <p>רשתות חברתיות</p>
+
                 <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/rotem-kanon" target="_blank">
+                    <a href="https://www.linkedin.com/in/rotem-kanon">
                         <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
                     </a>
-                    <a href="https://github.com/tools-by-rotem" target="_blank">
+
+                    <a href="https://github.com/tools-by-rotem">
                         <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub">
                     </a>
-                    <a href="https://www.tiktok.com/@rotemkanon" target="_blank">
-                        <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="Tiktok">
+
+                    <a href="https://www.tiktok.com/@rotemkanon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="TikTok">
                     </a>
                 </div>
             </div>
+
             <div class="footer-section">
                 <p>ניווט באתר</p>
                 <ul>
                     <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
                     <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
-		    		<li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
                 </ul>
             </div>
+
             <div class="footer-section">
                 <p>כמויות חיפושים</p>
                 <ul>
                     <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
                     <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד </a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים </a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים</a></li>
                 </ul>
             </div>
+
             <div class="footer-section">
                 <p>תצוגה מקדימה</p>
                 <ul>
@@ -207,6 +529,7 @@
                     <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
                 </ul>
             </div>
+
             <div class="footer-section">
                 <p>אופטימיזציה</p>
                 <ul>
@@ -215,6 +538,7 @@
                     <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
                 </ul>
             </div>
+
             <div class="footer-section">
                 <p>יצירה ועיצוב</p>
                 <ul>
@@ -224,6 +548,7 @@
                     <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
                 </ul>
             </div>
+
             <div class="footer-section">
                 <p>נגישות</p>
                 <ul>
@@ -231,6 +556,7 @@
                     <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
                 </ul>
             </div>
+
             <div class="footer-section">
                 <p>שונות</p>
                 <ul>
@@ -239,22 +565,29 @@
                     <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
                     <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
                     <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
-		   		    <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
                     <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
-		  		    <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג’לים</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג'לים</a></li>
+                    <li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
                 </ul>
             </div>
+
         </div>
+
         <div class="footer-bottom">
             <p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p>
-			<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
         </div>
+
     </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
 </body>
 </html>
