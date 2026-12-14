@@ -7,9 +7,12 @@
     <meta name="description" content="יצירת גרפים ותרשימים אינטרקטיביים להפקת עיצובים מרהיבים עבור אתרים, מצגות ודוחות. הכלי המושלם להצגת נתונים באופן מקצועי וברור והטמעתם בקלות בעמודי האתר >>>">
     <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/infographics" />
     <link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     :root{--ink:#18212f;--muted:#687386;--line:#e4e8ef;--surface:#fff;--bg:#f5f7fb;--primary:#3157d5;--primary-dark:#2445b4;--soft:#eef2ff;--radius:18px;--shadow:0 12px 35px rgba(25,39,70,.07)}
     *{box-sizing:border-box;font-family:"Heebo",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -408,7 +411,7 @@
         label:'נתונים',data:rows.map(r=>r.value),backgroundColor:isCircular?rows.map((_,i)=>colors[i%colors.length]):state.type==='line'?colors[0]:rows.map((_,i)=>colors[i%colors.length]),
         borderColor:isCircular?rows.map((_,i)=>colors[i%colors.length]):colors[0],borderWidth:state.type==='line'?3:1,borderRadius:state.type==='bar'||state.type==='horizontal'?7:0,
         borderSkipped:false,fill:state.type==='line'?false:undefined,tension:.35,pointRadius:state.type==='line'?4:0,pointHoverRadius:6
-      }]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:350},indexAxis:state.type==='horizontal'?'y':'x',layout:{padding:{top:state.type==='line'?12:8,right:8,left:8,bottom:4},},plugins:{legend:{display:isCircular&&$('showLegend').checked,position:'bottom',rtl:true,textDirection:'rtl',labels:{usePointStyle:true,boxWidth:8,padding:18,font:{family:'system-ui',size:11}}},tooltip:{enabled:true,rtl:true},datalabels:{display:$('showValues').checked,anchor:'end',align:state.type==='line'?'top':'end',color:'#526071',font:{family:'system-ui',weight:'700',size:11},formatter:(value)=>numberFormat.format(value)}},scales:isCircular?{}:{x:{grid:{display:false},ticks:{color:'#697586',font:{family:'system-ui',size:11}}},y:{beginAtZero:true,grid:{color:'#edf0f4'},ticks:{color:'#697586',font:{family:'system-ui',size:11}}}}}};
+      }]},options:{responsive:true,maintainAspectRatio:false,animation:{duration:350},indexAxis:state.type==='horizontal'?'y':'x',layout:{padding:{top:state.type==='line'?12:8,right:8,left:8,bottom:4},},plugins:{legend:{display:isCircular&&$('showLegend').checked,position:'bottom',rtl:true,textDirection:'rtl',labels:{usePointStyle:true,boxWidth:8,padding:18,font:{family:'Heebo, system-ui, sans-serif',size:11}}},tooltip:{enabled:true,rtl:true},datalabels:{display:$('showValues').checked,anchor:'end',align:state.type==='line'?'top':'end',color:'#526071',font:{family:'Heebo, system-ui, sans-serif'',weight:'700',size:11},formatter:(value)=>numberFormat.format(value)}},scales:isCircular?{}:{x:{grid:{display:false},ticks:{color:'#697586',font:{family:'Heebo, system-ui, sans-serif'',size:11}}},y:{beginAtZero:true,grid:{color:'#edf0f4'},ticks:{color:'#697586',font:{family:'Heebo, system-ui, sans-serif'',size:11}}}}}};
       if(state.type==='horizontal')config.options.scales={x:{beginAtZero:true,grid:{color:'#edf0f4'},ticks:{color:'#697586'}},y:{grid:{display:false},ticks:{color:'#697586'}}};
       if($('showValues').checked){
         config.options.plugins.tooltip.callbacks={label:(ctx)=>`${ctx.dataset.label}: ${numberFormat.format(ctx.parsed.y??ctx.parsed)}`};
@@ -510,7 +513,9 @@
     $('downloadHtmlBtn').addEventListener('click',()=>downloadTextFile($('embedCode').value,'infographic-embed.html','text/html;charset=utf-8'));
     $('printBtn').addEventListener('click',()=>{if(!$('previewStatus').textContent.includes('מעודכנת'))updatePreview();window.print();});
     $('year').textContent=new Date().getFullYear();
-    renderRows();updatePreview();
+    renderRows();
+updatePreview();
+if (document.fonts) document.fonts.ready.then(updatePreview);
   </script>
 </body>
 </html>
