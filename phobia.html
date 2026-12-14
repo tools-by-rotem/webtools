@@ -1,678 +1,544 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מנוע חיפוש לסוגי פוביות - כולל שמות ומקור | Tools by Rotem</title>
-    <meta name="description" content="קיימות כל כך הרבה פוביות והמידע עליהן מפוזר בכל מקום, הכלי הבא פותר את זה בעזרת מנוע חיפוש מתקדם המאפשר גישה למציאת שם של פוביה לפי מונחי חיפוש מגוונים לבחירתכם">
-    <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/phobia" />
-    <link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
-
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-        body {
-            background-color: #f5f5f5;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            margin: 0;
-            padding: 0;
-        }
-        .main-content {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .container {
-            width: 100%;
-            max-width: 800px;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            padding: 30px;
-            text-align: center;
-        }
-        h1 {
-            color: #333;
-            margin-bottom: 30px;
-        }
-        .search-container {
-            position: relative;
-            margin-bottom: 30px;
-        }
-        .search-input {
-            width: 100%;
-            padding: 15px 20px;
-            font-size: 18px;
-            border: 2px solid #ddd;
-            border-radius: 30px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-        .search-input:focus {
-            border-color: #4285f4;
-        }
-        .autocomplete-container {
-            position: absolute;
-            width: 100%;
-            background-color: white;
-            border-radius: 0 0 10px 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            max-height: 300px;
-            overflow-y: auto;
-            z-index: 10;
-            display: none;
-        }
-        .autocomplete-item {
-            padding: 10px 20px;
-            text-align: right;
-            cursor: pointer;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        .autocomplete-item:hover {
-            background-color: #f8f8f8;
-        }
-        .result-container {
-            padding: 20px;
-            border-radius: 10px;
-            background-color: #f8f8f8;
-            display: none;
-            margin-top: 20px;
-        }
-        .phobia-name {
-            font-size: 24px;
-            font-weight: bold;
-            color: #4285f4;
-            margin-bottom: 10px;
-        }
-        .phobia-description {
-            font-size: 18px;
-            color: #333;
-        }
-        .highlight {
-            font-weight: bold;
-            color: #4285f4;
-        }
-
-        /* Header Styles */
-        .main-header {
-            background-color: #2d3436;
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 60px;
-            width: auto;
-        }
-
-        /* Footer Styles */
-        .main-footer {
-            background-color: #2d3436;
-            color: white;
-            padding: 3rem 0 1.5rem;
-            margin-top: 4rem;
-        }
-
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .footer-section {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            align-items: flex-start;
-        }
-
-        .footer-section p {
-            color: white;
-            margin-bottom: 1rem;
-            font-weight: bold;
-        }
-
-        .footer-section ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-section a {
-            color: #ddd;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: #0984e3;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-right: -4px;
-        }
-
-        .social-icons img {
-            width: 24px;
-            height: 24px;
-            transition: opacity 0.3s ease;
-        }
-
-        .social-icons a:hover img {
-            opacity: 0.8;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            margin-top: 2rem;
-            padding-top: 1rem;
-            border-top: 1px solid #444;
-        }
-        .article-content {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 2rem;
-            background-color: white;
-            border-radius: 15px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-        }
-
-        .article-content h2 {
-            color: #2d3436;
-            margin: 1.5rem 0 1rem;
-        }
-
-        .article-content ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 1rem 0;
-        }
-
-        .article-content li {
-            margin: 0.5rem 0;
-            padding-right: 1.5rem;
-            position: relative;
-        }
-
-        .article-content li::before {
-            content: "•";
-            position: absolute;
-            right: 0;
-            color: #0984e3;
-        }
-
-        .article-content p {
-            margin: 1rem 0;
-            line-height: 1.8;
-        }
-
-        /* Responsive Styles for Header and Footer */
-        @media (max-width: 768px) {
-            .header-container {
-                padding: 0 1rem;
-            }
-            
-            .footer-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .footer-section {
-                align-items: center;
-            }
-
-            .logo img {
-                height: 50px;
-            }
-        }
-    </style>
-    <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מנוע חיפוש לסוגי פוביות - כולל שמות ומקור | Tools by Rotem</title>
+<meta name="description" content="קיימות כל כך הרבה פוביות והמידע עליהן מפוזר בכל מקום, הכלי הבא פותר את זה בעזרת מנוע חיפוש מתקדם המאפשר גישה למציאת שם של פוביה לפי מונחי חיפוש מגוונים לבחירתכם">
+<link rel="canonical" href="https://tools-by-rotem.github.io/webtools/phobia" />
+<link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"מנוע חיפוש לסוגי פוביות","url":"https://tools-by-rotem.github.io/webtools/phobia","applicationCategory":"UtilityApplication","operatingSystem":"Any","inLanguage":"he","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"איך קוראים לפחד מעכבישים?","acceptedAnswer":{"@type":"Answer","text":"ארכנופוביה (Arachnophobia)."}},
+{"@type":"Question","name":"איך קוראים לפחד מגבהים?","acceptedAnswer":{"@type":"Answer","text":"אקרופוביה (Acrophobia)."}},
+{"@type":"Question","name":"איך קוראים לפחד ממקומות סגורים?","acceptedAnswer":{"@type":"Answer","text":"קלאוסטרופוביה (Claustrophobia)."}}]}]}
+</script>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5;display:flex;flex-direction:column;min-height:100vh;margin:0;padding:0}
+.main-content{flex:1;display:flex;justify-content:center;align-items:center;padding:20px}
+.container{width:100%;max-width:800px;background:#fff;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.1);padding:30px;text-align:center}
+h1{color:#333;margin-bottom:30px}
+.search-container{position:relative;margin-bottom:20px}
+.search-input{width:100%;padding:15px 20px;font-size:18px;border:2px solid #ddd;border-radius:30px;outline:none;transition:border-color .3s}
+.search-input:focus{border-color:#4285f4}
+:focus-visible{outline:3px solid #0984e3;outline-offset:2px}
+.autocomplete-container{position:absolute;width:100%;background:#fff;border-radius:0 0 10px 10px;box-shadow:0 4px 12px rgba(0,0,0,.1);max-height:300px;overflow-y:auto;z-index:10;display:none}
+.autocomplete-item{padding:10px 20px;text-align:right;cursor:pointer;border-bottom:1px solid #f0f0f0}
+.autocomplete-item:hover,.autocomplete-item[aria-selected="true"]{background:#e8f0fe}
+.highlight{font-weight:bold;color:#4285f4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.chip{border:1px solid #ccd;background:#fff;border-radius:20px;padding:6px 14px;font-size:15px;cursor:pointer}
+.chip:hover,.chip[aria-pressed="true"]{background:#4285f4;color:#fff;border-color:#4285f4}
+.results{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;text-align:right}
+.result-card,.autocomplete-item{overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.result-card{padding:18px 20px;border-radius:10px;background:#f8f8f8;border-right:4px solid #4285f4}
+.phobia-name{overflow-wrap:anywhere;font-size:24px;font-weight:bold;color:#4285f4;margin-bottom:4px}
+.phobia-name small{font-size:16px;color:#555;font-weight:normal;display:block;direction:ltr;text-align:right;overflow-wrap:anywhere;word-break:break-all}
+.phobia-description{font-size:18px;color:#333;margin-bottom:8px}
+.meta{font-size:14px;color:#555;margin:4px 0}
+.tag{display:inline-block;background:#e8f0fe;color:#1a56c4;border-radius:12px;padding:2px 10px;font-size:13px}
+.empty{padding:16px;color:#555}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.main-header{background:#2d3436;color:#fff;padding:1rem 0;box-shadow:0 2px 5px rgba(0,0,0,.1);position:sticky;top:0;z-index:1000}
+.header-container{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:center;align-items:center}
+.logo img{height:60px;width:auto}
+.main-footer{background:#2d3436;color:#fff;padding:3rem 0 1.5rem;margin-top:4rem}
+.footer-container{max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem}
+.footer-section{display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+.footer-section p{color:#fff;margin-bottom:1rem;font-weight:bold}
+.footer-section ul{list-style:none;padding:0}
+.footer-section ul li{margin-bottom:.5rem}
+.footer-section a{color:#ddd;text-decoration:none;transition:color .3s ease}
+.footer-section a:hover{color:#0984e3}
+.social-icons{display:flex;gap:1rem;justify-content:center;margin-right:-4px}
+.social-icons img{width:24px;height:24px;transition:opacity .3s ease}
+.social-icons a:hover img{opacity:.8}
+.footer-bottom{text-align:center;margin-top:2rem;padding-top:1rem;border-top:1px solid #444}
+.article-content{max-width:800px;margin:2rem auto;padding:2rem;background:#fff;border-radius:15px;box-shadow:0 8px 16px rgba(0,0,0,.1)}
+.article-content h2{color:#2d3436;margin:1.5rem 0 1rem}
+.article-content ul{list-style-type:none;padding:0;margin:1rem 0}
+.article-content li{margin:.5rem 0;padding-right:1.5rem;position:relative}
+.article-content li::before{content:"•";position:absolute;right:0;color:#0984e3}
+.article-content p{margin:1rem 0;line-height:1.8}
+.article-content details{margin:.5rem 0}
+.article-content summary{cursor:pointer;font-weight:bold}
+@media(max-width:768px){.container{padding:20px 14px}.main-content{padding:12px}.phobia-name{font-size:20px}.phobia-description{font-size:16px}.header-container{padding:0 1rem}.footer-container{grid-template-columns:1fr;text-align:center}.footer-section{align-items:center}.logo img{height:50px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
 </head>
 <body>
-    <!-- Header -->
-    <header class="main-header">
-        <div class="header-container">
-            <a href="https://tools-by-rotem.github.io/webtools/" class="logo">
-                <img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו">
-            </a>
-        </div>
-    </header>
+<header class="main-header"><div class="header-container"><a href="https://tools-by-rotem.github.io/webtools/" class="logo"><img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו"></a></div></header>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <div class="container">
-            <h1>מנוע חיפוש לסוגי פוביות</h1>
-            <p>הקלידו שם של מצב, חפץ או פעילות כדי למצוא את הפוביה המתאימה</p>
-            
-            <div class="search-container">
-                <input type="text" class="search-input" id="searchInput" placeholder="לדוגמה: חתולים, גבהים, מים...">
-                <div class="autocomplete-container" id="autocompleteContainer"></div>
-            </div>
-            
-            <div class="result-container" id="resultContainer">
-                <div class="phobia-name" id="phobiaName"></div>
-                <div class="phobia-description" id="phobiaDescription"></div>
-            </div>
-            
-            <p>מאגר המידע מכיל מעל 200 פוביות מוכרות בעברית ואנגלית</p>
-        </div>
-    </div>
-     <article class="article-content">
-            <h2>איך להשתמש במנוע החיפוש לסוגי פוביות</h2>
-            <p>מנוע החיפוש הוא כלי פשוט למציאת שמות סוגי פוביות. כדי להתחיל:</p>
-            <ul>
-            <li><strong>התחילו להקליד</strong>: לחצו על שורת החיפוש והתחילו להקליד.</li>
-                <li><strong>בחרו מתוך ההצעות</strong>: לאחר הקלדת שתי אותיות, יופיעו הצעות לפוביות המכילות את האותיות שהקלדתם.</li>
-                <li><strong>גלו מהי הפוביה שבחרתם</strong>: בחרו את אחת מהצעות הכלי וגלו מהי סוג הפוביה שבחרתם.</li>
-            </ul>
+<div class="main-content">
+<main class="container">
+<h1>מנוע חיפוש לסוגי פוביות</h1>
+<p>הקלידו שם של מצב, חפץ או פעילות (בעברית או באנגלית) כדי למצוא את הפוביה המתאימה</p>
 
-            <h2>מה זו פוביה?</h2>
-            <p>כולנו מפחדים ממשהו, אבל יש הבדל בין פחד רגיל לבין פוביה. פוביה היא פחד עוצמתי, לא רציונלי, ומשתק ממשהו שלרוב לא באמת מסוכן. זה יכול להיות חיה, חפץ, מצב מסוים או אפילו פעולה יומיומית. אנשים שסובלים מפוביה בדרך כלל יימנעו לחלוטין ממפגש עם הדבר שמפחיד אותם, גם אם זה אומר שהם יצטרכו לשנות הרגלים או לוותר על חוויות מסוימות. במקרים קיצוניים, עצם המחשבה על הפחד יכולה לגרום לחרדה, דופק מואץ ואפילו התקף פאניקה.</p>
+<div class="search-container">
+<label for="searchInput" class="sr-only">חיפוש פוביה</label>
+<input type="text" class="search-input" id="searchInput" placeholder="לדוגמה: חתולים, גבהים, מים..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="autocompleteContainer" aria-autocomplete="list">
+<div class="autocomplete-container" id="autocompleteContainer" role="listbox" aria-label="הצעות חיפוש"></div>
+</div>
 
-            <h2>הפוביות הכי נפוצות</h2>
-            <p>יש פוביות שכמעט כל אחד מכיר, והן נפוצות בכל העולם. אחת הידועות ביותר היא אקרופוביה – הפחד מגבהים. אנשים עם הפוביה הזו עלולים להרגיש סחרחורת או חרדה גם אם הם עומדים במקום גבוה ובטוח לחלוטין, כמו מרפסת עם מעקה גבוה. פוביה נפוצה נוספת היא קלסטרופוביה, פחד ממקומות סגורים. מי שסובל ממנה עלול להרגיש חוסר אוויר, לחץ בחזה ודחף לברוח כשהוא נמצא במקומות קטנים כמו מעליות, מטוסים או אפילו חדרים עם דלת סגורה.
+<div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
+<div id="status" class="sr-only" aria-live="polite"></div>
+<div class="results" id="results"></div>
+
+<p>מאגר המידע מכיל <span id="count"></span> פוביות מוכרות</p>
+</main>
+</div>
+
+<article class="article-content">
+<h2>איך להשתמש במנוע החיפוש לסוגי פוביות</h2>
+<p>מנוע החיפוש הוא כלי פשוט למציאת שמות סוגי פוביות. כדי להתחיל:</p>
+<ul>
+<li><strong>התחילו להקליד</strong>: לחצו על שורת החיפוש והתחילו להקליד. החיפוש מבין גם רבים, יחיד ואותיות שימוש (למשל "לחתולים" ימצא את אילורופוביה).</li>
+<li><strong>בחרו מתוך ההצעות</strong>: לאחר הקלדת שתי אותיות יופיעו הצעות. אפשר לנווט ביניהן עם החצים ולבחור עם Enter.</li>
+<li><strong>גלו מהי הפוביה</strong>: תקבלו את שם הפוביה בעברית ובאנגלית. אפשר גם לסנן לפי קטגוריה או ללחוץ על "פוביה אקראית".</li>
+</ul>
+
+<h2>מה זו פוביה?</h2>
+<p>כולנו מפחדים ממשהו, אבל יש הבדל בין פחד רגיל לבין פוביה. פוביה היא פחד עוצמתי, לא רציונלי, ומשתק ממשהו שלרוב לא באמת מסוכן. זה יכול להיות חיה, חפץ, מצב מסוים או אפילו פעולה יומיומית. אנשים שסובלים מפוביה בדרך כלל יימנעו לחלוטין ממפגש עם הדבר שמפחיד אותם, גם אם זה אומר שהם יצטרכו לשנות הרגלים או לוותר על חוויות מסוימות. במקרים קיצוניים, עצם המחשבה על הפחד יכולה לגרום לחרדה, דופק מואץ ואפילו התקף פאניקה.</p>
+
+<h2>הפוביות הכי נפוצות</h2>
+<p>יש פוביות שכמעט כל אחד מכיר, והן נפוצות בכל העולם. אחת הידועות ביותר היא אקרופוביה – הפחד מגבהים. אנשים עם הפוביה הזו עלולים להרגיש סחרחורת או חרדה גם אם הם עומדים במקום גבוה ובטוח לחלוטין, כמו מרפסת עם מעקה גבוה. פוביה נפוצה נוספת היא קלסטרופוביה, פחד ממקומות סגורים. מי שסובל ממנה עלול להרגיש חוסר אוויר, לחץ בחזה ודחף לברוח כשהוא נמצא במקומות קטנים כמו מעליות, מטוסים או אפילו חדרים עם דלת סגורה.
 גם בעלי חיים מעוררים אצל רבים מאיתנו פחדים בלתי מוסברים. ארכנופוביה, הפחד מעכבישים, היא כנראה אחת הפוביות המפורסמות ביותר. יש אנשים שאפילו תמונה של עכביש יכולה לגרום להם לקפוץ בבהלה. פחד נפוץ נוסף הוא אופידיופוביה – הפחד מנחשים. למרות שזה פחד די הגיוני (כי יש נחשים מסוכנים בטבע), יש אנשים שמגיבים בהיסטריה גם לנחשים שאינם ארסיים או אפילו לצעצועי פלסטיק שנראים כמו נחש.</p>
 
-            <h2>פוביות מוזרות שלא ידעתם שקיימות</h2> 
-<p>חוץ מהפוביות ה"רגילות", יש גם כאלה שפחות מוכרות – וחלקן כל כך מוזרות, שקשה להאמין שהן אמיתיות. אחת מהן היא נומופוביה, הפחד מלהיות בלי 
-   <a href="https://tools-by-rotem.github.io/webtools/mobile-simulator"><strong>טלפון נייד</strong></a>. 
-    כשהסמארטפון הוא כבר חלק בלתי נפרד מהחיים שלנו, הרבה אנשים חווים מתח ולחץ אם הם שוכחים את הטלפון בבית, אבל עבור מי שסובל מנומופוביה, זה ממש סיוט – מספיק שהסוללה מתרוקנת או שהקליטה נעלמת כדי לעורר חרדה אמיתית.
-יש גם אנשים שסובלים מפובופוביה – פחד מהפחד עצמו. זה נשמע כמו לופ אינסופי, אבל מדובר בתופעה אמיתית שבה עצם המחשבה על פחד יכולה לגרום להתקף חרדה. פוביה מוזרה נוספת היא הפחד מהמספר 666, שנקראת בשם הארוך במיוחד: הקסאקוסיוהקסאקטה-הקספוביה. אנשים עם הפוביה הזו יעשו הכל כדי להימנע ממספר 666 – הם לא יקנו מוצרים שמחירם כולל את הספרות האלה, יסרבו לשהות בחדר עם המספר הזה ואפילו יחששו מהופעתו במספרי טלפון או לוחיות רישוי.
-ויש גם כאלה שפוחדים פשוט… מאוויר. כן, אנופוביה היא פחד מהאוויר עצמו, ויכולה לגרום לאנשים להרגיש שהם נחנקים או שיקרה להם משהו רע אם הם ינשמו אוויר "לא נקי".</p>
+<h2>פוביות מוזרות שלא ידעתם שקיימות</h2>
+<p>חוץ מהפוביות ה"רגילות", יש גם כאלה שפחות מוכרות – וחלקן כל כך מוזרות, שקשה להאמין שהן אמיתיות. אחת מהן היא נומופוביה, הפחד מלהיות בלי
+<a href="https://tools-by-rotem.github.io/webtools/mobile-simulator"><strong>טלפון נייד</strong></a>.
+כשהסמארטפון הוא כבר חלק בלתי נפרד מהחיים שלנו, הרבה אנשים חווים מתח ולחץ אם הם שוכחים את הטלפון בבית, אבל עבור מי שסובל מנומופוביה, זה ממש סיוט – מספיק שהסוללה מתרוקנת או שהקליטה נעלמת כדי לעורר חרדה אמיתית.
+יש גם אנשים שסובלים מפובופוביה – פחד מהפחד עצמו. זה נשמע כמו לופ אינסופי, אבל מדובר בתופעה אמיתית שבה עצם המחשבה על פחד יכולה לגרום להתקף חרדה. פוביה מוזרה נוספת היא הפחד מהמספר 666, שנקראת בשם הארוך במיוחד: הקסאקוסיוהקסאקונטהקסאפוביה. אנשים עם הפוביה הזו יעשו הכל כדי להימנע ממספר 666 – הם לא יקנו מוצרים שמחירם כולל את הספרות האלה, יסרבו לשהות בחדר עם המספר הזה ואפילו יחששו מהופעתו במספרי טלפון או לוחיות רישוי.
+ויש גם כאלה שמפחדים מהאוויר עצמו. ארופוביה היא פחד מאוויר ומטיסה, ואנמופוביה היא פחד מרוח.</p>
 
-            <h2>איך קוראים לפוביה מ...</h2>
-            <p>פוביות הן עולם מרתק, ואפילו קצת משעשע לפעמים. אם מסקרן אתכם לדעת אם יש שם לפחדים שלכם, או פשוט לגלות עוד פוביות מוזרות, אתם מוזמנים לחפש במנוע הפוביות. מי יודע? אולי תגלו שאתם לא היחידים שמפחדים ממקומות סגורים, עכבישים – או אפילו ממספרים.</p>
-  </article>
+<h2>איך קוראים לפוביה מ...</h2>
+<p>פוביות הן עולם מרתק, ואפילו קצת משעשע לפעמים. אם מסקרן אתכם לדעת אם יש שם לפחדים שלכם, או פשוט לגלות עוד פוביות מוזרות, אתם מוזמנים לחפש במנוע הפוביות. מי יודע? אולי תגלו שאתם לא היחידים שמפחדים ממקומות סגורים, עכבישים – או אפילו ממספרים.</p>
 
-    <!-- Footer -->
-    <footer class="main-footer">
-        <div class="footer-container">
-            <div class="footer-section">
-                <p>רשתות חברתיות</p>
-                <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/rotem-kanon" target="_blank">
-                        <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
-                    </a>
-                    <a href="https://github.com/tools-by-rotem" target="_blank">
-                        <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub">
-                    </a>
-                    <a href="https://www.tiktok.com/@rotemkanon" target="_blank">
-                        <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="Tiktok">
-                    </a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <p>ניווט באתר</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>כמויות חיפושים</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד </a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים </a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>תצוגה מקדימה</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>אופטימיזציה</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>יצירה ועיצוב</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>נגישות</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>שונות</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
-		            <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
-		            <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג’לים</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p>
-			<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-        </div>
-    </footer>
+<h2>שאלות נפוצות</h2>
+<details><summary>איך קוראים לפחד מעכבישים?</summary><p>ארכנופוביה (Arachnophobia).</p></details>
+<details><summary>איך קוראים לפחד מגבהים?</summary><p>אקרופוביה (Acrophobia).</p></details>
+<details><summary>איך קוראים לפחד ממקומות סגורים?</summary><p>קלאוסטרופוביה (Claustrophobia).</p></details>
+</article>
 
-    <script>
-        // מאגר הפוביות
-        const phobias = [
-            { name: "Ablutophobia", description: "פחד מרחצה או ניקיון", keywords: ["רחצה", "ניקיון", "מקלחת", "אמבטיה", "שטיפה", "נקי"] },
-            { name: "Acrophobia", description: "פחד מגבהים", keywords: ["גובה", "גבהים", "גבוה", "נפילה"] },
-            { name: "Aerophobia", description: "פחד מטיסה או אוויר זיהום", keywords: ["טיסה", "מטוס", "אוויר", "זיהום", "מטוסים"] },
-            { name: "Alektorophobia", description: "פחד מתרנגולות", keywords: ["תרנגול", "תרנגולת", "תרנגולות", "עוף"] },
-            { name: "Algophobia", description: "פחד מכאב", keywords: ["כאב", "כאבים", "כואב"] },
-            { name: "Agoraphobia", description: "פחד ממקומות פתוחים או צפופים", keywords: ["מקום פתוח", "צפוף", "צפיפות", "המון", "מרחב"] },
-            { name: "Agyrophobia", description: "פחד מחציית כבישים", keywords: ["כביש", "כבישים", "חצייה", "לחצות"] },
-            { name: "Aichmophobia", description: "פחד ממחטים או חפצים חדים", keywords: ["מחט", "מחטים", "חד", "חדים", "חידוד", "חודים", "דקירה"] },
-            { name: "Ailurophobia", description: "פחד מחתולים", keywords: ["חתול", "חתולים", "חתולה"] },
-            { name: "Amathophobia", description: "פחד מאבק", keywords: ["אבק", "אבקה", "לכלוך"] },
-            { name: "Amaxophobia", description: "פחד מנהיגה או מנסיעה ברכב", keywords: ["נהיגה", "רכב", "מכונית", "לנהוג", "נסיעה"] },
-            { name: "Androphobia", description: "פחד מגברים", keywords: ["גבר", "גברים", "זכר"] },
-            { name: "Anthophobia", description: "פחד מפרחים", keywords: ["פרח", "פרחים", "צמח"] },
-            { name: "Anthropophobia", description: "פחד מבני אדם או מחברה", keywords: ["אדם", "אנשים", "חברה", "בני אדם"] },
-            { name: "Aphenphosmphobia", description: "פחד ממגע פיזי", keywords: ["מגע", "לגעת", "נגיעה", "מישוש"] },
-            { name: "Aquaphobia", description: "פחד ממים או מטביעה", keywords: ["מים", "טביעה", "לטבוע", "שחייה", "לשחות", "רטיבות", "רטוב"] },
-            { name: "Arachnophobia", description: "פחד מעכבישים", keywords: ["עכביש", "עכבישים", "קורים"] },
-            { name: "Arithmophobia", description: "פחד ממספרים", keywords: ["מספר", "מספרים", "חישוב", "מתמטיקה"] },
-            { name: "Astraphobia", description: "פחד מרעמים וברקים", keywords: ["רעם", "רעמים", "ברק", "ברקים", "סערה", "סופה"] },
-            { name: "Atelophobia", description: "פחד מאי-שלמות או מהיות לא מושלם", keywords: ["מושלם", "שלמות", "אי שלמות", "פגם", "חיסרון"] },
-            { name: "Athazagoraphobia", description: "פחד מלהישכח או מהזנחה", keywords: ["שכחה", "לשכוח", "הזנחה", "להזניח", "להישכח"] },
-            { name: "Atomosophobia", description: "פחד מפצצות אטום", keywords: ["אטום", "פצצה", "גרעין", "גרעיני", "פיצוץ"] },
-            { name: "Automatonophobia", description: "פחד מבובות שעווה, רובוטים או כל דמות מלאכותית דמוית אדם", keywords: ["בובה", "רובוט", "שעווה", "מלאכותי", "דמות"] },
-            { name: "Aviophobia", description: "פחד מטיסה", keywords: ["טיסה", "מטוס", "לטוס", "תעופה"] },
-            { name: "Bacillophobia", description: "פחד מחיידקים", keywords: ["חיידק", "חיידקים", "בקטריה", "בקטריות", "זיהום"] },
-            { name: "Ballistophobia", description: "פחד מכדורים (תחמושת) או מירי", keywords: ["כדור", "ירי", "אקדח", "רובה", "נשק"] },
-            { name: "Barophobia", description: "פחד מכבידה (גרביטציה)", keywords: ["כבידה", "גרביטציה", "משקל", "כובד"] },
-            { name: "Basophobia", description: "פחד מנפילה או מהליכה", keywords: ["נפילה", "ליפול", "הליכה", "ללכת"] },
-            { name: "Bathophobia", description: "פחד מעומק (למשל, תהומות או מים עמוקים)", keywords: ["עומק", "עמוק", "תהום", "תהומות"] },
-            { name: "Batrachophobia", description: "פחד מצפרדעים או דו-חיים", keywords: ["צפרדע", "צפרדעים", "קרפדה"] },
-            { name: "Bibliophobia", description: "פחד מספרים או מקריאה", keywords: ["ספר", "ספרים", "קריאה", "לקרוא"] },
-            { name: "Blennophobia", description: "פחד מריר או מהפרשות גוף דומות", keywords: ["ריר", "הפרשה", "הפרשות", "גוף", "נוזל"] },
-            { name: "Botanophobia", description: "פחד מצמחים", keywords: ["צמח", "צמחים", "צמחייה", "פרח", "פרחים"] },
-            { name: "Bromidrosiphobia", description: "פחד מריח גוף רע", keywords: ["ריח", "גוף", "זיעה", "סירחון"] },
-            { name: "Bufonophobia", description: "פחד מקרפדות", keywords: ["קרפדה", "קרפדות", "צפרדע"] },
-            { name: "Cacophobia", description: "פחד מכיעור", keywords: ["כיעור", "מכוער", "מכוערים"] },
-            { name: "Cainophobia", description: "פחד משינויים או מחידושים", keywords: ["שינוי", "שינויים", "חידוש", "חדש"] },
-            { name: "Caligynephobia", description: "פחד מנשים יפות", keywords: ["אישה", "נשים", "יפה", "יפות"] },
-            { name: "Carcinophobia", description: "פחד מסרטן (המחלה)", keywords: ["סרטן", "מחלה", "גידול"] },
-            { name: "Cardiophobia", description: "פחד מבעיות לב או מהלב עצמו", keywords: ["לב", "דופק", "התקף", "קרדיו"] },
-            { name: "Catoptrophobia", description: "פחד ממראות", keywords: ["מראה", "מראות", "השתקפות"] },
-            { name: "Chaetophobia", description: "פחד משיער", keywords: ["שיער", "שערות", "פרווה"] },
-            { name: "Cheimatophobia", description: "פחד מקור", keywords: ["קור", "קר", "חורף", "כפור"] },
-            { name: "Cherophobia", description: "פחד משמחה או מתחושות של אושר", keywords: ["שמחה", "אושר", "שמח", "לשמוח"] },
-            { name: "Chionophobia", description: "פחד משלג", keywords: ["שלג", "מושלג", "שלגי"] },
-            { name: "Chromophobia", description: "פחד מצבעים", keywords: ["צבע", "צבעים", "צבעוני"] },
-            { name: "Chronophobia", description: "פחד מהזמן או מהעתיד", keywords: ["זמן", "עתיד", "שעון", "שעה"] },
-            { name: "Cibophobia", description: "פחד מאוכל (נקרא גם Sitophobia)", keywords: ["אוכל", "מזון", "לאכול", "ארוחה"] },
-            { name: "Claustrophobia", description: "פחד ממקומות סגורים", keywords: ["סגור", "סגירות", "צפוף", "חדר", "מעלית"] },
-            { name: "Cleithrophobia", description: "פחד מלהיות נעול או לכוד", keywords: ["נעול", "לכוד", "כלוא", "כליאה"] },
-            { name: "Cnidophobia", description: "פחד מעוקצים של מדוזות", keywords: ["מדוזה", "מדוזות", "עקיצה", "עוקץ", "ים"] },
-            { name: "Coimetrophobia", description: "פחד מבתי קברות", keywords: ["בית קברות", "קבר", "קברים", "קבורה"] },
-            { name: "Coulrophobia", description: "פחד מליצנים", keywords: ["ליצן", "ליצנים", "קרקס"] },
-            { name: "Cyberphobia", description: "פחד ממחשבים או מטכנולוגיה", keywords: ["מחשב", "טכנולוגיה", "דיגיטלי", "מחשוב"] },
-            { name: "Cynophobia", description: "פחד מכלבים", keywords: ["כלב", "כלבים", "כלבלב"] },
-            { name: "Decidophobia", description: "פחד מקבלת החלטות", keywords: ["החלטה", "להחליט", "בחירה", "לבחור"] },
-            { name: "Dendrophobia", description: "פחד מעצים", keywords: ["עץ", "עצים", "יער"] },
-            { name: "Dentophobia", description: "פחד מרופאי שיניים", keywords: ["רופא שיניים", "שיניים", "דנטלי", "שן"] },
-            { name: "Dextrophobia", description: "פחד מחפצים שנמצאים בצד הימני של הגוף", keywords: ["ימין", "ימני", "צד ימין"] },
-            { name: "Didaskaleinophobia", description: "פחד מבית ספר", keywords: ["בית ספר", "לימודים", "כיתה", "מורה"] },
-            { name: "Dipsophobia", description: "פחד משתייה אלכוהולית", keywords: ["אלכוהול", "שתייה", "לשתות", "יין", "בירה"] },
-            { name: "Domatophobia", description: "פחד מבתים או משהות בבית", keywords: ["בית", "בתים", "דירה", "מגורים"] },
-            { name: "Electrophobia", description: "פחד מחשמל", keywords: ["חשמל", "חשמלי", "התחשמלות"] },
-            { name: "Emetophobia", description: "פחד מהקאה או מהקאות של אחרים", keywords: ["הקאה", "להקיא", "בחילה"] },
-            { name: "Entomophobia", description: "פחד מחרקים", keywords: ["חרק", "חרקים", "חרקים"] },
-            { name: "Equinophobia", description: "פחד מסוסים", keywords: ["סוס", "סוסים", "סוסה"] },
-            { name: "Ergophobia", description: "פחד ממקום עבודה או מסביבה משרדית", keywords: ["עבודה", "משרד", "לעבוד", "תעסוקה"] },
-            { name: "Erotophobia", description: "פחד ממיניות או משיחות על נושאים מיניים", keywords: ["מין", "מיני", "מיניות", "אירוטי"] },
-            { name: "Felinophobia", description: "פחד מחתולים", keywords: ["חתול", "חתולים", "חתולה"] },
-            { name: "Fungophobia", description: "פחד מפטריות", keywords: ["פטרייה", "פטריות", "עובש"] },
-            { name: "Formicophobia", description: "פחד מנמלים", keywords: ["נמלה", "נמלים", "חרק"] },
-            { name: "Gephyrophobia", description: "פחד מגשרים", keywords: ["גשר", "גשרים", "מעבר"] },
-            { name: "Gerascophobia", description: "פחד מהזדקנות", keywords: ["זקנה", "להזדקן", "זקן", "מבוגר"] },
-             { name: "Gerontophobia", description: "פחד מאנשים זקנים", keywords: ["זקן", "זקנים", "זקנה", "קשיש"] },
-            { name: "Glossophobia", description: "פחד מדיבור בפני קהל", keywords: ["דיבור", "קהל", "במה", "הופעה", "נאום"] },
-            { name: "Gymnophobia", description: "פחד מעירום", keywords: ["עירום", "ערום", "עירומים", "להתפשט"] },
-            { name: "Gynophobia", description: "פחד מנשים", keywords: ["אישה", "נשים", "נקבה"] },
-            { name: "Haphephobia", description: "פחד ממגע פיזי", keywords: ["מגע", "לגעת", "נגיעה", "מישוש"] },
-            { name: "Heliophobia", description: "פחד מהשמש או מאור שמש", keywords: ["שמש", "אור", "קרינה", "שמשי"] },
-            { name: "Hemophobia", description: "פחד מדם", keywords: ["דם", "דימום", "מדמם"] },
-            { name: "Herpetophobia", description: "פחד מזוחלים", keywords: ["זוחל", "זוחלים", "נחש", "לטאה"] },
-            { name: "Hydrophobia", description: "פחד ממים", keywords: ["מים", "רטוב", "רטיבות", "שתייה"] },
-            { name: "Hypnophobia", description: "פחד משינה", keywords: ["שינה", "לישון", "רדומה"] },
-            { name: "Ichthyophobia", description: "פחד מדגים", keywords: ["דג", "דגים", "ים"] },
-            { name: "Insectophobia", description: "פחד מחרקים", keywords: ["חרק", "חרקים", "ג'וק"] },
-            { name: "Ligyrophobia", description: "פחד מרעשים חזקים", keywords: ["רעש", "רעשים", "חזק", "קול"] },
-            { name: "Lilapsophobia", description: "פחד מסופות טורנדו או הוריקן", keywords: ["סופה", "טורנדו", "הוריקן", "סערה"] },
-            { name: "Limnophobia", description: "פחד מאגמים", keywords: ["אגם", "אגמים", "מים", "ימה"] },
-            { name: "Lockiophobia", description: "פחד מלידה", keywords: ["לידה", "ללדת", "היריון", "תינוק"] },
-            { name: "Logophobia", description: "פחד ממילים", keywords: ["מילה", "מילים", "דיבור", "לדבר"] },
-            { name: "Mageirocophobia", description: "פחד מבישול", keywords: ["בישול", "לבשל", "מטבח", "אוכל"] },
-            { name: "Maieusiophobia", description: "פחד מהריון", keywords: ["הריון", "בהריון", "היריון", "לידה"] },
-            { name: "Melissophobia", description: "פחד מדבורים", keywords: ["דבורה", "דבורים", "צרעה", "עקיצה"] },
-            { name: "Metallophobia", description: "פחד ממתכות", keywords: ["מתכת", "מתכות", "ברזל", "פלדה"] },
-            { name: "Meteorophobia", description: "פחד ממטאורים", keywords: ["מטאור", "חלל", "כוכב", "שביט"] },
-            { name: "Methyphobia", description: "פחד מאלכוהול", keywords: ["אלכוהול", "שתייה", "יין", "וויסקי", "בירה"] },
-            { name: "Microphobia", description: "פחד מדברים קטנים", keywords: ["קטן", "קטנים", "זעיר"] },
-            { name: "Misophobia", description: "פחד מלכלוך", keywords: ["לכלוך", "חיידק", "חיידקים", "זיהום"] },
-            { name: "Monophobia", description: "פחד מלהיות לבד", keywords: ["לבד", "בדידות", "בודד", "בודדים"] },
-            { name: "Musophobia", description: "פחד מעכברים", keywords: ["עכבר", "עכברים", "חולדה", "חולדות", "מכרסם"] },
-            { name: "Mycophobia", description: "פחד מפטריות", keywords: ["פטרייה", "פטריות", "עובש"] },
-            { name: "Necrophobia", description: "פחד ממוות", keywords: ["מוות", "גופה", "גופות", "מת"] },
-            { name: "Nyctophobia", description: "פחד מחושך", keywords: ["חושך", "לילה", "אפלה", "חשכה"] },
-            { name: "Octophobia", description: "פחד מהמספר 8", keywords: ["שמונה", "8", "מספר"] },
-            { name: "Odontophobia", description: "פחד מרופאי שיניים", keywords: ["שיניים", "רופא שיניים", "דנטלי", "שן"] },
-            { name: "Olfactophobia", description: "פחד מריחות", keywords: ["ריח", "ריחות", "להריח"] },
-            { name: "Ombrophobia", description: "פחד מגשם", keywords: ["גשם", "מטר", "ממטרים", "רטיבות"] },
-            { name: "Oneirophobia", description: "פחד מחלומות", keywords: ["חלום", "חלומות", "לחלום", "סיוט"] },
-            { name: "Ophidiophobia", description: "פחד מנחשים", keywords: ["נחש", "נחשים", "זוחל"] },
-            { name: "Ornithophobia", description: "פחד מציפורים", keywords: ["ציפור", "ציפורים", "עוף", "עופות"] },
-            { name: "Pagophobia", description: "פחד מקרח", keywords: ["קרח", "קור", "קפוא", "קפיאה"] },
-            { name: "Papyrophobia", description: "פחד מנייר", keywords: ["נייר", "דף", "דפים"] },
-            { name: "Pathophobia", description: "פחד ממחלות", keywords: ["מחלה", "מחלות", "חולי", "לחלות"] },
-            { name: "Pediophobia", description: "פחד מבובות", keywords: ["ילד", "ילדים", "בובה", "בובות"] },
-            { name: "Phagophobia", description: "פחד מבליעה", keywords: ["בליעה", "לבלוע", "אכילה", "לאכול"] },
-            { name: "Phasmophobia", description: "פחד מרוחות רפאים", keywords: ["רוח", "רוחות", "רפאים", "שדים"] },
-            { name: "Philophobia", description: "פחד מאהבה", keywords: ["אהבה", "לאהוב", "רומנטיקה", "זוגיות"] },
-            { name: "Phonophobia", description: "פחד מרעשים", keywords: ["רעש", "קול", "צליל", "חזק"] },
-            { name: "Pogonophobia", description: "פחד מזקנים", keywords: ["זקן", "שיער פנים", "שפם"] },
-            { name: "Potamophobia", description: "פחד מנהרות", keywords: ["נהר", "נהרות", "זרימה", "מים זורמים"] },
-            { name: "Pyrophobia", description: "פחד מאש", keywords: ["אש", "שריפה", "להבה", "חום"] },
-            { name: "Ranidaphobia", description: "פחד מצפרדעים", keywords: ["צפרדע", "צפרדעים", "קרפדה"] },
-            { name: "Scolionophobia", description: "פחד מבית ספר", keywords: ["בית ספר", "לימודים", "כיתה", "מורה"] },
-            { name: "Scopophobia", description: "פחד ממבטים", keywords: ["מבט", "להסתכל", "לצפות", "עין"] },
-            { name: "Selenophobia", description: "פחד מהירח", keywords: ["ירח", "לבנה", "לילה"] },
-            { name: "Seplophobia", description: "פחד מריקבון", keywords: ["ריקבון", "רקב", "ריקבון", "עיפוש"] },
-            { name: "Sesquipedalophobia", description: "פחד ממילים ארוכות", keywords: ["מילה", "ארוכה", "ארוכות", "מילים"] },
-            { name: "Sexophobia", description: "פחד ממין", keywords: ["מין", "מיני", "מיניות", "יחסי מין"] },
-            { name: "Siderodromophobia", description: "פחד מרכבות", keywords: ["רכבת", "רכבות", "פסים", "נסיעה"] },
-            { name: "Siderophobia", description: "פחד מכוכבים", keywords: ["כוכב", "כוכבים", "שמיים", "חלל"] },
-            { name: "Sitophobia", description: "פחד מאוכל", keywords: ["אוכל", "אכילה", "לאכול", "מזון"] },
-            { name: "Soceraphobia", description: "פחד מחותנים", keywords: ["חותן", "חותנת", "חותנים", "משפחה"] },
-            { name: "Sociophobia", description: "פחד חברתי", keywords: ["חברתי", "חברה", "אנשים", "מפגש"] },
-            { name: "Sophophobia", description: "פחד מלמידה", keywords: ["למידה", "ידע", "חכמה", "לימוד"] },
-            { name: "Spectrophobia", description: "פחד ממראות", keywords: ["מראה", "השתקפות", "ראי", "מראות"] },
-            { name: "Spheksophobia", description: "פחד מצרעות", keywords: ["צרעה", "צרעות", "עקיצה", "חרק"] },
-            { name: "Stasiphobia", description: "פחד מעמידה", keywords: ["עמידה", "לעמוד", "הליכה", "ללכת"] },
-            { name: "Syngenesophobia", description: "פחד מקרובי משפחה", keywords: ["משפחה", "קרובים", "שארים", "דודים"] },
-            { name: "Tachophobia", description: "פחד ממהירות", keywords: ["מהירות", "מהיר", "תאוצה", "מרוץ"] },
-            { name: "Technophobia", description: "פחד מטכנולוגיה", keywords: ["טכנולוגיה", "מכשיר", "מחשב", "אלקטרוני"] },
-            { name: "Thalassophobia", description: "פחד מהים", keywords: ["ים", "מים", "עמוק", "אוקיינוס"] },
-            { name: "Trypanophobia", description: "פחד ממחטים", keywords: ["מחט", "זריקה", "דקירה", "עירוי"] },
-            { name: "Trypophobia", description: "פחד מחורים", keywords: ["חור", "חורים", "נקבוביות", "דפוס"] },
-            { name: "Zoophobia", description: "פחד מבעלי חיים", keywords: ["חיה", "חיות", "בעל חיים", "בעלי חיים"] },
-            { name: "Galeophobia", description: "פחד מכרישים", keywords: ["כריש", "כרישים", "ים"] }
-        ];
-        
-        // אלמנטי DOM
-        const searchInput = document.getElementById('searchInput');
-        const autocompleteContainer = document.getElementById('autocompleteContainer');
-        const resultContainer = document.getElementById('resultContainer');
-        const phobiaNameElement = document.getElementById('phobiaName');
-        const phobiaDescriptionElement = document.getElementById('phobiaDescription');
-        
-        // פונקציה לחיפוש מילות מפתח
-        function searchPhobias(query) {
-            if (!query) return [];
-            
-            query = query.trim().toLowerCase();
-            if (query.length < 2) return [];
-            
-            const results = [];
-            const addedResults = new Set(); // למנוע כפילויות
-            
-            phobias.forEach(phobia => {
-                // בדיקה אם המילה מופיעה באחת ממילות המפתח
-                const matchingKeywords = phobia.keywords.filter(keyword => 
-                    keyword.toLowerCase().includes(query) || query.includes(keyword.toLowerCase())
-                );
-                
-                if (matchingKeywords.length > 0 && !addedResults.has(phobia.name)) {
-                    results.push({
-                        phobia: phobia,
-                        keyword: matchingKeywords[0], // משתמשים במילת המפתח הראשונה שתואמת
-                        relevance: matchingKeywords.length // מספר ההתאמות משמש למיון
-                    });
-                    addedResults.add(phobia.name);
-                }
-            });
-            
-            // מיון התוצאות לפי רלוונטיות
-            return results.sort((a, b) => b.relevance - a.relevance);
-        }
-        
-        // פונקציה להצגת ההשלמה האוטומטית
-        function showAutocomplete(query) {
-            const results = searchPhobias(query);
-            
-            // ניקוי התוצאות הקודמות
-            autocompleteContainer.innerHTML = '';
-            
-            if (results.length > 0) {
-                results.slice(0, 10).forEach(result => { // מציג עד 10 תוצאות
-                    const phobia = result.phobia;
-                    const keyword = result.keyword;
-                    
-                    const item = document.createElement('div');
-                    item.className = 'autocomplete-item';
-                    
-                    // הדגשת מילת המפתח שתואמת
-                    const highlightedKeyword = keyword.replace(
-                        new RegExp('(' + query + ')', 'gi'),
-                        '<span class="highlight">$1</span>'
-                    );
-                    
-                    item.innerHTML = `${highlightedKeyword} - ${phobia.name}`;
-                    
-                    // הוספת אירוע לחיצה
-                    item.addEventListener('click', () => {
-                        showPhobiaResult(phobia);
-                        autocompleteContainer.style.display = 'none';
-                        searchInput.value = keyword;
-                    });
-                    
-                    autocompleteContainer.appendChild(item);
-                });
-                
-                autocompleteContainer.style.display = 'block';
-            } else {
-                autocompleteContainer.style.display = 'none';
-            }
-        }
-        
-        // פונקציה להצגת תוצאת החיפוש
-        function showPhobiaResult(phobia) {
-            phobiaNameElement.textContent = phobia.name;
-            phobiaDescriptionElement.textContent = phobia.description;
-            resultContainer.style.display = 'block';
-        }
-        
-        // אירועי קלט
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value;
-            showAutocomplete(query);
-            
-            // אם השדה ריק, מסתיר את תוצאות החיפוש
-            if (!query) {
-                resultContainer.style.display = 'none';
-            }
-        });
-        
-        // סגירת ההשלמה האוטומטית כשלוחצים מחוץ לה
-        document.addEventListener('click', (event) => {
-            if (!autocompleteContainer.contains(event.target) && event.target !== searchInput) {
-                autocompleteContainer.style.display = 'none';
-            }
-        });
-        
-        // מאפשר לחפש על ידי הקשה על Enter
-        searchInput.addEventListener('keypress', (event) => {
-            if (event.key === 'Enter') {
-                const query = searchInput.value;
-                const results = searchPhobias(query);
-                
-                if (results.length > 0) {
-                    showPhobiaResult(results[0].phobia);
-                    autocompleteContainer.style.display = 'none';
-                }
-            }
-        });
-        
-        // מונע סגירה של ההשלמה האוטומטית כאשר לוחצים עליה
-        autocompleteContainer.addEventListener('click', (event) => {
-            event.stopPropagation();
-        });
-    </script>
+<footer class="main-footer">
+<div class="footer-container">
+<div class="footer-section"><p>רשתות חברתיות</p><div class="social-icons">
+<a href="https://www.linkedin.com/in/rotem-kanon" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn"></a>
+<a href="https://github.com/tools-by-rotem" target="_blank" rel="noopener"><img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub"></a>
+<a href="https://www.tiktok.com/@rotemkanon" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="Tiktok"></a></div></div>
+<div class="footer-section"><p>ניווט באתר</p><ul>
+<li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li></ul></div>
+<div class="footer-section"><p>כמויות חיפושים</p><ul>
+<li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים</a></li></ul></div>
+<div class="footer-section"><p>תצוגה מקדימה</p><ul>
+<li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li></ul></div>
+<div class="footer-section"><p>אופטימיזציה</p><ul>
+<li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li></ul></div>
+<div class="footer-section"><p>יצירה ועיצוב</p><ul>
+<li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li></ul></div>
+<div class="footer-section"><p>נגישות</p><ul>
+<li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li></ul></div>
+<div class="footer-section"><p>שונות</p><ul>
+<li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג’לים</a></li>
+<li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li></ul></div>
+</div>
+<div class="footer-bottom"><p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p></div>
+</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* ===== מאגר הפוביות =====
+   פורמט שורה: שורש לועזי | שורש בעברית | הפחד מ... | מילות מפתח | קטגוריה
+   השם באנגלית = שורש + phobia, השם בעברית = שורש + פוביה.
+   להוספת פוביה: מוסיפים שורה חדשה. */
+const CATS={a:'בעלי חיים',s:'מקומות ומצבים',n:'טבע ומזג אוויר',b:'גוף ובריאות',p:'חברה ורגשות',o:'חפצים וטכנולוגיה'};
+const RAW=`
+Acro|אקרו|גבהים|גובה,גבוה,גבהים,נפילה,מרפסת|s
+Claustro|קלאוסטרו|מקומות סגורים|סגור,מעלית,חדר,צפוף,סגירות|s
+Agora|אגורא|מקומות פתוחים או צפופים|מקום פתוח,צפוף,צפיפות,המון,כיכר,מרחב|s
+Cleithro|קליתרו|להיות נעול או לכוד|נעול,לכוד,כלוא,כליאה|s
+Gephyro|גפירו|גשרים|גשר,גשרים,מעבר|s
+Amaxo|אמקסו|נהיגה ונסיעה ברכב|נהיגה,רכב,מכונית,לנהוג,נסיעה|s
+Siderodromo|סידרודרומו|רכבות|רכבת,רכבות,פסים|s
+Agyro|אגירו|חציית כבישים|כביש,כבישים,חצייה,לחצות|s
+Aero|ארו|אוויר וטיסה|טיסה,מטוס,אוויר,לטוס,תעופה,מטוסים|s
+Coimetro|קואימטרו|בתי קברות|בית קברות,קבר,קברים,קבורה|s
+Didaskaleino|דידסקלינו|בית ספר|בית ספר,לימודים,כיתה,מורה|s
+Ergo|ארגו|מקום עבודה|עבודה,משרד,לעבוד,תעסוקה|s
+Arachno|ארכנו|עכבישים|עכביש,עכבישים,קורים|a
+Ophidio|אופידיו|נחשים|נחש,נחשים,זוחל|a
+Herpeto|הרפטו|זוחלים|זוחל,זוחלים,לטאה,נחש|a
+Cyno|קינו|כלבים|כלב,כלבים,כלבלב,נביחה|a
+Ailuro|אילורו|חתולים|חתול,חתולים,חתולה,חתלתול|a
+Equino|אקווינו|סוסים|סוס,סוסים,סוסה|a
+Ornitho|אורניתו|ציפורים|ציפור,ציפורים,עוף,עופות,תרנגולת,יונה|a
+Ichthyo|איכתיו|דגים|דג,דגים,ים|a
+Galeo|גאלאו|כרישים|כריש,כרישים,ים|a
+Entomo|אנטומו|חרקים|חרק,חרקים,ג'וק,ג'וקים,יתוש|a
+Melisso|מליסו|דבורים וצרעות|דבורה,דבורים,צרעה,צרעות,עקיצה|a
+Formico|פורמיקו|נמלים|נמלה,נמלים|a
+Batracho|בטרצ'ו|צפרדעים וקרפדות|צפרדע,צפרדעים,קרפדה,קרפדות|a
+Muso|מוסו|עכברים וחולדות|עכבר,עכברים,חולדה,חולדות,מכרסם|a
+Zoo|זואו|בעלי חיים|חיה,חיות,בעל חיים,בעלי חיים|a
+Cnido|קנידו|עקיצות של מדוזות|מדוזה,מדוזות,עוקץ,ים|a
+Coulro|קולרו|ליצנים|ליצן,ליצנים,קרקס|a
+Aqua|אקווה|מים וטביעה|מים,טביעה,לטבוע,שחייה,לשחות,רטוב,רטיבות|n
+Thalasso|תלסו|ים ואוקיינוס|ים,אוקיינוס,עמוק,גלים|n
+Potamo|פוטמו|נהרות|נהר,נהרות,זרימה|n
+Astra|אסטרא|רעמים וברקים|רעם,רעמים,ברק,ברקים,סערה,סופה|n
+Chiono|כיונו|שלג|שלג,מושלג,שלגי|n
+Cheimato|כימטו|קור|קור,קר,חורף,כפור|n
+Pago|פאגו|קרח|קרח,קפוא,קפיאה|n
+Helio|הליו|שמש|שמש,אור,קרינה,שמשי|n
+Ombro|אומברו|גשם|גשם,מטר,ממטרים|n
+Anemo|אנמו|רוח|רוח,רוחות,משב|n
+Pyro|פירו|אש|אש,שריפה,להבה|n
+Dendro|דנדרו|עצים|עץ,עצים,יער|n
+Antho|אנתו|פרחים|פרח,פרחים,צמח,צמחים|n
+Myco|מיקו|פטריות|פטרייה,פטריות,עובש|n
+Nycto|ניקטו|חושך|חושך,לילה,אפלה,חשכה|n
+Seleno|סלנו|ירח|ירח,לבנה|n
+Meteoro|מטאורו|מטאורים|מטאור,חלל,שביט|n
+Hemo|המו|דם|דם,דימום,מדמם|b
+Trypano|טריפנו|זריקות ומחטים|מחט,מחטים,זריקה,דקירה,עירוי|b
+Aichmo|איכמו|חפצים חדים|חד,חדים,סכין,חודים,מחט|b
+Dento|דנטו|רופאי שיניים|שן,שיניים,רופא שיניים,דנטלי|b
+Algo|אלגו|כאב|כאב,כאבים,כואב|b
+Patho|פתו|מחלות|מחלה,מחלות,חולי,לחלות|b
+Carcino|קרצינו|סרטן|סרטן,גידול,מחלה|b
+Cardio|קרדיו|בעיות לב|לב,דופק,התקף,לבבי|b
+Emeto|אמטו|הקאה|הקאה,להקיא,בחילה|b
+Hypno|היפנו|שינה|שינה,לישון,נרדם|b
+Oneiro|אונירו|חלומות|חלום,חלומות,לחלום,סיוט|b
+Necro|נקרו|מוות וגופות|מוות,גופה,גופות,מת,מתים|b
+Toko|טוקו|לידה והיריון|לידה,ללדת,היריון,הריון,צירים|b
+Gerasco|גרסקו|הזדקנות|זקנה,להזדקן,הזדקנות|b
+Geronto|גרונטו|אנשים זקנים|זקן,זקנים,קשיש,קשישים|b
+Gymno|גימנו|עירום|עירום,ערום,להתפשט|b
+Trypo|טריפו|חורים צפופים|חור,חורים,נקבוביות|b
+Haphe|האפה|מגע פיזי|מגע,לגעת,נגיעה|b
+Abluto|אבלוטו|רחצה|רחצה,ניקיון,מקלחת,אמבטיה,שטיפה|b
+Myso|מיסו|לכלוך וחיידקים|לכלוך,חיידק,חיידקים,זיהום,אבק|b
+Bacillo|בצילו|חיידקים|חיידק,חיידקים,בקטריה,בקטריות,זיהום|b
+Cibo|ציבו|אוכל|אוכל,מזון,לאכול,ארוחה|b
+Phago|פאגו|בליעה|בליעה,לבלוע,להיחנק|b
+Mageiroco|מגירוקו|בישול|בישול,לבשל,מטבח|b
+Dipso|דיפסו|שתייה אלכוהולית|אלכוהול,שתייה,לשתות,יין,בירה|b
+Mono|מונו|להיות לבד|לבד,בדידות,בודד,בדידות|p
+Anthropo|אנתרופו|בני אדם|אדם,אנשים,חברה,בני אדם|p
+Socio|סוציו|מצבים חברתיים|חברתי,חברה,אנשים,מפגש,מסיבה|p
+Glosso|גלוסו|דיבור בפני קהל|דיבור,קהל,במה,הופעה,נאום,להרצות|p
+Philo|פילו|התאהבות וקשרים|אהבה,לאהוב,רומנטיקה,זוגיות,התאהבות|p
+Gamo|גמו|נישואין ומחויבות|נישואין,חתונה,מחויבות,זוגיות|p
+Chero|כרו|שמחה|שמחה,אושר,שמח,לשמוח|p
+Caino|קאינו|שינויים|שינוי,שינויים,חידוש,חדש|p
+Decido|דסידו|קבלת החלטות|החלטה,להחליט,בחירה,לבחור|p
+Chrono|כרונו|זמן ועתיד|זמן,עתיד,שעון,שעה|p
+Atelo|אטלו|חוסר שלמות|מושלם,שלמות,פגם,טעות|p
+Gyno|גינו|נשים|אישה,נשים,נקבה|p
+Andro|אנדרו|גברים|גבר,גברים,זכר|p
+Pogono|פוגונו|זקנים ושיער פנים|זקן,שפם,שיער פנים|p
+Phasmo|פסמו|רוחות רפאים|רוח,רוחות,רפאים,שדים,מפלצת|p
+Phobo|פובו|הפחד עצמו|פחד,פחדים,חרדה,התקף פאניקה|p
+Sopho|סופו|למידה|למידה,ידע,חכמה,לימוד|p
+Biblio|ביבליו|ספרים|ספר,ספרים,קריאה,לקרוא|o
+Logo|לוגו|מילים|מילה,מילים,דיבור,לדבר|o
+Hippopotomonstrosesquipedalio|היפופוטומונסטרוסקסיפדליו|מילים ארוכות|מילה ארוכה,מילים ארוכות,שם ארוך|o
+Arithmo|אריתמו|מספרים|מספר,מספרים,חישוב,מתמטיקה|o
+Hexakosioihexekontahexa|הקסאקוסיוהקסאקונטהקסא|המספר 666|666,שש,מספר,שטן,מספרים|o
+Triskaideka|טריסקאידקה|המספר 13|13,שלושה עשר,מספר,שישי,מזל רע|o
+Nomo|נומו|להיות בלי טלפון נייד|טלפון,נייד,סמארטפון,סוללה,קליטה,פלאפון|o
+Techno|טכנו|טכנולוגיה|טכנולוגיה,מכשיר,אלקטרוני,דיגיטלי|o
+Cyber|סייבר|מחשבים|מחשב,מחשבים,מחשוב,אינטרנט|o
+Automatono|אוטומטונו|בובות שעווה ורובוטים|בובה,רובוט,שעווה,מלאכותי,דמות|o
+Pedio|פדיו|בובות|בובה,בובות,ילד,ילדים|o
+Catoptro|קטופטרו|מראות|מראה,מראות,השתקפות|o
+Scopo|סקופו|מבטים|מבט,להסתכל,לצפות,עין,עיניים|o
+Electro|אלקטרו|חשמל|חשמל,חשמלי,התחשמלות|o
+Ballisto|באליסטו|כדורים וירי|כדור,ירי,אקדח,רובה,נשק|o
+Tacho|טאקו|מהירות|מהירות,מהיר,תאוצה,מרוץ|o
+Ligyro|ליגירו|רעשים חזקים|רעש,רעשים,חזק,פיצוץ|o
+Phono|פונו|קולות ורעשים|קול,קולות,צליל,רעש|o
+Batho|בתו|עומק|עומק,עמוק,תהום,תהומות|o
+Alektoro|אלקטורו|תרנגולות|תרנגול,תרנגולת,תרנגולות,עוף|a
+Apio|אפיו|דבורים|דבורה,דבורים,כוורת|a
+Arcto|ארקטו|דובים|דוב,דובים,דובון|a
+Lupo|לופו|זאבים|זאב,זאבים,אדם זאב|a
+Tauro|טאורו|פרות ופרים|פרה,פרות,שור,פר|a
+Chiropto|כירופטו|עטלפים|עטלף,עטלפים,ערפד|a
+Lepidoptero|לפידופטרו|פרפרים|פרפר,פרפרים,עש|a
+Scoleco|סקולקו|תולעים|תולעת,תולעים,תולעי אדמה|a
+Ostraco|אוסטרקו|פירות ים וקונכיות|פירות ים,קונכייה,סרטן,שרימפס,צדפה|a
+Pterono|פטרונו|נוצות|נוצה,נוצות,ציפורים|a
+Anatidae|אנטידה|ברווזים שמסתכלים עליך|ברווז,ברווזים,אווז|a
+Bronto|ברונטו|רעמים|רעם,רעמים,רעש|n
+Kerauno|קראונו|ברקים|ברק,ברקים,סערה|n
+Lilapso|לילפסו|טורנדו והוריקנים|טורנדו,הוריקן,סופה,סערה,רוח|n
+Seismo|סייסמו|רעידות אדמה|רעידת אדמה,רעידות אדמה,אדמה,רעש|n
+Cosmo|קוסמו|החלל והקוסמוס|חלל,קוסמוס,יקום,כוכבים|n
+Astro|אסטרו|כוכבים|כוכב,כוכבים,שמיים,לילה|n
+Ourano|אורנו|שמיים|שמיים,עננים,ענן|n
+Oro|אורו|הרים|הר,הרים,טיפוס,פסגה|n
+Hylo|היילו|יערות|יער,יערות,עצים|n
+Cremno|קרמנו|צוקים ותהומות|צוק,צוקים,תהום,מצוק|n
+Scio|סקיו|צללים|צל,צללים,חשיכה|n
+Photo|פוטו|אור|אור,אורות,בוהק,שמש|n
+Baro|בארו|כבידה|כבידה,גרביטציה,משקל,כובד|n
+Bathmo|בתמו|מדרגות ומדרונות|מדרגות,מדרון,עלייה|s
+Climaco|קלימקו|טיפוס על מדרגות|מדרגות,טיפוס,סולם|s
+Nosocome|נוסוקומה|בתי חולים|בית חולים,בתי חולים,מרפאה|s
+Ecclesio|אקלסיו|כנסיות|כנסייה,כנסיות,כנסיה|s
+Hodo|הודו|נסיעות וטיולים|נסיעה,נסיעות,טיול,טיולים,חופשה|s
+Cyclo|סיקלו|אופניים|אופניים,רכיבה,אופנוע|s
+Eremo|ארמו|בדידות ומקומות שוממים|בדידות,שממה,ריק,לבד|s
+Iatro|איאטרו|רופאים|רופא,רופאים,בדיקה,רפואה|b
+Pharmaco|פרמקו|תרופות|תרופה,תרופות,כדור,כדורים,בית מרקחת|b
+Tomo|טומו|ניתוחים|ניתוח,ניתוחים,הרדמה,חדר ניתוח|b
+Radio|רדיו|קרינה|קרינה,רנטגן,גרעין|b
+Pnigo|פניגו|חנק|חנק,להיחנק,מחנק,חנוק|b
+Obeso|אובסו|השמנה|השמנה,לעלות במשקל,משקל,שמן|b
+Dermato|דרמטו|עור ומחלות עור|עור,פריחה,אקנה,פצעים|b
+Tricho|טריכו|שיער רופף|שיער,שערות,נשירה,פאה|b
+Chiro|כירו|ידיים|יד,ידיים,אצבעות,לחיצת יד|b
+Podo|פודו|כפות רגליים|רגל,רגליים,כף רגל,אצבעות רגל|b
+Omphalo|אומפלו|טבור|טבור,פופיק|b
+Osmo|אוסמו|ריחות|ריח,ריחות,להריח,סירחון|b
+Bromidrosi|ברומידרוסי|ריח גוף רע|ריח גוף,זיעה,סירחון,הזעה|b
+Blenno|בלנו|ריר|ריר,הפרשות,נוזל|b
+Methy|מתי|אלכוהול|אלכוהול,יין,וויסקי,בירה,שתייה|b
+Oeno|אנו|יין|יין,כרם,יינות|b
+Lachano|לצ'אנו|ירקות|ירק,ירקות,סלט,ברוקולי|b
+Allium|אליום|שום|שום,בצל,שומים|b
+Carno|קרנו|בשר|בשר,בשרי,סטייק,המבורגר|b
+Arachibutyro|ארכיבוטירו|חמאת בוטנים שנדבקת לחיך|חמאת בוטנים,בוטנים,דביק,חך|b
+Turo|טורו|גבינה|גבינה,גבינות,חלב|b
+Ovo|אובו|ביצים|ביצה,ביצים,חביתה|b
+Kineto|קינטו|תנועה|תנועה,לזוז,מהר,פעולה|b
+Basi|בסי|הליכה|הליכה,ללכת,לצעוד|b
+Stasi|סטסי|עמידה|עמידה,לעמוד,לעמוד זקוף|b
+Atychi|אטיכי|כישלון|כישלון,להיכשל,טעות,כשלון|p
+Katagelo|קטגלו|לעג והשפלה|לעג,ללעוג,השפלה,בושה,מביך|p
+Gelio|גליו|צחוק|צחוק,לצחוק,צחקוק|p
+Zelo|זלו|קנאה|קנאה,לקנא,מקנא|p
+Thanato|תנטו|מוות ופטירה|מוות,גסיסה,למות,פטירה|p
+Xeno|קסנו|זרים ודברים לא מוכרים|זר,זרים,מוזר,לא מוכר,מהגרים|p
+Neo|ניאו|דברים חדשים|חדש,חידוש,חדשנות,לא מוכר|p
+Ochlo|אוכלו|המון אנשים|המון,קהל,אנשים,צפיפות,אנשים רבים|p
+Anupta|אנופטה|להישאר רווק|רווק,רווקות,להישאר לבד,זוגיות|p
+Caligyne|קליג'ינו|נשים יפות|אישה יפה,נשים יפות,יפה,יופי|p
+Hetero|הטרו|המין השני|המין השני,בני המין השני,גברים,נשים|p
+Ephebi|אפבי|בני נוער|נוער,נערים,מתבגרים,בני נוער,בני עשרה|p
+Philema|פילמה|נשיקות|נשיקה,נשיקות,לנשק,להתנשק|p
+Eroto|ארוטו|מיניות|מין,מיני,מיניות,שיחות על מין|p
+Geno|גנו|יחסי מין|יחסי מין,מין,אינטימיות|p
+Hobo|הובו|קבצנים ונזקקים|קבצן,קבצנים,עני,הומלס,הומלסים|p
+Pluto|פלוטו|עושר|עושר,עשיר,כסף,עשירים|p
+Penia|פניה|עוני|עוני,עני,חוסר כסף|p
+Chremato|כרמטו|כסף|כסף,מזומן,תשלום,לשלם,הוצאות|p
+Demono|דמונו|שדים|שד,שדים,שטן,כוחות רשע|p
+Satano|סטאנו|השטן|שטן,רוע|p
+Theo|תיאו|אלוהים ודת|אלוהים,דת,אל,דתי|p
+Hiero|הירו|כמרים וחפצים קדושים|כומר,כמרים,קדוש,דתי|p
+Stygio|סטיגיו|גיהינום|גיהינום,העולם הבא,שאול|p
+Tapho|טפו|קבורה בטעות בחיים|קבורה,קבר,קבורה חיה,ארון קבורה|p
+Terato|טרטו|מפלצות|מפלצת,מפלצות,יצורים,מפלצתי|p
+Bogy|בוגי|בוגימן והמפלצת מתחת למיטה|בוגימן,מפלצת,שד,ילדים|p
+Samhain|סמהיין|ליל כל הקדושים|האלווין,מסכות,תחפושת,ליל כל הקדושים|p
+Paraskevidekatria|פרסקווידקטריה|יום שישי ה-13|שישי,13,יום שישי,מזל רע|p
+Testo|טסטו|מבחנים|מבחן,מבחנים,בחינה,בחינות,בגרות|p
+Auto|אאוטו|להיות לבד עם עצמך|עצמי,לבד,בדידות,לבד עם עצמי|p
+Eleuthero|אלפתרו|חופש|חופש,חופשי,עצמאות|p
+Panto|פנטו|הכול|הכול,כל דבר,פחד מהכל|p
+Ideo|אידאו|רעיונות|רעיון,רעיונות,מחשבה|p
+Phronemo|פרונמו|חשיבה|חשיבה,לחשוב,מחשבות|p
+Hyalo|היאלו|זכוכית|זכוכית,זכוכיות,שבר,שברי זכוכית|o
+Xylo|קסילו|עץ וחפצים מעץ|עץ גולמי,רהיט,עץ|o
+Papyro|פפירו|נייר|נייר,דף,דפים,פתק|o
+Vesti|וסטי|בגדים|בגד,בגדים,לבוש,ללבוש|o
+Globo|גלובו|בלונים|בלון,בלונים,פיצוץ,מסיבה|o
+Telephono|טלפונו|שיחות טלפון|טלפון,שיחה,שיחות,להתקשר|o
+Choro|כורו|ריקוד|ריקוד,לרקוד,מחול,ריקודים|o
+Musico|מוזיקו|מוזיקה|מוזיקה,שיר,שירים,מנגינה|o
+Chromo|כרומו|צבעים|צבע,צבעים,צבעוני|o
+Leuko|לאוקו|הצבע הלבן|לבן,צבע לבן|o
+Melano|מלנו|הצבע השחור|שחור,צבע שחור|o
+Erythro|אריתרו|האדום והסמקה|אדום,צבע אדום,סומק,הסמקה|o
+Dextro|דקסטרו|חפצים בצד ימין|ימין,ימני,צד ימין|o
+Levo|לבו|חפצים בצד שמאל|שמאל,שמאלי,צד שמאל|o
+Octo|אוקטו|המספר 8|שמונה,8,מספר|o
+Tetra|טטרה|המספר 4|ארבע,4,מספר,ארבעה|o
+Metallo|מטלו|מתכות|מתכת,מתכות,ברזל,פלדה|o
+`;
+const phobias=RAW.trim().split('\n').map(l=>{
+  const [stem,heb,subj,kw,cat]=l.trim().split('|');
+  const s=stem;
+  return {stem:s,id:(s+'phobia').toLowerCase(),name:s+'phobia',heb:heb+'פוביה',subj,kw:kw.split(','),cat};
+});
+const POPULAR=['acrophobia','claustrophobia','arachnophobia','ophidiophobia','cynophobia','glossophobia','nyctophobia','trypanophobia','nomophobia','aquaphobia'];
+
+/* ===== נרמול ומנוע חיפוש ===== */
+const HEB=/[\u0590-\u05FF]/;
+const FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+const norm=s=>s.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/[׳'"״`\-]/g,'').trim();
+const sfx=w=>w.length>4&&/(ימ|ות)$/.test(w)?w.slice(0,-2):(w.length>3&&/[הת]$/.test(w)?w.slice(0,-1):w);
+function variants(w){
+  const s=new Set([w,sfx(w)]);let cur=[...s];
+  for(let i=0;i<2;i++){
+    cur=cur.filter(x=>x.length>=4&&/^[הובכלמש]/.test(x)).map(x=>x.slice(1));
+    cur.forEach(x=>{s.add(x);s.add(sfx(x));});
+  }
+  return s;
+}
+function lev(a,b){
+  if(Math.abs(a.length-b.length)>2)return 9;
+  const d=[];for(let i=0;i<=a.length;i++)d[i]=[i];
+  for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length];
+}
+phobias.forEach(p=>{
+  p.kv=p.kw.map(k=>{const n=norm(k);return {raw:k,n,v:variants(n)};});
+  p.hebN=norm(p.heb);p.subjN=norm(p.subj);p.nameN=p.name.toLowerCase();
+});
+function scoreTok(p,t){
+  if(!HEB.test(t)){
+    if(p.nameN.startsWith(t))return {s:75};
+    if(p.nameN.includes(t))return {s:40};
+    return {s:0};
+  }
+  const qv=variants(t);let best={s:0};
+  for(const k of p.kv){
+    let s=0;
+    if(k.n===t)s=100;
+    else if([...qv].some(x=>k.v.has(x)))s=90;
+    else if(k.n.startsWith(t))s=60;
+    else if(t.length>=3&&k.n.includes(t))s=40;
+    else if(t.length>=4&&lev(t,k.n)<=(t.length>=7?2:1))s=50;
+    if(s>best.s)best={s,k:k.raw};
+  }
+  if(p.hebN.includes(t)&&t.length>=3&&best.s<45)best={s:45};
+  if(t.length>=3&&p.subjN.includes(t)&&best.s<30)best={s:30};
+  return best;
+}
+function search(q){
+  const toks=norm(q).split(/\s+/).filter(Boolean);
+  if(!toks.length||norm(q).length<2)return [];
+  const out=[];
+  for(const p of phobias){
+    let total=0,kw=null,ok=true;
+    for(const t of toks){
+      const r=scoreTok(p,t);
+      if(!r.s){ok=false;break;}
+      total+=r.s;if(!kw&&r.k)kw=r.k;
+    }
+    if(ok)out.push({p,s:total,kw});
+  }
+  return out.sort((a,b)=>b.s-a.s||a.p.name.localeCompare(b.p.name));
+}
+
+/* ===== ממשק ===== */
+const $=id=>document.getElementById(id);
+const input=$('searchInput'),box=$('autocompleteContainer'),resultsEl=$('results'),statusEl=$('status'),chipsEl=$('chips');
+const BASE='https://tools-by-rotem.github.io/webtools/phobia';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hl(text,q){
+  const nq=norm(q),i=nq?norm(text).indexOf(nq):-1;
+  if(i<0)return esc(text);
+  return esc(text.slice(0,i))+'<span class="highlight">'+esc(text.slice(i,i+nq.length))+'</span>'+esc(text.slice(i+nq.length));
+}
+let sugg=[],active=-1;
+function closeBox(){box.style.display='none';input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;}
+function renderSugg(){
+  const q=input.value;sugg=search(q).slice(0,8);box.innerHTML='';
+  if(!sugg.length){closeBox();return;}
+  sugg.forEach((r,i)=>{
+    const d=document.createElement('div');
+    d.className='autocomplete-item';d.id='opt-'+i;d.setAttribute('role','option');d.setAttribute('aria-selected','false');
+    d.innerHTML=(r.kw?hl(r.kw,q)+' - ':'')+esc(r.p.name)+' ('+esc(r.p.heb)+')';
+    d.addEventListener('mousedown',e=>{e.preventDefault();choose(i);});
+    box.appendChild(d);
+  });
+  box.style.display='block';input.setAttribute('aria-expanded','true');active=-1;
+}
+function setActive(i){
+  [...box.children].forEach((c,j)=>c.setAttribute('aria-selected',j===i?'true':'false'));
+  active=i;
+  if(i>=0){input.setAttribute('aria-activedescendant','opt-'+i);box.children[i].scrollIntoView({block:'nearest'});}
+  else input.removeAttribute('aria-activedescendant');
+}
+function card(p){
+  return '<article class="result-card"><div class="phobia-name">'+esc(p.heb)+'<small>'+esc(p.name)+'</small></div>'+
+  '<div class="phobia-description">פחד מ'+esc(p.subj)+'</div>'+
+  '<span class="tag">'+CATS[p.cat]+'</span></article>';
+}
+function show(list,msg){
+  resultsEl.innerHTML=list.length?list.map(card).join(''):'<p class="empty">'+(msg||'לא נמצאה פוביה מתאימה. נסו מילה אחרת, שם באנגלית או בחרו קטגוריה.')+'</p>';
+  statusEl.textContent=list.length?('נמצאו '+list.length+' תוצאות'):'לא נמצאו תוצאות';
+}
+function setChips(on){[...chipsEl.children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===on?'true':'false'));}
+function choose(i){
+  const r=sugg[i];if(!r)return;
+  input.value=r.kw||r.p.name;closeBox();setChips('');
+  show([r.p]);
+}
+input.addEventListener('input',()=>{
+  renderSugg();setChips('');
+  if(!input.value.trim()){resultsEl.innerHTML='';statusEl.textContent='';}
+});
+input.addEventListener('keydown',e=>{
+  const open=box.style.display==='block';
+  if(e.key==='ArrowDown'&&open){e.preventDefault();setActive((active+1)%sugg.length);}
+  else if(e.key==='ArrowUp'&&open){e.preventDefault();setActive((active-1+sugg.length)%sugg.length);}
+  else if(e.key==='Escape')closeBox();
+  else if(e.key==='Enter'){
+    e.preventDefault();
+    if(active>=0)choose(active);
+    else{const r=search(input.value);closeBox();setChips('');show(r.slice(0,12).map(x=>x.p));}
+  }
+});
+input.addEventListener('blur',()=>setTimeout(closeBox,100));
+
+/* כפתורי קטגוריות, אקראי ופופולריות */
+function chip(label,key,fn){
+  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;b.dataset.k=key;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{input.value='';closeBox();fn();setChips(key);});chipsEl.appendChild(b);
+}
+chip('⭐ פופולריות','pop',()=>show(POPULAR.map(id=>phobias.find(p=>p.id===id))));
+chip('🎲 פוביה אקראית','rnd',()=>{const p=phobias[Math.floor(Math.random()*phobias.length)];show([p]);});
+Object.keys(CATS).forEach(k=>chip(CATS[k],k,()=>show(phobias.filter(p=>p.cat===k).sort((a,b)=>a.name.localeCompare(b.name)))));
+
+$('count').textContent=phobias.length;
+</script>
 </body>
 </html>
