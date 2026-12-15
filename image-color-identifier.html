@@ -8,498 +8,289 @@
     <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/image-color-identifier" />
     <link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
     <style>
-        * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: system-ui, -apple-system, sans-serif;
-}
-
-body {
-    font-family: system-ui, -apple-system, sans-serif;
-    text-align: center;
-    background-color: #f5f5f5;
-    color: #333;
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Header Styles */
-.main-header {
-    background-color: #2d3436;
-    color: white;
-    padding: 1rem 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.logo {
-    text-decoration: none;
-}
-
-.logo img {
-    height: 60px;
-    width: auto;
-}
-
-/* Main Content Styles */
-.main-content {
-    flex: 1;
-    padding: 2rem;
-}
-
-canvas {
-    display: none;
-}
-
-.colors {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 20px;
-}
-
-.color-box {
-    width: 150px;
-    height: 150px;
-    margin: 10px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    color: white;
-    transition: transform 0.3s ease;
-}
-
-.color-box:hover {
-    transform: scale(1.05);
-}
-
-.color-code {
-    margin-top: 10px;
-    font-size: 14px;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 5px;
-    border-radius: 5px;
-}
-
-.color-name {
-    margin-top: 5px;
-    font-size: 12px;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 3px;
-    border-radius: 5px;
-}
-
-.button {
-    padding: 10px 20px;
-    font-size: 16px;
-    color: white;
-    background-color: #007bff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin: 10px 0;
-}
-
-.button:hover {
-    background-color: #0056b3;
-}
-
-.loader {
-    display: none;
-    margin: 20px 0;
-    font-size: 18px;
-    font-weight: bold;
-    color: #555;
-}
-
-.loader:after {
-    content: '';
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    border: 4px solid rgba(0, 0, 0, 0.2);
-    border-top: 4px solid #007bff;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-right: 10px;
-}
-
-#preview {
-    max-width: 25%;
-    margin: 20px auto;
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    display: none;
-}
-
-/* Footer Styles */
-/* Footer Styles */
-.main-footer {
-    background-color: #2d3436;
-    color: white;
-    padding: 3rem 0 1.5rem;
-    margin-top: 4rem;
-}
-
-.footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-}
-
-.footer-section {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: center; /* שונה מ-flex-start ל-center */
-    text-align: center; /* נוסף יישור טקסט למרכז */
-}
-
-.footer-section p {
-    color: white;
-    margin-bottom: 1rem;
-    font-weight: bold;
-}
-
-.footer-section ul {
-    list-style: none;
-    padding: 0;
-    text-align: center; /* נוסף יישור טקסט למרכז */
-}
-
-.footer-section ul li {
-    margin-bottom: 0.5rem;
-}
-
-.footer-section a {
-    color: #ddd;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.footer-section a:hover {
-    color: #0984e3;
-}
-
-.social-icons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    margin-right: -4px;
-}
-
-.social-icons img {
-    width: 24px;
-    height: 24px;
-    transition: opacity 0.3s ease;
-}
-
-.social-icons a:hover img {
-    opacity: 0.8;
-}
-
-.footer-bottom {
-    text-align: center;
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid #444;
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-/* Responsive Styles */
-@media (max-width: 768px) {
-    .header-container {
-        padding: 0 1rem;
-    }
-
-    .footer-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-
-    .footer-section {
-        align-items: center;
-    }
-
-    #preview {
-        max-width: 100%;
-    }
-
-    .color-box {
-        width: 120px;
-        height: 120px;
-    }
-}
-    </style>
-    <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{font-family:system-ui,-apple-system,sans-serif;text-align:center;background-color:#f5f5f5;color:#333;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+.main-header{background-color:#2d3436;color:white;padding:1rem 0;box-shadow:0 2px 5px rgba(0,0,0,.1);position:sticky;top:0;z-index:1000}
+.header-container{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:center;align-items:center}
+.logo{text-decoration:none}.logo img{height:60px;width:auto}
+.main-content{flex:1;padding:2rem}
+canvas{display:none}
+.colors{display:flex;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.color-box{width:150px;height:150px;margin:10px;border-radius:10px;box-shadow:0 4px 8px rgba(0,0,0,.2);display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:bold;color:white;transition:transform .3s ease}
+.color-box:hover{transform:scale(1.05)}
+.color-code{margin-top:10px;font-size:14px;background:rgba(0,0,0,.5);padding:5px;border-radius:5px}
+.color-name{margin-top:5px;font-size:12px;background:rgba(0,0,0,.5);padding:3px;border-radius:5px}
+.button{padding:10px 20px;font-size:16px;color:white;background-color:#007bff;border:none;border-radius:5px;cursor:pointer;transition:background-color .3s ease;margin:10px 0}
+.button:hover{background-color:#0056b3}.button:disabled{opacity:.55;cursor:not-allowed}
+.loader{display:none;margin:20px 0;font-size:18px;font-weight:bold;color:#555}
+.loader:after{content:'';display:inline-block;width:20px;height:20px;border:4px solid rgba(0,0,0,.2);border-top:4px solid #007bff;border-radius:50%;animation:spin 1s linear infinite;margin-right:10px;vertical-align:middle}
+#preview{max-width:25%;margin:20px auto;border:1px solid #ccc;border-radius:10px;display:none}
+.main-footer{background-color:#2d3436;color:white;padding:3rem 0 1.5rem;margin-top:4rem}
+.footer-container{max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem}
+.footer-section{display:flex;flex-direction:column;gap:1rem;align-items:center;text-align:center}
+.footer-section p{color:white;margin-bottom:1rem;font-weight:bold}
+.footer-section ul{list-style:none;padding:0;text-align:center}
+.footer-section ul li{margin-bottom:.5rem}
+.footer-section a{color:#ddd;text-decoration:none;transition:color .3s ease}
+.footer-section a:hover{color:#0984e3}
+.social-icons{display:flex;gap:1rem;justify-content:center;margin-right:-4px}
+.social-icons img{width:24px;height:24px;transition:opacity .3s ease}
+.social-icons a:hover img{opacity:.8}
+.footer-bottom{text-align:center;margin-top:2rem;padding-top:1rem;border-top:1px solid #444}
+@keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+/* Article */
+.article-content{max-width:1000px;width:calc(100% - 40px);margin:40px auto 0;padding:0 0 30px;background:transparent;text-align:right;line-height:1.8;color:#222}
+.article-content h2,.article-content h3{color:#000;text-align:right;font-weight:700;line-height:1.4;margin:28px 0 12px;padding:0;border:0;font-size:1.35rem}
+.article-content h2:first-child{margin-top:0}
+.article-content p{margin:0 0 16px;font-size:1rem}
+.article-content ol{direction:rtl;text-align:right;padding-right:28px;margin:12px 0 24px;list-style-type:decimal}
+.article-content ol li{margin-bottom:8px;padding-right:3px}
+.article-content strong{color:#111}
+.article-content .article-intro{font-size:1rem;margin-bottom:16px}
+.article-content .article-note{background:transparent;border:0;padding:0;margin:18px 0;font-size:1rem}
+@media(max-width:768px){.article-content{width:calc(100% - 20px);margin:25px auto 0;padding:0 0 24px}.article-content h2,.article-content h3{font-size:1.2rem}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
 </head>
 <body>
-    <header class="main-header">
-        <div class="header-container">
-            <a href="https://tools-by-rotem.github.io/webtools/" class="logo">
-                <img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו">
-            </a>
-        </div>
-    </header>
+<header class="main-header">
+  <div class="header-container">
+    <a href="https://tools-by-rotem.github.io/webtools/" class="logo"><img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו"></a>
+  </div>
+</header>
+<main class="main-content">
+  <h1>זיהוי צבעי תמונה</h1>
+  <input type="file" id="imageUploader" accept="image/*" />
+  <button class="button" id="showColorsButton" disabled>זיהוי צבעים</button>
+  <div class="loader" id="loader"></div>
+  <img id="preview" alt="תצוגה מקדימה" />
+  <canvas id="canvas"></canvas>
+  <div class="colors" id="colorDisplay"></div>
+</main>
 
-    <main class="main-content">
-        <h1>זיהוי צבעי תמונה</h1>
-        <input type="file" id="imageUploader" accept="image/*" />
-        <button class="button" id="showColorsButton" disabled>זיהוי צבעים</button>
-        <div class="loader" id="loader"></div>
-        <img id="preview" alt="תצוגה מקדימה" />
-        <canvas id="canvas"></canvas>
-        <div class="colors" id="colorDisplay"></div>
-    </main>
+<section class="article-content" aria-label="מדריך ומאמר על פסיכולוגיית צבעים">
+  <h2>איך משתמשים בכלי</h2>
+  <p class="article-intro">רוצים לזהות את הצבעים שמופיעים בתמונה ולקבל את קודי ה-HEX שלהם? בעזרת הכלי תוכלו לחלץ את הצבעים המרכזיים מכל תמונה בקלות, ללא צורך בתוכנות עיצוב או ידע מקצועי.</p>
+  <ol>
+    <li><strong>העלאת תמונה:</strong> לחצו על בחירת הקובץ ובחרו תמונה מהמחשב או מהמכשיר שלכם. ניתן להעלות תמונות בפורמטים נפוצים הנתמכים בדפדפן.</li>
+    <li><strong>תצוגה מקדימה:</strong> לאחר בחירת התמונה תופיע תצוגה מקדימה שלה, שתאפשר לכם לוודא שהעליתם את הקובץ הנכון.</li>
+    <li><strong>זיהוי הצבעים:</strong> לחצו על כפתור "זיהוי צבעים" והמתינו לסיום העיבוד. הכלי יסרוק את התמונה ויזהה את הצבעים שמופיעים בה, תוך צמצום גוונים דומים.</li>
+    <li><strong>קבלת התוצאות:</strong> מתחת לתמונה יוצגו דוגמאות צבע, כאשר כל דוגמה כוללת את קוד ה-HEX ואת שם הצבע המתאים.</li>
+    <li><strong>שימוש בצבעים:</strong> העתיקו את קודי הצבעים והשתמשו בהם בפרויקטים של עיצוב גרפי, בניית אתרים, מיתוג, מצגות ועוד.</li>
+  </ol>
 
-    <footer class="main-footer">
-        <div class="footer-container">
-            <div class="footer-section">
-                <p>רשתות חברתיות</p>
-                <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/rotem-kanon" target="_blank">
-                        <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
-                    </a>
-                    <a href="https://github.com/tools-by-rotem" target="_blank">
-                        <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub">
-                    </a>
-                    <a href="https://www.tiktok.com/@rotemkanon" target="_blank">
-                        <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="Tiktok">
-                    </a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <p>ניווט באתר</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
-		   		    <li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>כמויות חיפושים</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד </a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים </a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>תצוגה מקדימה</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>אופטימיזציה</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>יצירה ועיצוב</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>נגישות</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>שונות</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
-		   		    <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
-		  		    <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג’לים</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p>
-			<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-        </div>
-    </footer>
-		
-    <script src="https://chir.ag/projects/ntc/ntc.js"></script>
-    <script>
-        let colorsReady = false;
+  <h2>פסיכולוגיית צבעים: איך בחירת צבעים משפיעה על העיצוב וחוויית המשתמש?</h2>
+  <p>צבעים הם הרבה יותר מאלמנט חזותי שנועד להפוך אתר, מוצר או תמונה לאסתטיים יותר. הם משפיעים על הדרך שבה אנחנו תופסים מידע, מגיבים למוצרים, מזהים מותגים ומקבלים החלטות. בעולם העיצוב וחוויית המשתמש (UX), בחירת צבעים היא חלק בלתי נפרד מהעברת מסרים, יצירת היררכיה חזותית והכוונת המשתמש לפעולות הרצויות.</p>
+  <p>מחקרים בתחום הפסיכולוגיה של הצבע מצביעים על קשר בין צבעים לבין רגשות, אסוציאציות ותפיסות. עם זאת, אין משמעות פסיכולוגית אחידה לכל צבע. ההשפעה תלויה בהקשר, בתרבות, בניסיון האישי, בגוון המדויק ובשילוב עם צבעים אחרים.</p>
 
-        document.getElementById('imageUploader').addEventListener('change', function(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const img = new Image();
-                    img.src = e.target.result;
-                    img.onload = function() {
-                        const canvas = document.getElementById('canvas');
-                        const ctx = canvas.getContext('2d');
-                        canvas.width = img.width;
-                        canvas.height = img.height;
-                        ctx.drawImage(img, 0, 0);
+  <h3>כחול: אמינות, ביטחון ומקצועיות</h3>
+  <p>כחול הוא אחד הצבעים הנפוצים בעולם המיתוג והעיצוב הדיגיטלי. הוא מזוהה לעיתים קרובות עם אמינות, יציבות, ביטחון ורוגע. לכן ניתן למצוא אותו במערכות פיננסיות, חברות טכנולוגיה, אתרי שירותים, מוסדות רפואיים ומוצרים שמבקשים לשדר מקצועיות.</p>
+  <p>מבחינת חוויית המשתמש, כחול יכול ליצור תחושה של ממשק מסודר ונעים לשימוש. גוונים כהים משמשים לעיתים להעברת סמכות ורצינות, בעוד שגוונים בהירים עשויים לשדר קלילות ופתיחות. שימוש יתר בכחול עלול ליצור מראה קר או גנרי, ולכן כדאי לשלב אותו עם צבעים משלימים.</p>
 
-                        const preview = document.getElementById('preview');
-                        preview.src = e.target.result;
-                        preview.style.display = 'block';
+  <h3>אדום: דחיפות, אנרגיה ותשומת לב</h3>
+  <p>אדום הוא צבע בולט במיוחד, שמושך את העין ומעורר תגובה חזותית מהירה. הוא מקושר לאנרגיה, תשוקה, התרגשות ולעיתים גם לסכנה או אזהרה.</p>
+  <p>בעיצוב ממשקים משתמשים באדום לעיתים קרובות להודעות שגיאה, התראות, אזהרות ופעולות שדורשות תשומת לב. בעולם המסחר אפשר למצוא אותו גם בכפתורי מבצעים, תוויות הנחה והודעות על מלאי מוגבל. חשוב להשתמש באדום במידה, כדי לא ליצור עומס חזותי.</p>
 
-                        colorsReady = true;
-                        document.getElementById('showColorsButton').disabled = false;
-                    };
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-        
-        document.getElementById('showColorsButton').addEventListener('click', function() {
-            if (colorsReady) {
-                const loader = document.getElementById('loader');
-                loader.style.display = 'block';
+  <h3>ירוק: טבע, צמיחה ורוגע</h3>
+  <p>ירוק מזוהה עם טבע, צמחייה, בריאות, צמיחה והתחדשות. הוא משמש מותגים בתחומי המזון, הסביבה, הבריאות, הקיימות והמוצרים האורגניים.</p>
+  <p>בממשקים דיגיטליים ירוק משמש לעיתים קרובות לסימון הצלחה, אישור פעולה, השלמת משימה או מצב תקין. גוונים בהירים עשויים לשדר רעננות ושלווה, בעוד שגוונים כהים יכולים ליצור תחושה של יציבות וטבעיות.</p>
 
-                const canvas = document.getElementById('canvas');
-                const imageData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
-                
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                    const colors = extractColors(imageData);
-                    displayColors(colors);
-                    document.getElementById('colorDisplay').scrollIntoView({ behavior: 'smooth' });
-                }, 1000);
-            }
-        });
+  <h3>צהוב וכתום: אופטימיות, יצירתיות ופעולה</h3>
+  <p>צהוב מקושר לאור, שמחה, אופטימיות ואנרגיה. הוא צבע בולט שיכול להוסיף חיוניות לעיצוב, למשוך תשומת לב ולהדגיש אלמנטים חשובים. מצד שני, שימוש נרחב בצהוב חזק עלול להקשות על הקריאה וליצור עומס חזותי.</p>
+  <p>כתום משלב חלק מהאנרגיה של האדום עם האופי החיובי שמזוהה עם צהוב. הוא נתפס לעיתים כידידותי, נגיש, יצירתי ודינמי. לכן אפשר למצוא אותו במותגים צעירים, שירותים דיגיטליים, אתרי מסחר וכפתורי הנעה לפעולה.</p>
 
-        function extractColors(imageData) {
-            const pixels = imageData.data;
-            const colorMap = {};
-            const significantColors = [];
+  <h3>סגול: יצירתיות, יוקרה ודמיון</h3>
+  <p>סגול מזוהה לעיתים עם יצירתיות, מקוריות, דמיון ותחכום. בהקשרים מסוימים הוא גם משדר יוקרה וייחודיות. מסיבה זו הוא נפוץ במותגים מתחומי היופי, האופנה, הבידור, הטכנולוגיה ומוצרי הפרימיום.</p>
+  <p>גוונים כהים של סגול יכולים ליצור תחושה מסתורית ויוקרתית, בעוד שגוונים בהירים כמו לבנדר משדרים לעיתים רכות, רוגע וקלילות.</p>
 
-            for (let i = 0; i < pixels.length; i += 4) {
-                const r = pixels[i];
-                const g = pixels[i + 1];
-                const b = pixels[i + 2];
-                const rgb = `rgb(${r}, ${g}, ${b})`;
+  <h3>שחור ולבן: מינימליזם, אלגנטיות ופשטות</h3>
+  <p>שחור ולבן הם צבעים מרכזיים בעיצוב מינימליסטי, והם מאפשרים ליצור ממשקים נקיים ומאורגנים. שחור מתקשר לעיתים עם אלגנטיות, יוקרה, סמכות ורצינות, ולכן נפוץ במותגי אופנה, מוצרים יוקרתיים ועיצובי פרימיום.</p>
+  <p>לבן מזוהה עם ניקיון, פשטות, פתיחות ומרחב. שימוש ברקע לבן מאפשר לאלמנטים אחרים לבלוט ומסייע להפחית עומס חזותי. השילוב בין שחור ללבן יוצר ניגודיות ברורה, אך חשוב להקפיד על קריאות ונוחות צפייה.</p>
 
-                if (colorMap[rgb]) {
-                    colorMap[rgb]++;
-                } else {
-                    colorMap[rgb] = 1;
-                }
-            }
+  <h3>ורוד: רכות, חום ויצירתיות</h3>
+  <p>ורוד יכול לשדר רכות, חמימות, אופטימיות, משחקיות ורגישות. הוא נפוץ בתחומי הקוסמטיקה, האופנה, הלייף סטייל, מוצרי הצריכה והמותגים שפונים לקהל צעיר.</p>
+  <p>הגוון המדויק משפיע מאוד על התחושה: ורוד בהיר עשוי להיתפס כעדין ונעים, ורוד עז יכול לשדר אנרגיה ובולטות, וורוד כהה עשוי ליצור מראה מתוחכם ובוגר יותר.</p>
 
-            const sortedColors = Object.entries(colorMap).sort((a, b) => b[1] - a[1]);
-            const threshold = 50;
+  <h3>איך בוחרים פלטת צבעים נכונה לאתר או למוצר?</h3>
+  <p>בחירת צבעים מוצלחת אינה מסתכמת בשאלה אילו צבעים יפים יותר. היא צריכה להתחשב במטרות המוצר, בקהל היעד, בסוג התוכן ובפעולות שאנחנו רוצים שהמשתמש יבצע.</p>
+  <p>אחת הגישות המקובלות היא חלוקת הצבעים לפי תפקיד:</p>
+  <ol>
+    <li><strong>צבע ראשי:</strong> הצבע שמייצג את המותג ומופיע באלמנטים מרכזיים כמו כותרות, קישורים וכפתורים.</li>
+    <li><strong>צבע משני:</strong> צבע שמשלים את הצבע הראשי ומוסיף גיוון, עומק והיררכיה חזותית.</li>
+    <li><strong>צבע הדגשה:</strong> צבע בולט שנועד למשוך תשומת לב לאלמנטים חשובים כמו כפתורי פעולה, מבצעים או הודעות.</li>
+    <li><strong>צבעי רקע:</strong> גוונים ניטרליים שמאפשרים לתוכן להיות במרכז ומונעים עומס חזותי.</li>
+  </ol>
 
-            sortedColors.forEach(([color]) => {
-                const hexColor = rgbToHex(color);
-                if (!isSimilarColor(hexColor, significantColors, threshold)) {
-                    significantColors.push(hexColor);
-                }
-            });
+  <h3>ניגודיות ונגישות: לא רק עניין של אסתטיקה</h3>
+  <p>אחד ההיבטים החשובים ביותר בבחירת צבעים הוא ניגודיות. גם פלטת צבעים יפה במיוחד לא תשרת את המשתמש אם קשה לקרוא את הטקסט או להבחין בין רכיבי הממשק.</p>
+  <p>לדוגמה, טקסט צהוב על רקע לבן עלול להיות קשה לקריאה, וכך גם טקסט אפור בהיר על רקע אפור. לעומת זאת, טקסט כהה על רקע בהיר מספק בדרך כלל ניגודיות טובה יותר.</p>
+  <p>לפי הנחיות WCAG 2.2, יחס הניגודיות המינימלי לטקסט רגיל הוא 4.5:1, ולטקסט גדול הוא 3:1 ברמת AA. חשוב גם לא להסתמך על צבע בלבד כדי להעביר מידע. למשל, הודעת שגיאה צריכה לכלול גם טקסט או סמל שמבהירים את משמעותה.</p>
 
-            return significantColors;
-        }
+  <h3>איך הכלי לזיהוי צבעים יכול לעזור בתהליך העיצוב?</h3>
+  <p>אחת הדרכים הטובות ביותר ללמוד על שילובי צבעים היא להתבונן בעיצובים קיימים ולנתח את הפלטות שבהן השתמשו המעצבים.</p>
+  <p>באמצעות הכלי תוכלו להעלות צילום של אתר שאהבתם, כרזה, לוגו, צילום טבע, עיצוב פנים או כל תמונה אחרת, ולגלות אילו צבעים מרכיבים אותה. קודי ה-HEX שתקבלו מאפשרים לכם לשחזר את הגוונים בתוכנות עיצוב ובקוד של אתרי אינטרנט.</p>
+  <p>כך תוכלו ליצור פלטות צבעים בהשראת עיצובים קיימים, לזהות שילובים מעניינים ולפתח שפה חזותית משלכם. הכלי מתאים למעצבים גרפיים, מפתחי אתרים, בעלי עסקים, יוצרי תוכן וכל מי שמתעניין בעיצוב.</p>
+  <h3>לסיכום:</h3>
+  <p>צבע הוא אחד הכלים המשמעותיים ביותר בתקשורת חזותית. בחירה נכונה יכולה לחזק את זהות המותג, לשפר את חוויית המשתמש ולהפוך מידע לנגיש וברור יותר. בעזרת זיהוי צבעים מתמונות תוכלו לקבל השראה, ללמוד משילובים קיימים וליישם אותם בפרויקטים שלכם.</p>
+</section>
 
-        function rgbToHex(rgb) {
-            const result = rgb.match(/\d+/g);
-            const hex = '#' + ((1 << 24) + (parseInt(result[0]) << 16) + (parseInt(result[1]) << 8) + parseInt(result[2])).toString(16).slice(1);
-            return hex;
-        }
-
-        function isSimilarColor(hexColor, colors, threshold) {
-            const [r1, g1, b1] = hexToRgb(hexColor);
-            for (const color of colors) {
-                const [r2, g2, b2] = hexToRgb(color);
-                const distance = Math.sqrt(
-                    Math.pow(r1 - r2, 2) +
-                    Math.pow(g1 - g2, 2) +
-                    Math.pow(b1 - b2, 2)
-                );
-                if (distance < threshold) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        function hexToRgb(hex) {
-            const bigint = parseInt(hex.slice(1), 16);
-            const r = (bigint >> 16) & 255;
-            const g = (bigint >> 8) & 255;
-            const b = bigint & 255;
-            return [r, g, b];
-        }
-
-        function displayColors(colors) {
-            const colorDisplay = document.getElementById('colorDisplay');
-            colorDisplay.innerHTML = '';
-            colors.forEach(hex => {
-                const ntcMatch = ntc.name(hex);
-                const colorBox = document.createElement('div');
-                colorBox.classList.add('color-box');
-                colorBox.style.backgroundColor = hex;
-
-                const colorCode = document.createElement('div');
-                colorCode.classList.add('color-code');
-                colorCode.innerText = hex;
-
-                const colorName = document.createElement('div');
-                colorName.classList.add('color-name');
-                colorName.innerText = ntcMatch[1];
-
-                colorBox.appendChild(colorCode);
-                colorBox.appendChild(colorName);
-                colorDisplay.appendChild(colorBox);
-            });
-        }
-    </script>
+<footer class="main-footer">
+  <div class="footer-container">
+    <div class="footer-section">
+      <p>רשתות חברתיות</p>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/rotem-kanon" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn"></a>
+        <a href="https://github.com/tools-by-rotem" target="_blank" rel="noopener"><img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub"></a>
+        <a href="https://www.tiktok.com/@rotemkanon" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="TikTok"></a>
+      </div>
+    </div>
+    <div class="footer-section"><p>ניווט באתר</p><ul>
+      <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
+    </ul></div>
+    <div class="footer-section"><p>כמויות חיפושים</p><ul>
+      <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים</a></li>
+    </ul></div>
+    <div class="footer-section"><p>תצוגה מקדימה</p><ul>
+      <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
+    </ul></div>
+    <div class="footer-section"><p>אופטימיזציה</p><ul>
+      <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
+    </ul></div>
+    <div class="footer-section"><p>יצירה ועיצוב</p><ul>
+      <li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
+    </ul></div>
+    <div class="footer-section"><p>נגישות</p><ul>
+      <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
+    </ul></div>
+    <div class="footer-section"><p>שונות</p><ul>
+      <li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג'לים</a></li>
+      <li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p></div>
+</footer>
+<script src="https://chir.ag/projects/ntc/ntc.js"></script>
+<script>
+let colorsReady = false;
+document.getElementById('imageUploader').addEventListener('change', function(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.src = e.target.result;
+      img.onload = function() {
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+        const preview = document.getElementById('preview');
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        colorsReady = true;
+        document.getElementById('showColorsButton').disabled = false;
+        document.getElementById('colorDisplay').innerHTML = '';
+      };
+    };
+    reader.readAsDataURL(file);
+  }
+});
+document.getElementById('showColorsButton').addEventListener('click', function() {
+  if (colorsReady) {
+    const loader = document.getElementById('loader');
+    loader.style.display = 'block';
+    const canvas = document.getElementById('canvas');
+    const imageData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+    setTimeout(() => {
+      loader.style.display = 'none';
+      const colors = extractColors(imageData);
+      displayColors(colors);
+      document.getElementById('colorDisplay').scrollIntoView({ behavior: 'smooth' });
+    }, 1000);
+  }
+});
+function extractColors(imageData) {
+  const pixels = imageData.data;
+  const colorMap = {};
+  const significantColors = [];
+  for (let i = 0; i < pixels.length; i += 4) {
+    const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
+    const rgb = `rgb(${r}, ${g}, ${b})`;
+    if (colorMap[rgb]) colorMap[rgb]++;
+    else colorMap[rgb] = 1;
+  }
+  const sortedColors = Object.entries(colorMap).sort((a, b) => b[1] - a[1]);
+  const threshold = 50;
+  sortedColors.forEach(([color]) => {
+    const hexColor = rgbToHex(color);
+    if (!isSimilarColor(hexColor, significantColors, threshold)) significantColors.push(hexColor);
+  });
+  return significantColors;
+}
+function rgbToHex(rgb) {
+  const result = rgb.match(/\d+/g);
+  return '#' + ((1 << 24) + (parseInt(result[0]) << 16) + (parseInt(result[1]) << 8) + parseInt(result[2])).toString(16).slice(1);
+}
+function isSimilarColor(hexColor, colors, threshold) {
+  const [r1, g1, b1] = hexToRgb(hexColor);
+  for (const color of colors) {
+    const [r2, g2, b2] = hexToRgb(color);
+    const distance = Math.sqrt(Math.pow(r1-r2,2) + Math.pow(g1-g2,2) + Math.pow(b1-b2,2));
+    if (distance < threshold) return true;
+  }
+  return false;
+}
+function hexToRgb(hex) {
+  const bigint = parseInt(hex.slice(1), 16);
+  return [(bigint >> 16) & 255, (bigint >> 8) & 255, bigint & 255];
+}
+function displayColors(colors) {
+  const colorDisplay = document.getElementById('colorDisplay');
+  colorDisplay.innerHTML = '';
+  colors.forEach(hex => {
+    const ntcMatch = ntc.name(hex);
+    const colorBox = document.createElement('div');
+    colorBox.classList.add('color-box');
+    colorBox.style.backgroundColor = hex;
+    const colorCode = document.createElement('div');
+    colorCode.classList.add('color-code');
+    colorCode.innerText = hex;
+    const colorName = document.createElement('div');
+    colorName.classList.add('color-name');
+    colorName.innerText = ntcMatch[1];
+    colorBox.appendChild(colorCode);
+    colorBox.appendChild(colorName);
+    colorDisplay.appendChild(colorBox);
+  });
+}
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
