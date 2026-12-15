@@ -48,6 +48,36 @@ canvas{display:none}
 .article-content strong{color:#111}
 .article-content .article-intro{font-size:1rem;margin-bottom:16px}
 .article-content .article-note{background:transparent;border:0;padding:0;margin:18px 0;font-size:1rem}
+.article-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+    direction: rtl;
+    text-align: right;
+}
+
+.article-content {
+    color: #222;
+    line-height: 1.8;
+}
+
+.article-content h2,
+.article-content h3 {
+    color: #000;
+    text-align: right;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .article-container {
+        margin: 15px 12px;
+        padding: 20px;
+    }
+}
 @media(max-width:768px){.article-content{width:calc(100% - 20px);margin:25px auto 0;padding:0 0 24px}.article-content h2,.article-content h3{font-size:1.2rem}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
@@ -68,6 +98,8 @@ canvas{display:none}
   <div class="colors" id="colorDisplay"></div>
 </main>
 
+ <div class="article-container">
+ <article class="article-content">
 <section class="article-content" aria-label="מדריך ומאמר על פסיכולוגיית צבעים">
   <h2>איך משתמשים בכלי</h2>
   <p class="article-intro">רוצים לזהות את הצבעים שמופיעים בתמונה ולקבל את קודי ה-HEX שלהם? בעזרת הכלי תוכלו לחלץ את הצבעים המרכזיים מכל תמונה בקלות, ללא צורך בתוכנות עיצוב או ידע מקצועי.</p>
@@ -133,6 +165,8 @@ canvas{display:none}
   <h3>לסיכום:</h3>
   <p>צבע הוא אחד הכלים המשמעותיים ביותר בתקשורת חזותית. בחירה נכונה יכולה לחזק את זהות המותג, לשפר את חוויית המשתמש ולהפוך מידע לנגיש וברור יותר. בעזרת זיהוי צבעים מתמונות תוכלו לקבל השראה, ללמוד משילובים קיימים וליישם אותם בפרויקטים שלכם.</p>
 </section>
+ </article>
+</div>
 
 <footer class="main-footer">
   <div class="footer-container">
