@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תצוגה מקדימה למודעות וקמפיינים ממומנים | Tools by Rotem</title>
+    <meta name="description" content="עומדים לפרסם את העסק שלכם בגוגל או ברשתות החברתיות בעזרת קמפיין ממומן? הכלי הבא יסייע לכם לראות איך המודעה שלכם תוצג בכל אחת מהרשתות החברתיות הפופולריות ובגוגל">
+    <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/ad-preview" />
+    <link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
+	<style>
+
+:root{--bg:#f3f5f8;--card:#fff;--text:#20242a;--muted:#68727e;--border:#dce2e8;--blue:#2864e8}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial,sans-serif;color:var(--text)}.wrap{max-width:1250px;margin:auto;padding:24px 16px}h1{font-size:30px;margin:0 0 6px}h2{font-size:19px;margin:0 0 15px}.intro{color:var(--muted);margin:0 0 20px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tabs button{border:1px solid var(--border);background:#fff;padding:11px 16px;border-radius:9px;cursor:pointer;font:inherit;font-weight:bold}.tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}.layout{display:grid;grid-template-columns:minmax(290px,390px) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;box-shadow:0 3px 12px #182b4008}.field{margin-bottom:9px}.field label{display:flex;justify-content:space-between;gap:8px;font-weight:bold;font-size:13px;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;font:inherit;border:1px solid var(--border);border-radius:8px;padding:8px;background:white;color:var(--text);min-width:0}.field input,.field select{min-height:38px}.field textarea{min-height:72px}.field label{flex-wrap:wrap;align-items:flex-start}.field label .count{white-space:nowrap;font-size:12px}.panel{min-width:0}.layout>section{min-width:0}.preview-head select{max-width:100%;min-height:36px}.stage{width:100%;min-width:0}.mock,.google{min-width:0;overflow-wrap:anywhere}.mock img,.mock video{max-width:100%}textarea{resize:vertical;min-height:68px}.count{font-weight:normal;color:var(--muted)}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.upload{font-size:13px}.hint{font-size:12px;color:var(--muted);margin-top:6px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.preview-title-tools{display:flex;align-items:center;gap:12px;min-width:0}.device-switch{display:flex;gap:5px}.device-switch button{width:36px;height:34px;border:1px solid var(--border);background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#596575}.device-switch button.active{background:#eaf0ff;border-color:var(--blue);color:var(--blue)}.direction-switch{display:flex;gap:5px}.direction-switch button{width:36px;height:34px;border:1px solid var(--border);background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#596575}.direction-switch button.active{background:#eaf0ff;border-color:var(--blue);color:var(--blue)}.direction-switch svg{width:18px;height:18px;display:block}.device-switch svg{width:18px;height:18px;display:block}.preview-head select{padding:7px 9px;border:1px solid var(--border);border-radius:7px;min-height:36px}.preview-head h2{margin:0}.preview-head select{padding:8px;border:1px solid var(--border);border-radius:7px}.stage{min-height:590px;background:#e9edf2;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}.mock{background:#fff;border:1px solid #d8dce1;border-radius:10px;overflow:hidden;box-shadow:0 5px 20px #00000012;color:#24262b;text-align:left;direction:ltr}.mock img{width:100%;object-fit:cover;display:block;background:#e4e8ec}.mock .content{padding:12px 14px}.mock .muted{font-size:12px;color:#777}.mock .primary{font-size:14px;white-space:pre-wrap;line-height:1.4;margin:8px 0}.mock .headline{font-weight:bold;font-size:15px;margin:7px 0}.mock .desc{font-size:12px;color:#68717b}.mock .cta{background:#e9edf1;border:0;border-radius:5px;padding:8px 12px;font-weight:bold;font-size:12px;margin-top:10px}.mock .social{border-top:1px solid #eee;margin-top:12px;padding-top:10px;color:#6b7280;font-size:12px}.fb{width:460px;max-width:100%}.fb .identity{padding:12px 14px 0;display:flex;align-items:center;gap:9px}.avatar{width:35px;height:35px;border-radius:50%;background:#d8e2f5;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;color:#395a9b}.fb img{aspect-ratio:1.2}.ig{width:410px;max-width:100%;border-radius:4px}.ig .identity{padding:11px;display:flex;align-items:center;gap:9px;font-weight:bold}.ig img{aspect-ratio:4/5}.ig .sponsored{font-size:11px;color:#777;font-weight:normal}.ig .cta-bar{background:#2879d7;color:white;padding:10px 14px;font-size:13px;font-weight:bold;display:flex;justify-content:space-between}.ig .under{padding:10px 12px;font-size:12px}.tt{width:340px;max-width:100%;border-radius:16px;position:relative;background:#111;color:#fff}.tt img{aspect-ratio:9/16;max-height:580px}.tt .video-overlay{position:absolute;bottom:0;left:0;right:0;padding:65px 14px 14px;background:linear-gradient(transparent,#000b 55%);color:#fff}.tt .identity{font-weight:bold;font-size:13px}.tt .primary{font-size:13px;margin:6px 0}.tt .cta{background:#fe2c55;color:white;border-radius:5px;width:100%;text-align:center;padding:10px}.tt .music{font-size:11px;margin-top:7px}.li{width:500px;max-width:100%}.li .identity{display:flex;gap:9px;align-items:center;padding:12px}.li img{aspect-ratio:1.91/1}.li .content{padding:12px}.li .foot{display:flex;justify-content:space-between;align-items:center;background:#f5f6f7;border-top:1px solid #ddd;padding:12px}.li .cta{background:#fff;border:1px solid #2874c7;color:#2874c7}.google{width:500px;max-width:100%;border:1px solid #dadce0;border-radius:8px;padding:17px 20px;direction:ltr;text-align:left;font-family:Arial,sans-serif}.stage.preview-rtl .mock,.stage.preview-rtl .google{direction:rtl;text-align:right}.stage.preview-ltr .mock,.stage.preview-ltr .google{direction:ltr;text-align:left}.google .url{font-size:13px;color:#202124}.google .adtag{font-size:12px;border:1px solid #70757a;border-radius:3px;padding:1px 4px;margin-right:5px}.google .gtitle{font-size:20px;color:#1a0dab;margin:9px 0;line-height:1.3}.google .gdesc{font-size:14px;color:#4d5156;line-height:1.45}.google .assets{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.google .assets span{color:#1a0dab;font-size:13px;border-left:1px solid #ddd;padding-left:10px}.stage.mobile-preview{background:#d8dde4}.stage.mobile-preview .mock,.stage.mobile-preview .google{width:min(100%,390px);max-width:100%;border-radius:14px}.stage.mobile-preview .li,.stage.mobile-preview .fb{width:min(100%,390px)}.stage.mobile-preview .ig{width:min(100%,390px)}.warn{font-size:12px;color:var(--muted);margin-top:12px}.hidden{display:none!important}button.action{background:#2864e8;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}.footnote{font-size:12px;color:var(--muted);margin-top:18px}.asset-section{margin-top:18px;padding-top:15px;border-top:1px solid var(--border)}.asset-row{display:flex;gap:6px;align-items:center;margin-bottom:7px}.asset-row input{flex:1;min-width:0;min-height:38px;font:inherit;border:1px solid var(--border);border-radius:8px;padding:8px;background:#fff;color:var(--text)}.remove-asset{width:36px;height:36px;flex-shrink:0;border:1px solid var(--border);border-radius:7px;background:#fff;color:#c43b42;cursor:pointer;font-size:20px;line-height:1}.add-asset{width:100%;padding:8px;border:1px dashed var(--blue);border-radius:7px;background:#f5f8ff;color:var(--blue);cursor:pointer;font:inherit;font-size:13px;font-weight:bold}.add-asset:disabled{opacity:.45;cursor:not-allowed}.asset-section .hint{margin-bottom:9px}@media(max-width:850px){
+.layout{grid-template-columns:minmax(0,1fr);gap:12px}.stage{min-height:0;padding:12px;align-items:flex-start}.wrap{padding:14px 10px}h1{font-size:25px}.panel{padding:14px;border-radius:10px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tabs button{padding:10px 7px;font-size:14px;min-height:44px}.tabs button:last-child{grid-column:1/-1}.field{margin-bottom:9px}.field input,.field select,.field textarea{font-size:16px;padding:9px}.field textarea{min-height:64px}.preview-head{align-items:center;flex-direction:row}.preview-title-tools{gap:8px}.preview-head select{width:auto;max-width:48%}.google{padding:13px;width:100%;font-size:14px}.google .gtitle{font-size:18px}.fb,.ig,.li{width:100%;max-width:100%}.tt{width:min(100%,320px);max-width:100%;margin:auto}.tt img{max-height:65vh}.mock .content{padding:10px}.mock .primary{font-size:14px}.mock .headline{overflow-wrap:anywhere}.warn{line-height:1.5}
+}
+
+.main-header {
+    background-color: #2d3436;
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img {
+    height: 60px;
+    width: auto;
+}
+
+.main-footer {
+    background-color: #2d3436;
+    color: white;
+    padding: 3rem 0 1.5rem;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+.footer-section p {
+    color: white;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    width: 100%;
+    text-align: center;
+}
+
+.footer-section ul {
+    list-style: none;
+    width: 100%;
+    text-align: center;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section a {
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+    color: #0984e3;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.social-icons img {
+    width: 24px;
+    height: 24px;
+    transition: opacity 0.3s ease;
+}
+
+.social-icons a:hover img {
+    opacity: 0.8;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #444;
+}
+
+.footer-bottom p {
+    text-align: center;
+}
+
+.article-content {
+      margin-top: 42px;
+      padding: 30px;
+      background: #fff;
+      border: 1px solid #e6ebf2;
+      border-radius: 14px;
+      color: #3b4351;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .article-content h2 {
+      margin: 28px 0 12px;
+      color: #263247;
+      font-size: 23px;
+    }
+
+    .article-content h2:first-child {
+      margin-top: 0;
+    }
+
+    .article-content h3 {
+      margin: 22px 0 8px;
+      color: #354258;
+      font-size: 18px;
+    }
+
+    .article-content p {
+      margin: 0 0 14px;
+    }
+
+    .article-content ul {
+      margin: 0 0 18px;
+      padding-right: 22px;
+    }
+
+    .article-content li {
+      margin-bottom: 8px;
+    }
+
+    .article-content a {
+      color: #386bd0;
+    }
+
+@media (max-width: 768px) {
+
+    .header-container {
+        padding: 0 1rem;
+    }
+
+    .logo img {
+        height: 50px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-section {
+        align-items: center;
+    }
+  }  
+@media(max-width:390px){.wrap{padding:10px 7px}.panel{padding:11px}.tabs button{font-size:13px}.stage{padding:7px}.google .gtitle{font-size:17px}.fb .identity,.ig .identity,.li .identity{padding:9px}}
+
+
+.tabs-mobile{display:none}
+@media(max-width:850px){.tabs-desktop{display:none}.tabs-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}.tabs-mobile button{padding:8px 5px;min-height:40px;font-size:13px}.tabs-mobile button:last-child{grid-column:1/-1}.preview-panel{scroll-margin-top:8px}}
+</style>
+    <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-container">
+        <a href="https://tools-by-rotem.github.io/webtools/" class="logo">
+            <img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו">
+        </a>
+    </div>
+</header>
+<div class="wrap">
+<h1>תצוגה מקדימה למודעות</h1><p class="intro">הזינו את תוכן המודעה, העלו תמונה או סרטון ובדקו איך הקריאייטיב עשוי להיראות בפלטפורמות השונות. התצוגה מתעדכנת בזמן אמת. אפשרויות המיקום משתנות לפי הפלטפורמה, ובחירת Mobile מצמצמת את רוחב ההדמיה.</p>
+<nav class="tabs tabs-desktop"><button class="active" data-platform="google">Google Ads</button><button data-platform="facebook">Facebook</button><button data-platform="instagram">Instagram</button><button data-platform="tiktok">TikTok</button><button data-platform="linkedin">LinkedIn</button></nav>
+<div class="layout"><section class="panel"><h2>עריכת המודעה</h2>
+<div class="field"><label>שם המותג / המפרסם</label><input id="brand" value="המותג שלכם"></div>
+<div class="field"><label>תמונה או סרטון</label><input id="media" class="upload" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"></div>
+<div class="field"><label>כתובת יעד</label><input id="url" value="www.example.co.il" placeholder="https://example.co.il"></div>
+<div class="field" id="primaryField"><label>טקסט ראשי <span class="count" id="primaryCount"></span></label><textarea id="primary">מחפשים דרך חכמה לשפר את התוצאות? הכירו את השירות שלנו ותגלו איך אפשר להתקדם.</textarea></div>
+<div class="field" id="headlineField"><label>כותרת <span class="count" id="headlineCount"></span></label><input id="headline" value="מתקדמים לתוצאות טובות יותר"></div>
+<div class="field" id="descField"><label>תיאור נוסף <span class="count" id="descCount"></span></label><input id="desc" value="פתרון מקצועי, פשוט ונוח"></div>
+<div class="field" id="ctaField"><label>כפתור פעולה</label><select id="cta"><option>למידע נוסף</option><option>קנייה</option><option>הרשמה</option><option>יצירת קשר</option><option>הורדה</option><option>בקשת הצעת מחיר</option><option>הגשת מועמדות</option><option>הזמנת תור</option><option>שליחת הודעה</option><option>צפייה עכשיו</option></select></div>
+<div class="field" id="googleFields">
+<label>כותרות Google Ads <span class="count" id="gheadCount"></span></label>
+<div class="hint">עד 15 כותרות שונות. Google עשויה לשלב עד 3 כותרות במודעה אחת. אורך מרבי לכל כותרת: 30 תווים.</div>
+<div id="gheadList"></div>
+<button type="button" class="add-asset" id="addGhead">+ הוספת כותרת</button>
+<div class="asset-section">
+<label>תיאורי Google Ads <span class="count" id="gdescCount"></span></label>
+<div class="hint">עד 4 תיאורים שונים. Google עשויה להציג עד 2 תיאורים במודעה אחת. אורך מרבי לכל תיאור: 90 תווים.</div>
+<div id="gdescList"></div>
+<button type="button" class="add-asset" id="addGdesc">+ הוספת תיאור</button>
+</div>
+</div>
+<div class="field" id="tiktokFields"><label>שם משתמש TikTok</label><input id="handle" value="brand_name"><label style="margin-top:9px">טקסט מוזיקה / סאונד</label><input id="sound" value="Original sound - brand_name"></div>
+<div class="field" id="fbFields"><label>שם דף / עמוד</label><input id="pageName" value="המותג שלכם"></div>
+<div class="field" id="liFields"><label>תיאור החברה / עמוד</label><input id="liPage" value="המותג שלכם | Company"></div>
+<button class="action" id="reset">איפוס לשדות ברירת מחדל</button></section>
+<section class="panel preview-panel"><nav class="tabs tabs-mobile" aria-label="בחירת רשת לפריוויו"><button class="active" data-platform="google">Google Ads</button><button data-platform="facebook">Facebook</button><button data-platform="instagram">Instagram</button><button data-platform="tiktok">TikTok</button><button data-platform="linkedin">LinkedIn</button></nav><div class="preview-head"><div class="preview-title-tools"><h2>תצוגה מקדימה</h2><div class="device-switch" role="group" aria-label="בחירת סוג מסך"><button type="button" id="desktopView" class="active" aria-label="תצוגת מחשב" aria-pressed="true" title="מחשב"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M8 21h8M12 17v4M9 21h6"/></svg></button><button type="button" id="mobileView" aria-label="תצוגת מובייל" aria-pressed="false" title="מובייל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/></svg></button></div><div class="direction-switch" role="group" aria-label="כיוון התצוגה"><button type="button" id="rtlView" class="active" aria-label="מימין לשמאל" aria-pressed="true" title="מימין לשמאל"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M8 10h12M4 14h16M8 18h12"/><path d="m5 8-2 2 2 2"/></svg></button><button type="button" id="ltrView" aria-label="משמאל לימין" aria-pressed="false" title="משמאל לימין"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 10h12M4 14h16M4 18h12"/><path d="m19 8 2 2-2 2"/></svg></button></div></div><select id="placement" aria-label="מיקום המודעה"></select></div><div class="stage" id="stage"></div><div class="warn">הדמיה לצורכי המחשה בלבד. הפלטפורמות עשויות לשנות מיקום, קיטוע, שילוב נכסים או עיצוב בהתאם למכשיר, למיקום המודעה, למטרה ולגרסת הממשק.</div></section></div>
+</div>
+	
+
+<article class="article-content">
+
+    <h2>איך משתמשים בכלי?</h2>
+
+    <p>
+        הכלי לתצוגה מקדימה של מודעות מאפשר להכין מודעות פרסום ולראות כיצד הן עשויות להיראות בפלטפורמות שונות, עוד לפני שמעלים אותן למערכת הפרסום.
+        השימוש בכלי פשוט ואינו דורש ידע טכני או ניסיון קודם בניהול קמפיינים.
+    </p>
+
+    <ol>
+        <li>
+            <strong>בוחרים פלטפורמת פרסום:</strong>
+            בחרו את הרשת שבה תרצו להציג את המודעה, למשל Google Ads, פייסבוק, אינסטגרם, טיקטוק או לינקדאין.
+        </li>
+        <li>
+            <strong>ממלאים את פרטי המודעה:</strong>
+            הזינו את הטקסטים הרלוונטיים, כמו כותרות, תיאורים, טקסט ראשי וקריאה לפעולה. השדות משתנים בהתאם לפלטפורמה שבחרתם.
+        </li>
+        <li>
+            <strong>מעלים תמונה או סרטון:</strong>
+            אם סוג המודעה מאפשר זאת, תוכלו להוסיף קובץ מדיה מהמחשב ולראות כיצד הוא משתלב בתצוגה.
+        </li>
+        <li>
+            <strong>בוחרים מיקום פרסום:</strong>
+            לכל פלטפורמה יש כמה מיקומי פרסום אפשריים, כמו פיד, סטוריז, רילס או תוצאות חיפוש. בחרו את המיקום שתרצו לבדוק.
+        </li>
+        <li>
+            <strong>משווים בין תצוגות שונות:</strong>
+            עברו בין תצוגת מחשב לתצוגת מובייל ובדקו כיצד המודעה נראית בכל אחת מהן. אפשר גם לשנות את כיוון התצוגה כדי לבדוק את סידור התוכן.
+        </li>
+        <li>
+            <strong>משפרים את המודעה:</strong>
+            בדקו שהטקסטים ברורים, שהתמונה מוצגת היטב ושהמסר המרכזי לא נחתך או הולך לאיבוד. חזרו לשדות העריכה ובצעו שינויים לפי הצורך.
+        </li>
+    </ol>
+
+    <p>
+        חשוב לזכור שהתצוגות בכלי הן הדמיות שנועדו לעזור בתכנון המודעות. הן אינן מבטיחות שהמודעה תיראה בדיוק כך במערכת הפרסום, שבה עשויים להיות הבדלים בהתאם לפורמט, למכשיר ולמיקום שבו היא מוצגת.
+    </p>
+
+    <h2>מהו קמפיין פרסום ממומן?</h2>
+
+    <p>
+        קמפיין פרסום ממומן מאפשר לעסקים להגיע לקהלים חדשים, להגדיל את החשיפה למוצרים ולשירותים ולייצר פניות ומכירות.
+        בניגוד לקידום אורגני, שבו החשיפה מבוססת על תוכן, דירוגים ופעילות שוטפת, בפרסום ממומן משלמים לפלטפורמה כדי להציג את המודעות בפני משתמשים בהתאם להגדרות הקמפיין.
+    </p>
+
+    <p>
+        אפשר להשתמש בפרסום ממומן למטרות שונות: הגדלת החשיפה למותג, הבאת גולשים לאתר, קבלת פניות מלקוחות פוטנציאליים, קידום מוצרים או הגדלת מכירות.
+    </p>
+
+    <p>
+        היתרון המרכזי הוא היכולת לשלוט בתקציב, לבחור קהלים, להגדיר מטרות ולמדוד את התוצאות. עם זאת, עצם ההשקעה בפרסום לא מבטיחה הצלחה. קמפיין טוב דורש תכנון, מודעות איכותיות, הגדרות נכונות ומעקב אחר הביצועים.
+    </p>
+
+    <h2>הקמת קמפיין ממומן בגוגל</h2>
+
+    <p>
+        מערכת Google Ads מאפשרת לפרסם במגוון ערוצים של גוגל, בהם מנוע החיפוש, רשת המדיה, YouTube ושירותים נוספים.
+        סוג הקמפיין שתבחרו תלוי במטרה העסקית ובאופן שבו הלקוחות הפוטנציאליים שלכם מחפשים מידע.
+    </p>
+
+    <h3>שלב 1: מגדירים את מטרת הקמפיין</h3>
+
+    <p>
+        לפני פתיחת הקמפיין, כדאי להחליט מה רוצים להשיג. האם המטרה היא להביא גולשים לאתר, לקבל שיחות טלפון, לייצר לידים או למכור מוצרים?
+    </p>
+
+    <p>
+        המטרה תשפיע על סוג הקמפיין, אסטרטגיית הבידינג ואופן מדידת ההצלחה שלו.
+    </p>
+
+    <h3>שלב 2: בוחרים סוג קמפיין</h3>
+
+    <p>
+        ב-Google Ads קיימים כמה סוגי קמפיינים מרכזיים:
+    </p>
+
+    <ul>
+        <li>
+            <strong>קמפיין חיפוש (Search):</strong>
+            מודעות טקסט שמופיעות בתוצאות החיפוש של גוגל כאשר משתמשים מחפשים ביטויים רלוונטיים.
+        </li>
+        <li>
+            <strong>קמפיין רשת המדיה (Display):</strong>
+            מודעות תמונה או באנרים שמוצגים באתרים ובאפליקציות המשתתפים ברשת המדיה.
+        </li>
+        <li>
+            <strong>קמפיין וידאו:</strong>
+            מודעות שמופיעות בעיקר ב-YouTube ובמיקומים נוספים הנתמכים על ידי גוגל.
+        </li>
+        <li>
+            <strong>קמפיין שופינג (Shopping):</strong>
+            הצגת מוצרים הכוללת תמונה, מחיר ופרטים נוספים, ומתאימה בעיקר לחנויות אונליין.
+        </li>
+        <li>
+            <strong>קמפיין Performance Max:</strong>
+            קמפיין אוטומטי שמאפשר להגיע לקהלים במגוון ערוצי הפרסום של גוגל באמצעות מערכת אחת.
+        </li>
+    </ul>
+
+    <p>
+        לא כל סוג קמפיין מתאים לכל עסק. למשל, עסק שמציע שירות מקומי עשוי להפיק תועלת מקמפיין חיפוש, בעוד שחנות אינטרנטית יכולה לבחון קמפיין שופינג או Performance Max.
+    </p>
+
+    <h3>שלב 3: בוחרים מילות מפתח וקהל יעד</h3>
+
+    <p>
+        בקמפיין חיפוש חשוב לבחור מילות מפתח שמתאימות לשירות או למוצר שמציעים. כדאי לחשוב אילו ביטויים לקוחות פוטנציאליים עשויים להקליד בגוגל, ולבחון את מידת הרלוונטיות שלהם.
+    </p>
+
+    <p>
+        חשוב להכיר גם את סוגי ההתאמה של מילות המפתח, שמאפשרים לשלוט במידה שבה החיפוש של המשתמש צריך להתאים לביטוי שהוגדר.
+        בנוסף, מומלץ להשתמש במילות מפתח שליליות כדי לצמצם הופעה בחיפושים שאינם רלוונטיים.
+    </p>
+
+    <h3>שלב 4: כותבים מודעות איכותיות</h3>
+
+    <p>
+        מודעת חיפוש טובה צריכה להסביר במהירות מה העסק מציע ולמה כדאי לבחור בו.
+        מומלץ לשלב בכותרות ובתיאורים את השירות או המוצר, יתרונות מרכזיים וקריאה ברורה לפעולה.
+    </p>
+
+    <p>
+        במודעות החיפוש הרספונסיביות של גוגל אפשר להזין מספר כותרות ותיאורים, והמערכת משלבת ביניהם כדי למצוא שילובים מתאימים.
+        לכן כדאי להכין מראש כמה ניסוחים שונים ולא להסתפק בכותרת אחת שחוזרת על עצמה.
+    </p>
+
+    <h3>שלב 5: מגדירים תקציב ואסטרטגיית בידינג</h3>
+
+    <p>
+        בשלב הזה קובעים כמה כסף מוכנים להשקיע בקמפיין ובוחרים כיצד גוגל תנהל את הצעות המחיר במכרזי הפרסום.
+    </p>
+
+    <p>
+        אפשר לבחור באסטרטגיות שמכוונות לקליקים, להמרות, לערך המרות או לחשיפה, בהתאם למטרה ולהגדרות הזמינות בחשבון.
+        חשוב להתאים את האסטרטגיה לנתונים שיש למערכת ולא לבחור בה רק משום שהיא נשמעת מתקדמת.
+    </p>
+
+    <h3>שלב 6: מגדירים דף נחיתה ומעקב המרות</h3>
+
+    <p>
+        המודעה היא רק חלק מתהליך הפרסום. לאחר שהמשתמש לוחץ עליה, הוא מגיע לאתר או לדף נחיתה, ושם צריך להמשיך את המסר שהופיע במודעה.
+    </p>
+
+    <p>
+        דף נחיתה טוב צריך להיות ברור, נוח לשימוש ולהציג דרך פשוטה לבצע את הפעולה הרצויה.
+        במקביל, חשוב להגדיר מעקב המרות כדי למדוד פעולות כמו רכישה, שליחת טופס או שיחת טלפון.
+        בלי מדידה תקינה, קשה להבין אם הקמפיין באמת מייצר תוצאות.
+    </p>
+
+    <h2>הקמת קמפיין ממומן ברשתות החברתיות</h2>
+
+    <p>
+        פרסום ברשתות החברתיות פועל בצורה שונה במקצת מפרסום במנועי חיפוש.
+        במקום להמתין שמשתמש יחפש מוצר או שירות, אפשר להציג לו מודעות תוך כדי גלישה בפיד, צפייה בסרטונים או שימוש בפלטפורמה.
+    </p>
+
+    <p>
+        האפשרות להגיע לקהלים לפי תחומי עניין, מאפיינים והתנהגות מאפשרת לעסקים לחשוף את עצמם גם בפני אנשים שעדיין לא מכירים אותם.
+    </p>
+
+    <h3>שלב 1: בוחרים את הפלטפורמה המתאימה</h3>
+
+    <p>
+        לא כל רשת חברתית מתאימה לכל עסק. כדאי לבחור את הפלטפורמה לפי סוג הקהל, אופי המוצר וסוג התוכן שאפשר לייצר.
+    </p>
+
+    <ul>
+        <li>
+            <strong>פייסבוק:</strong>
+            מתאימה למגוון רחב של עסקים, קהלים ומטרות פרסום.
+        </li>
+        <li>
+            <strong>אינסטגרם:</strong>
+            מתאימה במיוחד למוצרים ושירותים שאפשר להציג בצורה חזותית, באמצעות תמונות, סרטונים וסטוריז.
+        </li>
+        <li>
+            <strong>טיקטוק:</strong>
+            מתאימה לתוכן וידאו קצר, יצירתי ודינמי, שמטרתו לתפוס את תשומת הלב של המשתמשים.
+        </li>
+        <li>
+            <strong>לינקדאין:</strong>
+            מתאימה בעיקר לפרסום עסקי, שירותים מקצועיים, גיוס עובדים ופעילות מול קהלים עסקיים.
+        </li>
+    </ul>
+
+    <h3>שלב 2: מגדירים את מטרת הקמפיין</h3>
+
+    <p>
+        בדומה לגוגל, גם ברשתות החברתיות צריך להחליט מה רוצים להשיג.
+        מערכות הפרסום מציעות מטרות שונות, כמו חשיפה, תנועה לאתר, מעורבות, לידים או מכירות.
+    </p>
+
+    <p>
+        בחירת המטרה משפיעה על אופן הצגת המודעות ועל סוג המשתמשים שהמערכת תנסה להגיע אליהם.
+        לדוגמה, קמפיין שמטרתו להביא תנועה לאתר אינו בהכרח הקמפיין המתאים אם המטרה האמיתית היא לקבל פניות מלקוחות.
+    </p>
+
+    <h3>שלב 3: מגדירים קהל יעד</h3>
+
+    <p>
+        אחד היתרונות של פרסום ברשתות החברתיות הוא האפשרות להגדיר למי יוצגו המודעות.
+    </p>
+
+    <p>
+        אפשר להשתמש במאפיינים כמו גיל, מיקום גיאוגרפי, שפה, תחומי עניין והתנהגויות, בהתאם לאפשרויות של כל פלטפורמה ולמגבלות החלות על סוג המודעה.
+    </p>
+
+    <p>
+        אפשרות נוספת היא שימוש בקהלים מותאמים אישית, למשל אנשים שביקרו באתר, רשימת לקוחות קיימת או משתמשים שקיימו אינטראקציה עם התוכן.
+        במקרים מסוימים אפשר גם ליצור קהלים דומים על בסיס קהל קיים.
+    </p>
+
+    <p>
+        כדאי להימנע מהגדרה צרה מדי של הקהל כבר בתחילת הדרך. קהל קטן מדי עלול להגביל את החשיפה ולהקשות על המערכת למצוא משתמשים מתאימים.
+    </p>
+
+    <h3>שלב 4: יוצרים מודעה שמתאימה לפלטפורמה</h3>
+
+    <p>
+        לכל רשת חברתית יש מאפיינים שונים, ולכן לא מומלץ להשתמש באותו קובץ מודעה בדיוק בכל מקום.
+    </p>
+
+    <p>
+        בפייסבוק ובאינסטגרם אפשר להשתמש בתמונות, סרטונים, קרוסלות ופורמטים נוספים.
+        בטיקטוק מומלץ להתאים את התוכן לאופי הסרטונים שמופיעים בפיד, ובלינקדאין כדאי להקפיד על מסר מקצועי שמתאים לקהל העסקי.
+    </p>
+
+    <p>
+        מעבר לפורמט, חשוב להתאים גם את הטקסט. מודעה טובה צריכה לתפוס את תשומת הלב, להעביר מסר ברור ולהניע לפעולה.
+        כדאי להציג יתרון ממשי של המוצר או השירות ולא להסתפק בסיסמאות כלליות.
+    </p>
+
+    <h3>שלב 5: בוחרים מיקומי פרסום</h3>
+
+    <p>
+        ברוב הפלטפורמות אפשר לבחור היכן המודעות יוצגו. למשל, בפייסבוק ובאינסטגרם ניתן להציג מודעות בפיד, בסטוריז, ברילס ובמיקומים נוספים.
+    </p>
+
+    <p>
+        אפשר לתת למערכת לבחור את המיקומים באופן אוטומטי או להגדיר אותם ידנית.
+        הבחירה תלויה בסוג התוכן ובאופן שבו רוצים להגיע לקהל.
+    </p>
+
+    <p>
+        כדאי לוודא שהתמונות והסרטונים מתאימים למיקומים שנבחרו.
+        תמונה שמתאימה לפיד אינה בהכרח תיראה טוב בסטורי, וסרטון בפורמט אופקי עלול להיות פחות מתאים לצפייה במסך אנכי.
+    </p>
+
+    <h3>שלב 6: מגדירים תקציב ומעלים את הקמפיין</h3>
+
+    <p>
+        לאחר בחירת הקהל, המודעות והמיקומים, מגדירים את התקציב ואת משך הפעילות של הקמפיין.
+        אפשר להגדיר תקציב יומי או תקציב כולל לתקופת הפרסום, בהתאם לאפשרויות הפלטפורמה.
+    </p>
+
+    <p>
+        לפני הפרסום כדאי לעבור על כל ההגדרות, לבדוק את הקישורים, לוודא שהמודעה מוצגת בצורה תקינה ולוודא שמנגנוני המדידה פועלים.
+    </p>
+
+    <h2>איך יודעים אם הקמפיין מצליח?</h2>
+
+    <p>
+        אחד היתרונות של פרסום דיגיטלי הוא האפשרות למדוד כמעט כל שלב בתהליך.
+        עם זאת, לא כל נתון מעיד בהכרח על הצלחה עסקית.
+        אלה כמה מדדים שכדאי להכיר:
+    </p>
+
+    <p>
+        <strong>חשיפות (Impressions):</strong>
+        מספר הפעמים שבהן המודעה הוצגה למשתמשים. משתמש אחד יכול לייצר מספר חשיפות.
+    </p>
+
+    <p>
+        <strong>הגעה (Reach):</strong>
+        מספר המשתמשים הייחודיים שנחשפו למודעה.
+    </p>
+
+    <p>
+        <strong>שיעור הקלקה (CTR):</strong>
+        היחס בין מספר הקליקים למספר החשיפות. מדד שיכול לעזור להבין עד כמה המודעה מעודדת משתמשים להקליק.
+    </p>
+
+    <p>
+        <strong>עלות לקליק (CPC):</strong>
+        הסכום הממוצע שמשלמים עבור כל קליק על המודעה.
+    </p>
+
+    <p>
+        <strong>עלות להמרה (CPA):</strong>
+        העלות הממוצעת של השגת פעולה רצויה, כמו ליד או רכישה.
+    </p>
+
+    <p>
+        <strong>שיעור המרה (Conversion Rate):</strong>
+        אחוז המשתמשים שביצעו פעולה רצויה מתוך כלל המשתמשים שנמדדו בתהליך.
+    </p>
+
+    <p>
+        <strong>החזר על הוצאות פרסום (ROAS):</strong>
+        היחס בין ההכנסות שיוחסו לפרסום לבין ההוצאה על הפרסום.
+        המדד שימושי במיוחד בקמפיינים שמטרתם מכירות, אך אינו מחליף בחינה של הרווחיות בפועל.
+    </p>
+
+    <p>
+        חשוב לבחון את המדדים ביחס למטרה העסקית.
+        קמפיין שמייצר הרבה חשיפות וקליקים לא בהכרח מצליח אם הוא לא מביא לקוחות או מכירות.
+    </p>
+
+    <h2>טעויות נפוצות שכדאי להימנע מהן</h2>
+
+    <p>
+        <strong>העלאת מודעה בלי להגדיר מטרה ברורה:</strong>
+        בלי לדעת מה רוצים להשיג, קשה לבחור את סוג הקמפיין ולמדוד את התוצאות.
+    </p>
+
+    <p>
+        <strong>שימוש באותה מודעה בכל הפלטפורמות:</strong>
+        לכל רשת חברתית יש פורמטים, קהלים והרגלי שימוש שונים. התאמה של התוכן יכולה לשפר את חוויית המשתמש ואת ביצועי המודעה.
+    </p>
+
+    <p>
+        <strong>התעלמות מחוויית המשתמש באתר:</strong>
+        גם מודעה מצוינת לא תעזור אם הגולש מגיע לדף איטי, לא ברור או לא מותאם למובייל.
+    </p>
+
+    <p>
+        <strong>היעדר מעקב המרות:</strong>
+        בלי מדידה של פעולות המשתמשים, אי אפשר לדעת אילו קמפיינים באמת מייצרים ערך לעסק.
+    </p>
+
+    <p>
+        <strong>שינויים תכופים מדי:</strong>
+        מערכות הפרסום זקוקות לזמן ולנתונים כדי ללמוד ולשפר את הביצועים. שינויים רבים מדי בפרק זמן קצר עלולים להקשות על ניתוח התוצאות.
+    </p>
+
+    <p>
+        <strong>התמקדות בקליקים במקום בתוצאות:</strong>
+        המטרה היא לא בהכרח להביא כמה שיותר גולשים, אלא להגיע לאנשים שיש להם סיכוי להפוך ללקוחות.
+    </p>
+
+    <h2>לסיכום: כך בונים קמפיין ממומן בצורה נכונה</h2>
+
+    <p>
+        הקמת קמפיין ממומן מוצלח מתחילה הרבה לפני שלוחצים על כפתור הפרסום.
+        צריך להגדיר מטרה, לבחור פלטפורמה וקהל יעד, להכין מודעות מתאימות, להגדיר תקציב ולוודא שאפשר למדוד את התוצאות.
+    </p>
+
+    <p>
+        כדאי להשקיע זמן גם בבדיקת המודעות לפני העלאתן לאוויר.
+        תצוגה מקדימה מאפשרת לזהות בעיות בטקסט, בתמונה או בהתאמה למכשירים ולמיקומי הפרסום השונים, ולבצע שיפורים עוד בשלב ההכנה.
+    </p>
+
+    <p>
+        בסופו של דבר, קמפיין טוב הוא לא רק מודעה שנראית טוב, אלא תהליך שמחבר בין מסר נכון, קהל מתאים, חוויית משתמש טובה ומדידה שמאפשרת להשתפר לאורך זמן.
+    </p>
+
+</article>
+	
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-section">
+            <p>רשתות חברתיות</p>
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/rotem-kanon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
+                </a>
+                <a href="https://github.com/tools-by-rotem">
+                    <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub">
+                </a>
+                <a href="https://www.tiktok.com/@rotemkanon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="TikTok">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <p>ניווט באתר</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>כמויות חיפושים</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>תצוגה מקדימה</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>אופטימיזציה</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>יצירה ועיצוב</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>נגישות</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>שונות</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג'לים</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p>
+    </div>
+
+</footer>
+
+<div id="printContainer" class="print-container">
+    <div id="printScore"></div>
+    <div id="printReport"></div>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+(()=>{const $=id=>document.getElementById(id);let platform='google',mediaUrl='',deviceMode='desktop',previewDirection='rtl';const defaults={brand:'המותג שלכם',url:'www.example.co.il',primary:'מחפשים דרך חכמה לשפר את התוצאות? הכירו את השירות שלנו ותגלו איך אפשר להתקדם.',headline:'מתקדמים לתוצאות טובות יותר',desc:'פתרון מקצועי, פשוט ונוח',cta:'למידע נוסף',gheads:['מתקדמים לתוצאות טובות יותר','פתרון מקצועי לעסק','בדקו איך אפשר להתקדם'].join('\n'),gdescs:['פתרון מקצועי, פשוט ונוח. היכנסו עכשיו לפרטים נוספים.','השאירו פרטים ונחזור אליכם עם מענה מותאם.'].join('\n'),handle:'brand_name',sound:'Original sound - brand_name',pageName:'המותג שלכם',liPage:'המותג שלכם | Company'};
+function val(id){return $(id).value.trim()}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function count(id,max,target){let n=$(id).value.length;$(target).textContent=max?`${n}/${max}`:`${n} תווים`;$(target).style.color=max&&n>max?'#c43b42':''}
+const MAX_HEADLINES=15,MAX_DESCRIPTIONS=4;
+function getGoogleAssets(type){const list=$(type==='headline'?'gheadList':'gdescList');return [...list.querySelectorAll('input')].map(input=>input.value.trim()).filter(Boolean)}
+function updateGoogleAssetCount(){const headlines=$('gheadList').querySelectorAll('input').length,descriptions=$('gdescList').querySelectorAll('input').length;$('gheadCount').textContent=`${headlines}/${MAX_HEADLINES}`;$('gdescCount').textContent=`${descriptions}/${MAX_DESCRIPTIONS}`;$('addGhead').disabled=headlines>=MAX_HEADLINES;$('addGdesc').disabled=descriptions>=MAX_DESCRIPTIONS;$('addGhead').textContent=headlines>=MAX_HEADLINES?'הגעתם למגבלת הכותרות':'+ הוספת כותרת';$('addGdesc').textContent=descriptions>=MAX_DESCRIPTIONS?'הגעתם למגבלת התיאורים':'+ הוספת תיאור'}
+function addGoogleAsset(type,value=''){const isHeadline=type==='headline',list=$(isHeadline?'gheadList':'gdescList'),max=isHeadline?MAX_HEADLINES:MAX_DESCRIPTIONS;if(list.querySelectorAll('input').length>=max)return;const row=document.createElement('div');row.className='asset-row';const input=document.createElement('input');input.type='text';input.maxLength=isHeadline?30:90;input.placeholder=isHeadline?'הזינו כותרת':'הזינו תיאור';input.value=value;input.setAttribute('aria-label',isHeadline?'כותרת Google Ads':'תיאור Google Ads');const remove=document.createElement('button');remove.type='button';remove.className='remove-asset';remove.textContent='×';remove.setAttribute('aria-label','הסרת שדה');input.addEventListener('input',()=>{render()});remove.addEventListener('click',()=>{row.remove();updateGoogleAssetCount();render()});row.append(input,remove);list.appendChild(row);updateGoogleAssetCount()}
+function initializeGoogleAssets(){$('gheadList').innerHTML='';$('gdescList').innerHTML='';defaults.gheads.split('\n').filter(Boolean).forEach(value=>addGoogleAsset('headline',value));defaults.gdescs.split('\n').filter(Boolean).forEach(value=>addGoogleAsset('description',value))}
+$('addGhead').addEventListener('click',()=>{addGoogleAsset('headline');const inputs=$('gheadList').querySelectorAll('input');inputs[inputs.length-1]?.focus();render()});
+$('addGdesc').addEventListener('click',()=>{addGoogleAsset('description');const inputs=$('gdescList').querySelectorAll('input');inputs[inputs.length-1]?.focus();render()});
+const placements={
+ google:[['search','תוצאות חיפוש Google']],
+ facebook:[['feed','Feed'],['stories','Stories'],['reels','Reels']],
+ instagram:[['feed','Feed'],['stories','Stories'],['reels','Reels'],['explore','Explore']],
+ tiktok:[['feed','For You Feed'],['search','תוצאות חיפוש TikTok']],
+ linkedin:[['feed','Feed'],['right','Right Rail (מחשב)']]
+};
+function updatePlacements(preferred){const sel=$('placement'),opts=placements[platform]||placements.google;sel.innerHTML=opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');sel.value=opts.some(x=>x[0]===preferred)?preferred:opts[0][0];}
+function mediaMarkup(ratio='1.2'){if(!mediaUrl)return `<div style="aspect-ratio:${ratio};background:linear-gradient(135deg,#d9e3f4,#f2dfe8);display:flex;align-items:center;justify-content:center;color:#6b7280;font-size:14px">תמונה / קריאייטיב של המודעה</div>`;if(mediaUrl.startsWith('video:'))return `<video src="${mediaUrl.slice(6)}" controls muted style="width:100%;max-height:580px;object-fit:cover;display:block;background:#111"></video>`;return `<img src="${mediaUrl}" alt="קריאייטיב מודעה">`}
+function render(){let brand=esc(val('brand')||'המותג שלכם'),url=esc(val('url')||'www.example.co.il'),primary=esc(val('primary')),head=esc(val('headline')),desc=esc(val('desc')),cta=esc(val('cta')),img=mediaMarkup(platform==='tiktok'||['stories','reels'].includes($('placement').value)?'9/16':platform==='instagram'&&$('placement').value==='explore'?'4/5':'1.2'),stage=$('stage');stage.classList.toggle('mobile-preview',deviceMode==='mobile');stage.classList.toggle('preview-rtl',previewDirection==='rtl');stage.classList.toggle('preview-ltr',previewDirection==='ltr');$('googleFields').classList.toggle('hidden',platform!=='google');$('tiktokFields').classList.toggle('hidden',platform!=='tiktok');$('fbFields').classList.toggle('hidden',platform!=='facebook');$('liFields').classList.toggle('hidden',platform!=='linkedin');$('headlineField').classList.toggle('hidden',platform==='google');$('descField').classList.toggle('hidden',platform==='google');$('primaryField').classList.toggle('hidden',platform==='google');
+if(platform==='google'){let hs=getGoogleAssets('headline'),ds=getGoogleAssets('description');stage.innerHTML=`<div class="google"><div class="url"><span class="adtag">מודעה</span>${url}</div><div class="gtitle">${esc(hs.slice(0,3).join(' | ')||head)}</div><div class="gdesc">${esc(ds.slice(0,2).join(' ')||desc)}</div><div class="assets"><span>מידע נוסף</span><span>יצירת קשר</span><span>שירותים</span></div></div>`}
+if(platform==='facebook'){stage.innerHTML=`<article class="mock fb"><div class="identity"><span class="avatar">${brand.slice(0,1)}</span><div><b>${esc(val('pageName')||brand)}</b><div class="muted">ממומן · ${url}</div></div></div><div class="content"><div class="primary">${primary}</div></div>${img}<div class="content"><div class="muted">${url}</div><div class="headline">${head}</div><div class="desc">${desc}</div><button class="cta">${cta}</button><div class="social">אהבתי　　תגובה　　שיתוף</div></div></article>`}
+if(platform==='instagram'){stage.innerHTML=`<article class="mock ig"><div class="identity"><span class="avatar">${brand.slice(0,1)}</span><div>${brand}<div class="sponsored">ממומן</div></div><span style="margin-right:auto">•••</span></div>${img}<div class="cta-bar"><span>${cta}</span><span>›</span></div><div class="under"><b>${brand}</b> ${primary}<div class="muted" style="margin-top:5px">${url}</div></div></article>`}
+if(platform==='tiktok'){stage.innerHTML=`<article class="mock tt">${img}<div class="video-overlay"><div class="identity">${esc(val('handle')||brand)} · ממומן</div><div class="primary">${primary}</div><div class="cta">${cta}　›</div><div class="music">♫ ${esc(val('sound'))}</div></div></article>`}
+if(platform==='linkedin'){stage.innerHTML=`<article class="mock li"><div class="identity"><span class="avatar">${brand.slice(0,1)}</span><div><b>${esc(val('liPage')||brand)}</b><div class="muted">ממומן · LinkedIn</div></div></div><div class="content"><div class="primary">${primary}</div></div>${img}<div class="foot"><div><b>${head}</b><div class="desc">${url} · ${desc}</div></div><button class="cta">${cta}</button></div><div class="content"><div class="social">אהבתי　　תגובה　　שיתוף</div></div></article>`}
+count('primary',platform==='facebook'||platform==='instagram'?125:platform==='linkedin'?150:0,'primaryCount');count('headline',platform==='google'?30:platform==='linkedin'?70:40,'headlineCount');count('desc',platform==='linkedin'?100:30,'descCount');}
+document.querySelectorAll('[data-platform]').forEach(b=>b.onclick=()=>{platform=b.dataset.platform;document.querySelectorAll('[data-platform]').forEach(x=>x.classList.toggle('active',x.dataset.platform===platform));updatePlacements(platform==='google'?'search':'feed');render()});['brand','url','primary','headline','desc','cta','handle','sound','pageName','liPage','placement'].forEach(id=>$(id).addEventListener('input',render));$('rtlView').onclick=()=>{previewDirection='rtl';$('rtlView').classList.add('active');$('ltrView').classList.remove('active');$('rtlView').setAttribute('aria-pressed','true');$('ltrView').setAttribute('aria-pressed','false');render()};$('ltrView').onclick=()=>{previewDirection='ltr';$('ltrView').classList.add('active');$('rtlView').classList.remove('active');$('ltrView').setAttribute('aria-pressed','true');$('rtlView').setAttribute('aria-pressed','false');render()};$('desktopView').onclick=()=>{deviceMode='desktop';$('desktopView').classList.add('active');$('mobileView').classList.remove('active');$('desktopView').setAttribute('aria-pressed','true');$('mobileView').setAttribute('aria-pressed','false');render()};$('mobileView').onclick=()=>{deviceMode='mobile';$('mobileView').classList.add('active');$('desktopView').classList.remove('active');$('mobileView').setAttribute('aria-pressed','true');$('desktopView').setAttribute('aria-pressed','false');render()};$('media').onchange=e=>{let f=e.target.files[0];if(!f){mediaUrl='';render();return}if(mediaUrl.startsWith('blob:'))URL.revokeObjectURL(mediaUrl);mediaUrl=(f.type.startsWith('video/')?'video:':'')+URL.createObjectURL(f);render()};$('reset').onclick=()=>{Object.entries(defaults).forEach(([k,v])=>{if(k!=='gheads'&&k!=='gdescs')$(k).value=v});initializeGoogleAssets();$('media').value='';if(mediaUrl.startsWith('blob:'))URL.revokeObjectURL(mediaUrl);mediaUrl='';render()};$('placement').onchange=render;initializeGoogleAssets();updatePlacements('search');render();})();
+</script>
+</body>
+</html>
