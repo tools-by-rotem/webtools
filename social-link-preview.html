@@ -539,7 +539,7 @@
                     <img id="whatsappImage" src="" alt="תמונה ראשית" class="whatsapp-main-image">
                     <h3 id="whatsappTitle" class="whatsapp-title">כותרת</h3>
                     <p id="whatsappDescription" class="whatsapp-description">תיאור</p>
-                    <a id="whatsappUrl" href="" class="whatsapp-url"></a>
+                    <span id="whatsappUrl" class="whatsapp-url"></span>
                 </div>
             </div>
         </div>
@@ -674,7 +674,7 @@
       document.getElementById('whatsappTitle').textContent = metaData.title;
       document.getElementById('whatsappDescription').textContent = metaData.description;
       document.getElementById('whatsappImage').src = metaData.image;
-      document.getElementById('whatsappUrl').href = url;
+      document.getElementById('whatsappUrl').textContent = url;
 
       // עדכון התוכן של הפוסט בלינקדאין
       document.querySelector('.linkedin-post-content').textContent = metaData.description;
