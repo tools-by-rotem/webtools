@@ -7,695 +7,80 @@
     <meta name="description" content="מדורגים בתחתית העמוד הראשון ורוצים לדעת כמה גולשים יכולים להיות לכם בראש דף התוצאות של גוגל? הכלי יעזור לכם לבדוק כמה גולשים מגיעים לאתרי המתחרים שלכם ">
     <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/competitors-traffic" />
     <link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
-
     <style>
-        :root {
-            --primary-color: #6366f1;
-            --primary-hover: #4f46e5;
-            --secondary-color: #f9fafb;
-            --text-color: #1f2937;
-            --light-text: #6b7280;
-            --success-color: #10b981;
-            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-            --input-border: #e5e7eb;
-            --tooltip-bg: #374151;
-            --error-color: #ef4444;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f5f5;
-            background-image: linear-gradient(135deg, #f5f5f5 0%, #e0e7ff 100%);
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            color: var(--text-color);
-        }
-        
-        .main-content {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0px 20px;
-        }
-        
-        .container {
-            width: 90%;
-            max-width: 500px;
-            background-color: white;
-            border-radius: 16px;
-            box-shadow: var(--card-shadow);
-            padding: 32px;
-            margin: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .container::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 6px;
-            background: linear-gradient(90deg, var(--primary-color), #a78bfa);
-        }
-        
-        h1 {
-            color: var(--text-color);
-            margin-top: 0;
-            margin-bottom: 32px;
-            font-size: 24px;
-            font-weight: 700;
-            text-align: center;
-        }
-        
-        .form-group {
-            margin-bottom: 24px;
-            position: relative;
-        }
-        
-        label {
-            display: flex;
-            align-items: center;
-            margin-bottom: 8px;
-            font-weight: 500;
-            color: var(--text-color);
-            font-size: 14px;
-        }
-        
-        .tooltip {
-            position: relative;
-            display: inline-block;
-            margin-right: 8px;
-            cursor: help;
-        }
-        
-        .tooltip-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 18px;
-            height: 18px;
-            background-color: #e5e7eb;
-            color: #6b7280;
-            border-radius: 50%;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        
-        .tooltip-text {
-            visibility: hidden;
-            width: 220px;
-            background-color: var(--tooltip-bg);
-            color: white;
-            text-align: center;
-            border-radius: 6px;
-            padding: 10px;
-            position: absolute;
-            z-index: 1;
-            bottom: 125%;
-            left: 50%;
-            margin-left: -120px;
-            opacity: 0;
-            transition: opacity 0.3s;
-            font-weight: normal;
-            font-size: 12px;
-            line-height: 1.5;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-        
-        .tooltip-text::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-left: -5px;
-            border-width: 5px;
-            border-style: solid;
-            border-color: var(--tooltip-bg) transparent transparent transparent;
-        }
-        
-        .tooltip:hover .tooltip-text {
-            visibility: visible;
-            opacity: 1;
-        }
-        
-        input[type="number"] {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid var(--input-border);
-            border-radius: 8px;
-            font-size: 16px;
-            transition: all 0.2s;
-            background-color: var(--secondary-color);
-            box-sizing: border-box;
-        }
-        
-        input[type="number"]:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-        }
-        
-        input.error {
-            border-color: var(--error-color);
-        }
-        
-        .error-message {
-            color: var(--error-color);
-            font-size: 12px;
-            margin-top: 4px;
-            display: none;
-        }
-        
-        .error-message.active {
-            display: block;
-            animation: fadeIn 0.3s;
-        }
-        
-        .checkbox-container {
-            display: flex;
-            align-items: center;
-            margin-bottom: 24px;
-        }
-        
-        .checkbox-container input[type="checkbox"] {
-            margin-left: 8px;
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-        }
-        
-        button {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 14px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            display: block;
-            width: 100%;
-            transition: all 0.2s;
-            margin-top: 16px;
-        }
-        
-        button:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
-        }
-        
-        .result-container {
-            margin-top: 32px;
-            padding: 24px;
-            background-color: #f3f4f6;
-            border-radius: 12px;
-            display: none;
-            animation: fadeIn 0.5s;
-            border-right: 4px solid var(--success-color);
-            text-align: center;
-        }
-        
-        .result-container.active {
-            display: block;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .traffic-number {
-            font-size: 42px;
-            font-weight: 700;
-            color: var(--success-color);
-            margin: 16px 0;
-            display: block;
-        }
-        
-        .traffic-label {
-            display: block;
-            font-size: 16px;
-            color: var(--light-text);
-            margin-bottom: 16px;
-        }
-        
-        .ads-note {
-            margin-top: 12px;
-            font-size: 14px;
-            color: var(--light-text);
-            display: none;
-        }
-        
-        .ads-note.active {
-            display: block;
-        }
-        
-        /* Header Styles */
-        .main-header {
-            background-color: #2d3436;
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .logo img {
-            height: 60px;
-            width: auto;
-        }
-
-        /* Footer Styles */
-        .main-footer {
-            background-color: #2d3436;
-            color: white;
-            padding: 3rem 0 1.5rem;
-            margin-top: 4rem;
-        }
-
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .footer-section {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            align-items: flex-start;
-        }
-
-        .footer-section p {
-            color: white;
-            margin-bottom: 1rem;
-            font-weight: bold;
-        }
-
-        .footer-section ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-section a {
-            color: #ddd;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: #0984e3;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-right: -4px;
-        }
-
-        .social-icons img {
-            width: 24px;
-            height: 24px;
-            transition: opacity 0.3s ease;
-        }
-
-        .social-icons a:hover img {
-            opacity: 0.8;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            margin-top: 2rem;
-            padding-top: 1rem;
-            border-top: 1px solid #444;
-        }
-        
-        .article-content {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 2rem;
-            background-color: white;
-            border-radius: 15px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-        }
-
-        .article-content h2 {
-            color: #2d3436;
-            margin: 1.5rem 0 1rem;
-        }
-
-        .article-content ul {
-            list-style-type: none;
-            padding: 0;
-            margin: 1rem 0;
-        }
-
-        .article-content li {
-            margin: 0.5rem 0;
-            padding-right: 1.5rem;
-            position: relative;
-        }
-
-        .article-content li::before {
-            content: "•";
-            position: absolute;
-            right: 0;
-            color: #0984e3;
-        }
-
-        .article-content p {
-            margin: 1rem 0;
-            line-height: 1.8;
-        }
-
-        /* Responsive Styles for Header and Footer */
-        @media (max-width: 768px) {
-            .header-container {
-                padding: 0 1rem;
-            }
-
-	          container {
-	        	  margin-top: -10px;
-	          }
-            
-            .footer-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .footer-section {
-                align-items: center;
-            }
-
-            .logo img {
-                height: 50px;
-            }
-        }
-    </style>
-    <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+        :root{--primary:#6366f1;--hover:#4f46e5;--ink:#1f2937;--muted:#6b7280;--border:#e5e7eb;--green:#059669;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#f5f5f5,#e0e7ff)}
+.main-header{background:#2d3436;padding:14px 20px;text-align:center}.logo img{height:54px;width:auto;max-width:100%}.main-content{flex:1;padding:28px 16px 10px}
+.tool-card{width:100%;max-width:590px;margin:0 auto;padding:30px;background:#fff;border-radius:16px;box-shadow:0 10px 25px -5px #0000000d;border-top:0}
+h1{margin:0 0 10px;text-align:center;font-size:25px}.intro{text-align:center;color:var(--muted);line-height:1.65;margin:0 0 25px}.form-group{margin-bottom:19px}label{display:block;margin-bottom:8px;font-weight:600;font-size:14px}
+input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px #6366f126}input.invalid{border-color:var(--red)}.field-hint{color:var(--muted);font-size:12px;margin-top:6px}.error{display:none;color:var(--red);font-size:12px;margin-top:5px}.error.show{display:block}
+button{width:100%;padding:14px 18px;margin-top:5px;border:0;border-radius:8px;background:var(--primary);color:#fff;font-size:16px;font-weight:700;cursor:pointer}button:hover{background:var(--hover)}button:disabled{opacity:.65;cursor:wait}
+.status{display:none;margin-top:16px;padding:12px;border-radius:8px;font-size:13px;line-height:1.5}.status.show{display:block}.status.loading{background:#eef2ff;color:#3730a3}
+.result{display:none;margin-top:24px;padding:22px;background:#f3f4f6;border-radius:12px}.result.show{display:block}.result h2{text-align:center;margin:0 0 7px;font-size:19px}.keyword-line{text-align:center;color:var(--muted);font-size:13px;margin-bottom:17px}.source-pill{display:table;margin:0 auto 18px;padding:5px 10px;border-radius:20px;font-size:12px}.source-api{background:#dcfce7;color:#166534}.source-estimate{background:#fef3c7;color:#92400e}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#fff;border:1px solid #e5e7eb;border-radius:9px;padding:13px;min-width:0}.metric-label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.metric-value{display:block;font-size:25px;font-weight:750;overflow-wrap:anywhere}.metric.primary{grid-column:1/-1;text-align:center;background:#ecfdf5;border-color:#a7f3d0}.metric.primary .metric-value{color:var(--green);font-size:34px}.positive{color:var(--green)}.negative{color:var(--red)}.method-note{margin:15px 0 0;color:var(--muted);font-size:12px;line-height:1.65}
+.article-content{max-width:800px;margin:25px auto 35px;padding:28px;background:#fff;border-radius:14px;box-shadow:0 8px 16px #0000000d;line-height:1.8}.article-content h2{color:#111827;font-size:20px;margin:22px 0 8px}.article-content h2:first-child{margin-top:0}.article-content p{margin:8px 0 14px}.article-content ol{padding-right:22px}.article-content li{margin:7px 0}.article-content a{color:#4f46e5}
+.main-footer{background:#2d3436;color:#fff;padding:35px 18px 15px;margin-top:20px}.footer-container{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:25px}.footer-section p{font-weight:bold;margin:0 0 12px}.footer-section ul{list-style:none;padding:0;margin:0}.footer-section li{margin:7px 0}.footer-section a{color:#ddd;text-decoration:none;font-size:14px}.footer-section a:hover{color:#fff;text-decoration:underline}.social-icons{display:flex;gap:14px}.social-icons img{width:24px;height:24px}.footer-bottom{max-width:1200px;margin:25px auto 0;padding-top:15px;border-top:1px solid #555;text-align:center;font-size:13px}
+@media(max-width:600px){.main-content{padding:18px 10px 5px}.tool-card{padding:23px 17px}h1{font-size:22px}.metrics{gap:8px}.metric{padding:11px}.metric-value{font-size:22px}.metric.primary .metric-value{font-size:30px}.article-content{margin:18px 10px 25px;padding:21px 17px}.footer-container{grid-template-columns:1fr;text-align:center}.social-icons{justify-content:center}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
 </head>
 <body>
-    <header class="main-header">
-        <div class="header-container">
-            <a href="https://tools-by-rotem.github.io/webtools/" class="logo">
-                <img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו">
-            </a>
-        </div>
-    </header>
-
-    <div class="main-content">
-        <div class="container">
-            <h1>בדיקת כמות כניסות לאתרים מתחרים</h1>
-            
-            <div class="form-group">
-                <label for="current-rank">
-                    דירוג האתר הנוכחי (1-10)
-                    <div class="tooltip">
-                        <div class="tooltip-icon">?</div>
-                        <span class="tooltip-text">הזינו את המיקום הנוכחי של האתר שלכם בתוצאות החיפוש של גוגל. מספר בין 1 ל-10 כאשר 1 הוא המיקום הראשון בדף התוצאות.</span>
-                    </div>
-                </label>
-                <input type="number" id="current-rank" min="1" max="10" oninput="validateRankInput(this, 'current-rank-error')">
-                <div id="current-rank-error" class="error-message">יש להזין מספר בין 1 ל-10</div>
-            </div>
-            
-            <div class="form-group">
-                <label for="target-rank">
-                    הדירוג הרצוי (1-10)
-                    <div class="tooltip">
-                        <div class="tooltip-icon">?</div>
-                        <span class="tooltip-text">הזינו את המיקום הרצוי אליו אתם שואפים להגיע בתוצאות החיפוש. מספר בין 1 ל-10 כאשר 1 הוא המיקום הראשון בדף התוצאות.</span>
-                    </div>
-                </label>
-                <input type="number" id="target-rank" min="1" max="10" oninput="validateRankInput(this, 'target-rank-error')">
-                <div id="target-rank-error" class="error-message">יש להזין מספר בין 1 ל-10</div>
-            </div>
-            
-            <div class="form-group">
-                <label for="current-traffic">
-                    התנועה הנוכחית לדף
-                    <div class="tooltip">
-                        <div class="tooltip-icon">?</div>
-                        <span class="tooltip-text">הזינו את מספר הכניסות החודשיות לאתר שלכם ממונח החיפוש הספציפי. ניתן לקבל נתון זה מכלים כמו גוגל אנליטיקס או גוגל סרץ' קונסול.</span>
-                    </div>
-                </label>
-                <input type="number" id="current-traffic" min="1">
-            </div>
-            
-            <div class="checkbox-container">
-                <input type="checkbox" id="has-ads" onchange="updateAdsImpact()">
-                <label for="has-ads">
-                    בעמוד מופיעות מודעות
-                    <div class="tooltip">
-                        <div class="tooltip-icon">?</div>
-                        <span class="tooltip-text">סמנו את האפשרות אם בדף תוצאות החיפוש של המונח שלכם מופיעות מודעות. המחשבון יקח בחשבון ש-2% מהגולשים לוחצים על מודעות במקום על תוצאות אורגניות.</span>
-                    </div>
-                </label>
-            </div>
-            
-            <button onclick="calculateTraffic()">בדיקת תנועה צפויה</button>
-            
-            <div id="result" class="result-container">
-                <span class="traffic-label">התנועה הצפויה בדירוג <span id="target-rank-display"></span></span>
-                <span id="traffic-result" class="traffic-number"></span>
-                <span class="traffic-label">כניסות בחודש</span>
-                <div id="ads-note" class="ads-note"></div>
-            </div>
-        </div>
-    </div>
-    
-        <article class="article-content">
-            <h2>איך להשתמש בכלי לבדיקת כמות כניסות לאתרים מתחרים</h2>
-            <p>בדיקת התנועה האורגנית לאתרי מתחרים מעולם לא היתה קלה יותר. כדי להתחיל:</p>
-            <ul>
-<li><strong>הזינו את דירוגכם הנוכחי</strong>: בדקו את הדירוג הנוכחי שלכם בדף התוצאות הראשון והזינו את המספר בשדה הראשון.</li>
-<li><strong>הזינו את הדירוג המבוקש</strong>: הזינו בשדה השני את הדירוג שאת התנועה אליו תרצו לבדוק.</li>
-            <li><strong>הזינו את התנועה לאתרכם</strong>: בדקו בכלים אנליטיים את התנועה המגיעה אל האתר שלכם ממונח החיפוש המבוקש והזינו את המספר בשדה השלישי.</li>
-                <li><strong>ציינו האם מופיעות מודעות</strong>: חפשו את המונח לבדיקה בגוגל וראו האם מופיעות מודעות. במידה וישנן מודעות, סמנו את תיבת הסימון. במידה ואין מודעות בדף התוצאות, השאירו את התיבה ריקה.</li>
-                <li><strong>לחצו לבדיקת התנועה</strong>: לאחר שהזנתם את כל הפרטים, לחצו על כפתור "בדיקת תנועה צפויה" וראו מהי התנועה המגיעה אל המתחרה המדורג במיקום המבוקש.</li>
-            </ul>
-
-            <h2>למה בכלל חשוב לדעת כמה תנועה אורגנית מקבלים המתחרים?</h2>
-            <p>הבנה של היקף התנועה האורגנית של אתרי מתחרים יכולה לעזור לך לקבל תמונה רחבה יותר של הנישה שלך. זה יכול לתת לך מושג על הפוטנציאל של ביטויי חיפוש מסוימים, לעזור לך לגלות הזדמנויות חדשות ולשפר את אסטרטגיית התוכן שלך בהתאם.</p>
-
-            <h2>איך זה עובד בפועל?</h2>
-            <p>הכלי מאפשר לכם להעריך כמה תנועה אורגנית תוכלו לקבל אם תשפרו את דירוג האתר שלכם בתוצאות החיפוש של גוגל. פשוט הזינו את דירוג האתר הנוכחי שלכם (בין 1 ל-10), את הדירוג אליו אתם שואפים להגיע, ואת כמות התנועה החודשית הנוכחית שלכם מהמונח. הכלי ישתמש באחוזי הקלקה ממוצעים (CTR) כדי להעריך כמה גולשים תוכלו למשוך עם שיפור הדירוג. אם בעמוד תוצאות החיפוש מופיעות מודעות, ניתן לסמן זאת כדי לקבל חישוב מדויק יותר. לאחר שתקבלו את כמות התנועה האורגנית למתחרים, תוכלו לבחון מהי <a href="https://tools-by-rotem.github.io/webtools/google-search-volume"><strong>כמות החיפושים החודשית</strong></a> של המונח בו התמקדתם ובכך להבין את חלוקת התנועה ביניכם ובין המתחרים.
-</p>
-
-            <h2>השוואת תנועה לאורך זמן היא המתכון להצלחה</h2>
-<p>ניתוח התנועה האורגנית של מתחרים היא אינה פעולה חד פעמית. מעקב שוטף אחר השינויים בתנועה יכול לעזור לכם לזהות מגמות, להבין אילו עדכוני אלגוריתם השפיעו על השוק ולמצוא הזדמנויות חדשות לשיפורי דירוגים.</p>
-        </article>
-
-   <footer class="main-footer">
-        <div class="footer-container">
-            <div class="footer-section">
-                <p>רשתות חברתיות</p>
-                <div class="social-icons">
-                    <a href="https://www.linkedin.com/in/rotem-kanon" target="_blank">
-                        <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
-                    </a>
-                    <a href="https://github.com/tools-by-rotem" target="_blank">
-                        <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub">
-                    </a>
-                    <a href="https://www.tiktok.com/@rotemkanon" target="_blank">
-                        <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="Tiktok">
-                    </a>
-                </div>
-            </div>
-            <div class="footer-section">
-                <p>ניווט באתר</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
-		    		<li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>כמויות חיפושים</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד </a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים </a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>תצוגה מקדימה</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>אופטימיזציה</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>יצירה ועיצוב</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>נגישות</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
-                </ul>
-            </div>
-            <div class="footer-section">
-                <p>שונות</p>
-                <ul>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
-		    		<li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
-                    <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
-		  		    <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג’לים</a></li>
-					<li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p>
-			<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-        </div>
-    </footer>
-
-    <script>
-        function validateRankInput(input, errorId) {
-            const value = parseInt(input.value);
-            const errorElement = document.getElementById(errorId);
-            
-            if (isNaN(value) || value < 1 || value > 10) {
-                input.classList.add('error');
-                errorElement.classList.add('active');
-                return false;
-            } else {
-                input.classList.remove('error');
-                errorElement.classList.remove('active');
-                return true;
-            }
-        }
-        
-        function updateAdsImpact() {
-            const hasAds = document.getElementById('has-ads').checked;
-            const adsNote = document.getElementById('ads-note');
-            
-            if (hasAds) {
-                adsNote.classList.add('active');
-            } else {
-                adsNote.classList.remove('active');
-            }
-        }
-        
-        function calculateTraffic() {
-            const originalCtrValues = {
-                1: 21,
-                2: 14,
-                3: 13,
-                4: 9,
-                5: 9,
-                6: 6,
-                7: 7,
-                8: 6,
-                9: 5,
-                10: 8
-            };
-            
-            const currentRankInput = document.getElementById('current-rank');
-            const targetRankInput = document.getElementById('target-rank');
-            const currentTrafficInput = document.getElementById('current-traffic');
-            const hasAds = document.getElementById('has-ads').checked;
-            
-            const currentRank = parseInt(currentRankInput.value);
-            const targetRank = parseInt(targetRankInput.value);
-            const currentTraffic = parseInt(currentTrafficInput.value);
-            
-            const isCurrentRankValid = validateRankInput(currentRankInput, 'current-rank-error');
-            const isTargetRankValid = validateRankInput(targetRankInput, 'target-rank-error');
-            
-            if (!isCurrentRankValid || !isTargetRankValid || isNaN(currentTraffic) || currentTraffic < 1) {
-                if (isNaN(currentTraffic) || currentTraffic < 1) {
-                    alert('אנא הזינו ערך חיובי בשדה כמות התנועה האורגנית הנוכחית');
-                }
-                return;
-            }
-            
-            const currentCTR = originalCtrValues[currentRank];
-            const targetCTR = originalCtrValues[targetRank];
-            
-            const trafficRatio = targetCTR / currentCTR;
-            
-            let expectedTraffic = Math.round(trafficRatio * currentTraffic);
-            
-            if (hasAds) {
-                expectedTraffic = Math.round(expectedTraffic * 0.98);
-                document.getElementById('ads-note').classList.add('active');
-            } else {
-                document.getElementById('ads-note').classList.remove('active');
-            }
-            
-            document.getElementById('target-rank-display').textContent = targetRank;
-            document.getElementById('traffic-result').textContent = expectedTraffic.toLocaleString();
-            
-            document.getElementById('result').classList.add('active');
-        }
-        
-        document.addEventListener('DOMContentLoaded', function() {
-            const currentRankInput = document.getElementById('current-rank');
-            const targetRankInput = document.getElementById('target-rank');
-            
-            currentRankInput.addEventListener('input', function() {
-                validateRankInput(this, 'current-rank-error');
-            });
-            
-            targetRankInput.addEventListener('input', function() {
-                validateRankInput(this, 'target-rank-error');
-            });
-        });
-    </script>
+<header class="main-header"><a href="https://tools-by-rotem.github.io/webtools/" class="logo"><img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="Tools by Rotem"></a></header>
+<main class="main-content"><section class="tool-card" aria-labelledby="tool-title">
+<h1 id="tool-title">מחשבון פוטנציאל תנועה אורגנית</h1><p class="intro">בדקו כמה כניסות חודשיות עשויות להגיע לאתר אם תשפרו את המיקום של מילת מפתח בגוגל.</p>
+<form id="traffic-form" novalidate>
+<div class="form-group"><label for="keyword">מילת מפתח</label><input id="keyword" type="text" maxlength="150" placeholder="לדוגמה: קידום אתרים" autocomplete="off" required><div class="field-hint">נפח החיפוש ייבדק אוטומטית עבור ישראל.</div><div class="error" id="keyword-error">יש להזין מילת מפתח.</div></div>
+<div class="form-group"><label for="current-rank">המיקום הנוכחי בגוגל</label><input id="current-rank" type="number" min="1" max="10" step="1" placeholder="לדוגמה: 5" required><div class="error" id="current-error">יש להזין מיקום בין 1 ל-10.</div></div>
+<div class="form-group"><label for="target-rank">המיקום שאליו רוצים להגיע</label><input id="target-rank" type="number" min="1" max="10" step="1" placeholder="לדוגמה: 1" required><div class="error" id="target-error">יש להזין מיקום בין 1 ל-10.</div></div>
+<button id="calculate-button" type="submit">חישוב פוטנציאל התנועה</button></form>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<section id="result" class="result" aria-live="polite"><h2>פוטנציאל התנועה של הביטוי</h2><div class="keyword-line" id="result-keyword"></div><div id="source-pill" class="source-pill"></div>
+<div class="metrics"><div class="metric"><span class="metric-label">כניסות חודשיות במיקום הנוכחי</span><strong class="metric-value" id="current-clicks">-</strong></div><div class="metric"><span class="metric-label">כניסות חודשיות במיקום היעד</span><strong class="metric-value" id="target-clicks">-</strong></div><div class="metric primary"><span class="metric-label" id="change-label">תוספת כניסות חודשית משוערת</span><strong class="metric-value" id="monthly-change">-</strong></div><div class="metric"><span class="metric-label">שינוי משוער</span><strong class="metric-value" id="change-percent">-</strong></div><div class="metric"><span class="metric-label">שינוי שנתי משוער</span><strong class="metric-value" id="annual-change">-</strong></div><div class="metric"><span class="metric-label">נפח חיפוש חודשי</span><strong class="metric-value" id="search-volume">-</strong></div></div><p class="method-note" id="method-note"></p></section>
+</section></main>
+<article class="article-content">
+<h2>איך המחשבון מחשב את פוטנציאל התנועה?</h2>
+<p>המחשבון מעריך את מספר הכניסות האורגניות החודשיות לביטוי חיפוש לפי נפח החיפוש החודשי ושיעור ההקלקה המשוער (CTR) של מיקום האתר בתוצאות Google. הוא מחשב את ההערכה עבור המיקום הנוכחי ועבור מיקום היעד, ומשווה ביניהם.</p>
+<h2>שלב ראשון: קבלת נפח החיפוש</h2>
+<p>תחילה המחשבון מנסה לקבל את נפח החיפוש החודשי של הביטוי בישראל באמצעות שירות SeoData. אם מתקבל נתון תקין, הוא משמש כבסיס לחישוב. אם השירות לא מחזיר נתון, אינו זמין או שהבקשה נכשלת, המחשבון עובר לאומדן פנימי גס המבוסס על מספר המילים בביטוי ועל אורכן הממוצע.</p>
+<p>באומדן החלופי נקבע בסיס לפי מספר המילים: מילה אחת מקבלת בסיס של 500 חיפושים בחודש, שתי מילים 150, שלוש מילים 45, וארבע מילים ומעלה 15. לאחר מכן הבסיס מותאם לפי אורך המילים הממוצע: מילים קצרות מאוד (עד 3 תווים) מקבלות מקדם 1.15, מילים באורך 6 עד 7 תווים מקדם 0.9, מילים באורך 8 תווים ומעלה מקדם 0.8, ובטווח שביניהם לא מתבצע שינוי. התוצאה לא יורדת מתחת ל-10 חיפושים בחודש. זהו כלל אצבע פנימי ברמת אמינות נמוכה מאוד, ולא נתון מחקרי או תחליף למחקר מילות מפתח.</p>
+<h2>שלב שני: הערכת הכניסות לפי מיקום</h2>
+<p>נפח החיפוש מוכפל בשיעור ההקלקה המשוער של המיקום. הנוסחה היא:</p>
+<p><strong>כניסות חודשיות משוערות = נפח חיפוש חודשי × שיעור CTR של המיקום</strong></p>
+<p>לדוגמה, אם לביטוי יש 1,000 חיפושים בחודש ושיעור ה-CTR המשוער של המיקום הוא 4%, החישוב יהיה 1,000 × 0.04 = 40 כניסות אורגניות בחודש. התוצאה מעוגלת למספר שלם.</p>
+<h2>איך מחושב שיעור ההקלקה?</h2>
+<p>למיקומים 1 עד 3 נעשה שימוש בנתוני מחקר של SE Ranking מנובמבר 2026, שהתבסס על נתוני Google Search Console של 33,553 אתרים ובחן ביטויים שאינם ממותגים. במחקר נמדדו שיעורי CTR חציוניים של 9% למקום הראשון, 4% למקום השני ו-3% למקום השלישי. <a href="https://seranking.com/blog/google-organic-ctr-benchmarks/" target="_blank" rel="noopener">לקריאת המחקר של SE Ranking</a>.</p>
+<p>למיקומים 4 עד 10 נעשה שימוש בהמשך עקומה יורדת לצורך הערכה גסה בלבד. שיעורי ה-CTR שהוגדרו במחשבון הם 2.2% למקום הרביעי, 1.6% לחמישי, 1.2% לשישי, 0.9% לשביעי, 0.7% לשמיני, 0.5% לתשיעי ו-0.4% לעשירי. אלה אינם נתוני מחקר ישירים לאותם מיקומים, אלא ערכים משוערים שנבחרו לצורך החישוב.</p>
+<h2>איך מחושב השינוי בתנועה?</h2>
+<p>לאחר חישוב הכניסות במיקום הנוכחי ובמיקום היעד, המחשבון משווה ביניהן:</p>
+<p><strong>שינוי חודשי משוער = כניסות במיקום היעד − כניסות במיקום הנוכחי</strong></p>
+<p><strong>שינוי שנתי משוער = שינוי חודשי משוער × 12</strong></p>
+<p><strong>שינוי באחוזים = (השינוי החודשי ÷ הכניסות במיקום הנוכחי) × 100</strong></p>
+<p>החישוב השנתי מניח שנפח החיפוש ושיעורי ההקלקה נשארים דומים לאורך השנה, ולכן הוא המחשה בלבד ולא תחזית שנתית.</p>
+<h2>חשוב לדעת</h2>
+<p>התוצאה היא אומדן ולא תחזית מובטחת. נפח החיפוש הוא ממוצע חודשי, ושיעורי CTR משתנים לפי תחום, מכשיר, כוונת חיפוש, מודעות, תוצאות עשירות ורכיבים נוספים בדף התוצאות, לרבות AI Overviews. המחשבון אינו משתמש בנתוני החשיפות והקליקים של האתר שלך. כאשר קיימים נתונים רלוונטיים ב-Google Search Console, הם עדיפים להערכת ביצועים של האתר בפועל.</p>
+</article>
+<footer class="main-footer"><div class="footer-container">
+<div class="footer-section"><p>רשתות חברתיות</p><div class="social-icons"><a href="https://www.linkedin.com/in/rotem-kanon" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn"></a><a href="https://github.com/tools-by-rotem" target="_blank" rel="noopener"><img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub"></a><a href="https://www.tiktok.com/@rotemkanon" target="_blank" rel="noopener"><img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="TikTok"></a></div></div>
+<div class="footer-section"><p>ניווט באתר</p><ul><li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li><li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li><li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li><li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li></ul></div>
+<div class="footer-section"><p>כמויות חיפושים</p><ul><li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li><li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li><li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד</a></li><li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים</a></li></ul></div>
+<div class="footer-section"><p>תצוגה מקדימה</p><ul><li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li><li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li><li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li></ul></div>
+<div class="footer-section"><p>אופטימיזציה</p><ul><li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li><li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li><li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ תמונה</a></li></ul></div>
+</div><div class="footer-bottom">© <span id="year"></span> כל הזכויות שמורות לרותם קנון</div></footer>
+<script>
+const SEODATA_API_KEY="sd_live_6f52ac38f056d0ca741fd9adca8b64f5";
+const SEODATA_ENDPOINT="https://api.seodata.dev/v1/keyword";
+const CTR_BY_POSITION={1:.09,2:.04,3:.03,4:.022,5:.016,6:.012,7:.009,8:.007,9:.005,10:.004};
+const form=document.getElementById('traffic-form'),button=document.getElementById('calculate-button'),statusBox=document.getElementById('status'),resultBox=document.getElementById('result');
+document.getElementById('year').textContent=new Date().getFullYear();
+function showStatus(message){statusBox.textContent=message;statusBox.className='status show loading'}function hideStatus(){statusBox.textContent='';statusBox.className='status'}
+function setError(inputId,errorId,invalid){document.getElementById(inputId).classList.toggle('invalid',invalid);document.getElementById(errorId).classList.toggle('show',invalid)}
+function validateInputs(){const keyword=document.getElementById('keyword').value.trim(),current=Number(document.getElementById('current-rank').value),target=Number(document.getElementById('target-rank').value);const ki=!keyword,ci=!Number.isInteger(current)||current<1||current>10,ti=!Number.isInteger(target)||target<1||target>10;setError('keyword','keyword-error',ki);setError('current-rank','current-error',ci);setError('target-rank','target-error',ti);return !ki&&!ci&&!ti}
+function fmt(n){return Math.round(n).toLocaleString('he-IL')}
+async function getSeoDataVolume(keyword){const url=new URL(SEODATA_ENDPOINT);url.searchParams.set('q',keyword);url.searchParams.set('country','il');const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000);try{const response=await fetch(url.toString(),{method:'GET',headers:{'Authorization':'Bearer '+SEODATA_API_KEY,'Accept':'application/json'},signal:controller.signal,cache:'no-store'});if(!response.ok)throw new Error('SeoData HTTP '+response.status);const data=await response.json(),payload=data.data||data.result||data;if(payload.found===false)return null;const volume=Number(payload.volume);return Number.isFinite(volume)&&volume>0?Math.round(volume):null}finally{clearTimeout(timeout)}}
+function estimateFallbackVolume(keyword){const words=keyword.trim().split(/\s+/).filter(Boolean),count=words.length,avg=words.reduce((s,w)=>s+w.length,0)/Math.max(count,1),base={1:500,2:150,3:45,4:15}[Math.min(count,4)]||15;let factor=1;if(avg<=3)factor=1.15;else if(avg>=8)factor=.8;else if(avg>=6)factor=.9;return Math.max(10,Math.round(base*factor))}
+function renderResult(keyword,volume,source,currentRank,targetRank){const currentClicks=Math.round(volume*CTR_BY_POSITION[currentRank]),targetClicks=Math.round(volume*CTR_BY_POSITION[targetRank]),change=targetClicks-currentClicks,annual=change*12,pct=currentClicks?change/currentClicks*100:null;document.getElementById('result-keyword').textContent='מילת מפתח: '+keyword;document.getElementById('current-clicks').textContent=fmt(currentClicks);document.getElementById('target-clicks').textContent=fmt(targetClicks);document.getElementById('monthly-change').textContent=(change>0?'+':'')+fmt(change);document.getElementById('annual-change').textContent=(annual>0?'+':'')+fmt(annual);document.getElementById('change-percent').textContent=pct===null?'לא זמין':(pct>0?'+':'')+Math.round(pct).toLocaleString('he-IL')+'%';document.getElementById('search-volume').textContent=fmt(volume);['monthly-change','annual-change','change-percent'].forEach(id=>document.getElementById(id).className='metric-value '+(change>0?'positive':change<0?'negative':''));document.getElementById('change-label').textContent=change>=0?'תוספת כניסות חודשית משוערת':'ירידה חודשית משוערת';const pill=document.getElementById('source-pill');pill.textContent=source==='api'?'נפח חיפוש התקבל מ-SeoData':'נפח חיפוש לפי אומדן פנימי גס';pill.className='source-pill '+(source==='api'?'source-api':'source-estimate');const sourceNote=source==='api'?'נפח החיפוש התקבל מ-SeoData עבור ישראל. ':'לא התקבל נפח חיפוש מ-SeoData, ולכן נעשה שימוש באומדן לפי מספר המילים ואורכן. זהו אומדן ברמת אמינות נמוכה מאוד ועשוי להיות רחוק מהנפח בפועל. ';const ctrNote='CTR משוער: '+(CTR_BY_POSITION[currentRank]*100).toFixed(1)+'% במיקום הנוכחי ו-'+(CTR_BY_POSITION[targetRank]*100).toFixed(1)+'% במיקום היעד. ';const extra=currentRank>3||targetRank>3?'שיעורי ה-CTR למיקומים 4 עד 10 הם הערכה גסה ולא נתוני מדידה ישירים. ':'';document.getElementById('method-note').textContent=sourceNote+ctrNote+extra+'התחזית אינה מביאה בחשבון הבדלים בין תחומים, מכשירים, כוונות חיפוש, מודעות או AI Overviews.';resultBox.classList.add('show');resultBox.scrollIntoView({behavior:'smooth',block:'nearest'})}
+form.addEventListener('submit',async event=>{event.preventDefault();resultBox.classList.remove('show');hideStatus();if(!validateInputs())return;const keyword=document.getElementById('keyword').value.trim(),current=Number(document.getElementById('current-rank').value),target=Number(document.getElementById('target-rank').value);button.disabled=true;button.textContent='בודק נפח חיפוש...';showStatus('מנסה לקבל נפח חיפוש חודשי מ-SeoData עבור ישראל.');let volume=null,source='api';try{volume=await getSeoDataVolume(keyword)}catch(error){console.warn('SeoData lookup failed; using fallback estimate.',error)}if(volume===null){volume=estimateFallbackVolume(keyword);source='estimate'}hideStatus();renderResult(keyword,volume,source,current,target);button.disabled=false;button.textContent='חישוב פוטנציאל התנועה'});
+[['keyword','keyword-error'],['current-rank','current-error'],['target-rank','target-error']].forEach(([id,errorId])=>document.getElementById(id).addEventListener('input',()=>{document.getElementById(id).classList.remove('invalid');document.getElementById(errorId).classList.remove('show')}));
+</script>
 </body>
 </html>
