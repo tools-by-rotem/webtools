@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>בדיקת נגישות לאתרי אינטרנט - בחינה מקיפה | Tools by Rotem</title>
-    <meta name="description" content="בדיקת נגישות לאתרי אינטרנט שתאפשר לכם לבחון את התאמת האתר לבעלי מוגבלויות. הכלי מכיל הסברים על תיקון בעיות ומאפשר הורדת דוח מסכם כ-PDF. שפרו את האתר לכלל הגולשים">
+    <title>בדיקת נגישות לאתרי אינטרנט | כלי בדיקה אוטומטי - Tools by Rotem</title>
+    <meta name="description" content="בדקו מאפייני נגישות נפוצים בעמודי האתר באמצעות כלי בדיקה אוטומטי. קבלו ממצאים, הסברים והמלצות לשיפור והורידו דוח PDF.">
     <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/accessibility-checker" />
     <link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -566,7 +566,7 @@ details p {
         <h1>בדיקת נגישות לאתרי אינטרנט</h1>
 
         <p class="intro-text">
-            הזינו כתובת של אתר אינטרנט כדי לזהות בעיות נגישות נפוצות ולקבל המלצות לתיקון.
+            הזינו כתובת של עמוד באתר כדי לבדוק מאפייני נגישות נפוצים בקוד ה-HTML ולקבל ממצאים והמלצות להמשך בדיקה.
         </p>
 
         <input
@@ -592,8 +592,8 @@ details p {
         </div>
 
         <p class="notice">
-            שימו לב: תוצאות בדיקת הנגישות אינן מחליפות הנגשת אתר לפי החוק.
-            זהו כלי בסיסי לבדיקה ראשונית בלבד.
+            הבדיקה מנתחת את קוד ה-HTML שהתקבל מהשרת ומכסה מספר מאפייני נגישות בלבד.
+            היא אינה בודקת את כל דרישות הנגישות ואינה מחליפה בדיקה ידנית או מקצועית.
         </p>
 
         <div class="loading" id="loading" aria-label="הבדיקה מתבצעת"></div>
@@ -604,139 +604,249 @@ details p {
 
     <div class="article-section">
 
-        <h2>למה כל כך חשוב להנגיש אתרי אינטרנט לבעלי מוגבלויות?</h2>
+        <h2>איך בודקים נגישות של אתר אינטרנט?</h2>
 
         <p>
-            תארו לכם שאתם מנסים להזמין אוכל מהאתר של המסעדה האהובה עליכם,
-            אבל אתם לא מצליחים ללחוץ על הכפתור של ההזמנה. או שאתם רוצים לקרוא כתבה מעניינת,
-            אבל הטקסט קטן מדי ולא ניתן להגדיל אותו. זה בדיוק מה שקורה לאנשים עם מוגבלויות
-            כשהם נכנסים לאתרים שלא הונגשו כראוי.
-            האינטרנט הוא חלק בלתי נפרד מהחיים שלנו - אנחנו משתמשים בו לכל דבר:
-            עבודה, קניות, בידור, תקשורת עם חברים ומשפחה. אבל עבור אנשים עם מוגבלויות,
-            חוויית הגלישה יכולה להיות מאתגרת מאוד אם האתר לא מותאם לצרכים שלהם.
+            נגישות אתרי אינטרנט נועדה לאפשר לאנשים עם מוגבלויות להשתמש באתר,
+            לקרוא את התוכן שלו ולבצע פעולות באופן עצמאי ככל האפשר.
+            מדובר בין היתר באנשים שנעזרים בקוראי מסך, משתמשים שמנווטים באמצעות
+            מקלדת בלבד, אנשים עם לקויות ראייה ומשתמשים עם מוגבלויות מוטוריות או קוגניטיביות.
         </p>
-
-        <h2>לא רק חובה חוקית, אלא גם מוסרית</h2>
 
         <p>
-            הרבה אנשים חושבים שהנגשת אתרים היא רק עניין של עמידה בתקנות ובחוקים,
-            אבל זה הרבה מעבר לזה. מדובר בזכות בסיסית. לכל אדם, בלי קשר ליכולת הפיזית
-            או הקוגניטיבית שלו, מגיעה גישה שווה למידע ולשירותים ברשת.
-            אם ניקח רגע לחשוב על זה, רובנו מתמודדים עם מגבלות כאלה ואחרות במהלך החיים.
-            כשאתר מונגש, הוא לא רק עוזר לאנשים עם מוגבלות קבועה, אלא משפר את החוויה עבור כולם.
+            כלי הבדיקה בעמוד זה מאפשר להזין כתובת של עמוד אינטרנט ולקבל בדיקה
+            אוטומטית של מספר מאפיינים בקוד ה-HTML שלו. לצד כל ממצא מוצגים הסבר
+            והמלצה להמשך בדיקה או לתיקון. מדובר בבדיקה ראשונית בלבד, ולא באישור
+            שהאתר נגיש או עומד בדרישות תקן מסוים.
         </p>
 
-        <h2>איך חוויית הגלישה משתפרת בזכות הנגשה?</h2>
+        <h2>איך משתמשים בכלי לבדיקת נגישות?</h2>
+
+        <ol>
+            <li><strong>מזינים כתובת של עמוד באתר:</strong> העתיקו את כתובת העמוד שתרצו לבדוק והדביקו אותה בשדה הבדיקה.</li>
+            <li><strong>מפעילים את הבדיקה:</strong> לחצו על כפתור בדיקת הנגישות והמתינו עד לסיום טעינת העמוד וניתוח ה-HTML.</li>
+            <li><strong>עוברים על הממצאים:</strong> הכלי יציג את הבדיקות שבוצעו, את התוצאות ואת ההמלצות להמשך טיפול.</li>
+            <li><strong>מורידים דוח:</strong> ניתן להפיק קובץ PDF עם ממצאי הבדיקה וההמלצות, לצורך תיעוד או העברה למפתח האתר.</li>
+        </ol>
 
         <p>
-            אנשים עיוורים נעזרים בתוכנות קוראות מסך כדי לקבל מידע מהאתר.
-            אנשים עם לקויות ראייה נעזרים בהגדלת טקסטים ובניגודיות צבעים גבוהה.
-            משתמשים עם קשיים מוטוריים זקוקים לאפשרות לגלוש בלי עכבר, רק באמצעות מקלדת.
-            יש גם אנשים שהיררכיה ברורה ותוכן מסודר עושים עבורם הבדל משמעותי.
-            כשמתחשבים בצרכים האלה, חוויית השימוש באתר הופכת לנוחה ויעילה יותר.
+            בכל הפעלה נבדק עמוד אחד בלבד. כדי לבדוק עמודים נוספים, יש להריץ
+            את הבדיקה בנפרד עבור כל כתובת.
         </p>
 
-        <h2>מה צריך לעשות כדי להנגיש אתר?</h2>
+        <h2>אילו מאפייני נגישות הכלי בודק?</h2>
 
         <p>
-            הנגשה טובה היא שילוב של מספר דברים. הנה כמה עקרונות בסיסיים:
-            <br>
-            טקסטים ברורים ונגישים - להשתמש בגופנים קריאים ובגודל טקסט מתאים.
-            <br>
-            תיאורי תמונות - לכל תמונה משמעותית צריך להיות טקסט חלופי שמסביר מה מופיע בה.
-            <br>
-            ניווט נוח - לוודא שהאתר עובד גם באמצעות מקלדת בלבד ולא דורש שימוש בעכבר.
-            <br>
-            וידאו עם כתוביות - להוסיף כתוביות לסרטונים כדי שגם אנשים עם לקויות שמיעה יוכלו להבין את התוכן.
-            <br>
-            מבנה דף מסודר - להשתמש בכותרות, רשימות וקישורים שמתוארים בצורה ברורה.
+            הכלי מבצע בדיקה של מאפיינים שניתן לזהות מתוך קוד ה-HTML שהתקבל מהשרת.
+            כל בדיקה מתייחסת להיבט מסוים בלבד. גם כאשר לא זוהתה בעיה, אין בכך
+            הוכחה שהעמוד נגיש באופן מלא.
         </p>
 
-        <h2>הנגשה היא הזדמנות</h2>
-
+        <h3>1. קיום כותרת ראשית (H1)</h3>
         <p>
-            מעבר לחשיבות המוסרית והחוקית, הנגשת אתרים יכולה לשפר את חוויית המשתמש
-            ולאפשר לאנשים רבים יותר להשתמש בשירותים ובמידע שהאתר מציע.
-            אתר נגיש הוא אתר שמתחשב במגוון רחב יותר של משתמשים.
+            כותרת H1 משמשת בדרך כלל ככותרת הראשית של העמוד ומסייעת להבין את הנושא
+            המרכזי שלו. הכלי בודק אם קיימת לפחות כותרת H1 אחת. הוא אינו בודק אם
+            הכותרת מתארת היטב את תוכן העמוד, ומספר הכותרות לבדו אינו מדד מלא לנגישות.
         </p>
 
-        <h2>אז בואו נראה מה למדנו</h2>
-
+        <h3>2. היררכיית כותרות</h3>
         <p>
-            בין אם אתם מקימים אתר חדש לגמרי ובין אם יש לכם אתר ותיק,
-            כדאי לוודא שהוא נוח ונגיש לכלל הגולשים.
-            כלי בדיקת הנגישות שלי יוכל לעזור לכם להבין איך תוכלו לשפר את הנגישות בעמודי האתר שלכם.
-            ואם תצטרכו קצת עזרה, תוכלו להשתמש גם
-            <a
-                href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar"
-                style="font-weight:bold;text-decoration:underline;color:blue;"
-            >
-                בתוסף הנגישות שלי
-            </a>.
+            כותרות HTML מסייעות לארגן את התוכן במבנה ברור. לדוגמה, כותרת H2 יכולה
+            להציג נושא מרכזי, וכותרת H3 תת-נושא. הכלי מחפש דילוגים ברמות הכותרות,
+            למשל מעבר מ-H2 ל-H4. ממצא כזה מצדיק בדיקה של מבנה התוכן, אך אינו בהכרח
+            מעיד לבדו על הפרת דרישת נגישות.
         </p>
 
+        <h3>3. טקסט חלופי לתמונות (ALT)</h3>
+        <p>
+            מאפיין alt מאפשר לספק תיאור טקסטואלי לתמונה, שאותו עשויות טכנולוגיות
+            מסייעות להציג או להקריא. הכלי בודק אם לכל תמונה קיים מאפיין alt,
+            אך אינו מנתח את תוכן התמונה ואינו קובע אם התיאור מתאים לה.
+        </p>
+        <p>דוגמה לתמונה בעלת משמעות:</p>
+        <pre><code>&lt;img src="product.jpg" alt="תיק גב שחור בנפח 40 ליטר"&gt;</code></pre>
+        <p>
+            תמונה דקורטיבית שאינה מוסיפה מידע יכולה להשתמש במאפיין alt ריק:
+        </p>
+        <pre><code>&lt;img src="decoration.png" alt=""&gt;</code></pre>
+
+        <h3>4. שמות ברורים לקישורים</h3>
+        <p>
+            משתמשים בקוראי מסך עשויים לעבור בין קישורים בלי לקרוא את כל הטקסט
+            שסביבם. לכן חשוב ששם הקישור יסביר לאן הוא מוביל או איזו פעולה הוא מבצע.
+            הכלי מחפש שם לקישור באמצעות הטקסט שלו, מאפייני ARIA או טקסט חלופי של תמונה.
+            הוא גם מזהה כמה ביטויים כלליים נפוצים, כמו "לחצו כאן" ו"קרא עוד".
+            הבדיקה אינה יכולה לקבוע בכל מצב אם שם הקישור ברור ומתאים להקשר.
+        </p>
+
+        <h3>5. תוויות לשדות טופס</h3>
+        <p>
+            שדות טופס צריכים לכלול שם נגיש שמסביר איזה מידע יש להזין בהם.
+            מומלץ להשתמש בתגית label המקושרת לשדה באמצעות מאפייני for ו-id.
+            במקרים מתאימים אפשר להשתמש גם ב-aria-label או ב-aria-labelledby.
+            הכלי בודק אם קיימת אחת מהאפשרויות האלה, אך אינו מעריך את איכות הניסוח.
+        </p>
+        <pre><code>&lt;label for="email"&gt;כתובת אימייל&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;</code></pre>
+
+        <h3>6. אזורים סמנטיים בעמוד</h3>
+        <p>
+            תגיות סמנטיות עוזרות לזהות חלקים מרכזיים בעמוד. למשל, main מסמן את
+            התוכן המרכזי, ו-nav מסמן אזור ניווט. הכלי בודק אם קיים אזור תוכן ראשי
+            באמצעות main או role="main". הוא אינו דורש שכל עמוד יכלול nav,
+            משום שלא בכל עמוד יש צורך באזור ניווט נפרד.
+        </p>
+
+        <h3>7. הגדרת שפת העמוד</h3>
+        <p>
+            הגדרת שפה בקוד מסייעת לטכנולוגיות מסייעות לבחור את אופן ההגייה המתאים.
+            הכלי בודק אם לתגית html מוגדר מאפיין lang. באתר בעברית אפשר להשתמש,
+            למשל, בהגדרה הבאה:
+        </p>
+        <pre><code>&lt;html lang="he" dir="rtl"&gt;</code></pre>
+
+        <h3>8. שימוש בערכי tabindex</h3>
+        <p>
+            מאפיין tabindex משפיע על האפשרות להתמקד ברכיבים באמצעות מקלדת.
+            ערכים חיוביים עלולים ליצור סדר ניווט שאינו תואם לסדר הרכיבים בעמוד.
+            הכלי מחפש ערכי tabindex חיוביים. ערך tabindex="-1" אינו נחשב לבעיה
+            בפני עצמו ועשוי להיות שימושי לניהול מיקוד באופן מתוכנת.
+        </p>
+
+        <h3>9. מאפייני ARIA</h3>
+        <p>
+            ARIA מאפשר להוסיף מידע על רכיבים בממשק, במיוחד כאשר המבנה או ההתנהגות
+            שלהם אינם מובנים מספיק מתוך HTML רגיל. הכלי מבצע בדיקה בסיסית של
+            aria-label ו-aria-labelledby, לרבות ערכים ריקים והפניות למזהי HTML
+            שאינם קיימים. הוא אינו קובע אם השימוש ב-ARIA נכון מבחינה סמנטית.
+        </p>
+
+        <h3>10. קישור דילוג לתוכן</h3>
+        <p>
+            קישור דילוג מאפשר למשתמשים שמנווטים באמצעות מקלדת לעבור ישירות לתוכן
+            המרכזי, בלי לעבור בכל פעם על פריטי הניווט שמופיעים בתחילת העמוד.
+            הכלי מחפש קישור עם ניסוח של דילוג שמפנה למזהה שקיים בעמוד.
+            הוא אינו מוודא שהקישור גלוי במיקום המתאים, שניתן להגיע אליו באמצעות
+            מקלדת או שהמיקוד עובר ליעד בצורה תקינה. היעדר קישור כזה הוא נקודה
+            שכדאי לבדוק בהקשר של מבנה האתר.
+        </p>
+
+        <h3>11. כותרות בטבלאות</h3>
+        <p>
+            בטבלאות נתונים חשוב להגדיר כותרות שיסבירו מה מייצגת כל שורה או עמודה.
+            הכלי בודק אם קיימות בטבלה כותרות באמצעות th או תפקידים סמנטיים מתאימים.
+            הוא אינו בודק אם הכותרות משויכות לתאים הנכונים, ולכן יש לבחון גם את מבנה הטבלה.
+        </p>
+
+        <h2>מה המשמעות של תוצאות הבדיקה?</h2>
+        <ul>
+            <li>
+                <strong>לא זוהתה בעיה בבדיקה האוטומטית:</strong>
+                הבדיקה לא מצאה את הבעיה הספציפית שאותה היא מחפשת. אין בכך אישור
+                שהמאפיין נגיש בכל מצב או שהעמוד עומד בכל דרישות הנגישות.
+            </li>
+            <li>
+                <strong>נמצאה נקודה לבדיקה:</strong>
+                הכלי זיהה מאפיין שכדאי לבדוק. ייתכן שנדרש תיקון, אך יש לבחון
+                את ההקשר לפני שמחליטים כיצד לפעול.
+            </li>
+        </ul>
+        <p>
+            ההמלצות שמוצגות לצד התוצאות נועדו לעזור להבין מה כדאי לבדוק ואילו
+            שינויים אפשר לשקול בקוד האתר. בחלק מהמקרים יידרש ידע טכני כדי לבצע תיקון.
+        </p>
+
+        <h2>מה הכלי לא בודק?</h2>
+        <p>
+            בדיקת נגישות אוטומטית יכולה לזהות רק חלק מהבעיות. הכלי מנתח את ה-HTML
+            שהתקבל מהשרת ואינו מריץ את האתר בדפדפן. לכן רכיבים שנוצרים באמצעות
+            JavaScript לאחר טעינת העמוד עשויים שלא להיכלל בתוצאות.
+        </p>
+        <p>בין היתר, הכלי אינו מבצע את הבדיקות הבאות:</p>
+        <ul>
+            <li><strong>ניגודיות צבעים:</strong> הוא אינו מחשב את יחס הניגודיות בין צבע הטקסט לרקע.</li>
+            <li><strong>ניווט באמצעות מקלדת:</strong> הוא אינו מדמה ניווט בפועל באמצעות Tab, Enter ומקשי החצים.</li>
+            <li><strong>שימוש בקוראי מסך:</strong> הוא אינו מפעיל קורא מסך ואינו בודק כיצד התוכן מוקרא בפועל.</li>
+            <li><strong>התנהגות רכיבים אינטראקטיביים:</strong> הוא אינו בודק באופן מלא תפריטים, חלונות קופצים, טפסים ורכיבים דינמיים.</li>
+            <li><strong>התאמה למסכים שונים:</strong> הוא אינו מדמה מכשירים או בודק את חוויית השימוש בכל רוחב מסך.</li>
+            <li><strong>איכות התוכן:</strong> הוא אינו יכול לקבוע אם תיאורי תמונות, שמות קישורים והוראות למשתמשים ברורים ומתאימים להקשר.</li>
+        </ul>
+
+        <h2>איך ממשיכים אחרי הבדיקה?</h2>
+        <ol>
+            <li>עברו על הממצאים ובדקו כל אחד מהם בהקשר של העמוד.</li>
+            <li>תקנו בעיות שאכן רלוונטיות למבנה האתר ולתוכן שלו.</li>
+            <li>בדקו את האתר באמצעות מקלדת בלבד, כולל תפריטים וטפסים.</li>
+            <li>בדקו ניגודיות, הגדלת טקסט והתנהגות של רכיבים אינטראקטיביים.</li>
+            <li>במידת הצורך, השלימו בדיקה מקצועית של התאמת האתר לדרישות הנגישות הרלוונטיות.</li>
+        </ol>
+
+        <h2>מה הקשר בין בדיקת נגישות להנחיות WCAG?</h2>
+        <p>
+            WCAG הן הנחיות בינלאומיות של ארגון W3C לתוכן אינטרנט נגיש.
+            ההנחיות מאורגנות סביב ארבעה עקרונות: תוכן שניתן לתפוס, ממשק שניתן
+            להפעיל, תוכן שניתן להבין ותוכן שניתן לפרש באופן אמין באמצעות טכנולוגיות שונות.
+        </p>
+        <p>
+            ההנחיות כוללות קריטריוני הצלחה בשלוש רמות התאמה: A, AA ו-AAA.
+            רמת ההתאמה נקבעת לפי עמידה בכל הקריטריונים הרלוונטיים ברמה המבוקשת,
+            ולא לפי מעבר של מספר בדיקות אוטומטיות בודדות.
+            הכלי בעמוד זה מתייחס לחלק מהמאפיינים הרלוונטיים לנגישות, אך אינו
+            מכסה את כל קריטריוני WCAG ואינו מהווה בדיקת תאימות לתקן.
+        </p>
+        <p>
+            לקריאה נוספת:
+            <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">הנחיות WCAG 2.2 באתר W3C</a>.
+        </p>
+
+        <h2>שאלות נפוצות על בדיקת נגישות אתרים</h2>
         <section class="faq">
-
-            <h2>שאלות נפוצות</h2>
-
             <details>
-                <summary>איך בודקים אם האתר שלי נגיש?</summary>
-                <p>
-                    מדביקים את כתובת האתר בשדה הבדיקה ולוחצים על כפתור הבדיקה.
-                    המערכת סורקת את ה-HTML שהתקבל ומציגה ממצאים ראשוניים והמלצות לשיפור.
-                </p>
+                <summary>האם הכלי יכול לאשר שהאתר שלי נגיש?</summary>
+                <p>לא. הכלי מבצע בדיקה אוטומטית ראשונית של מאפיינים מסוימים בקוד ה-HTML. הוא אינו בודק את כל דרישות הנגישות ואינו מהווה אישור לעמידה בתקן WCAG או בדרישות החוק.</p>
             </details>
-
             <details>
-                <summary>האם הכלי בודק את כל הדפים באתר?</summary>
-                <p>
-                    לא. הכלי בודק רק את העמוד שאליו הפניתם את הקישור.
-                    כדי לבדוק דפים נוספים, יש להריץ את הבדיקה על כל אחד מהם בנפרד.
-                </p>
+                <summary>האם הכלי בודק את כל העמודים באתר?</summary>
+                <p>לא. בכל הפעלה נבדק עמוד אחד בלבד, לפי כתובת ה-URL שהוזנה. כדי לבדוק עמודים נוספים יש להריץ בדיקה נפרדת לכל אחד מהם.</p>
             </details>
-
             <details>
-                <summary>האם הבדיקה מבוססת על תקן נגישות מסוים?</summary>
-                <p>
-                    הבדיקות בכלי מתייחסות לחלק מהעקרונות המופיעים בהנחיות WCAG.
-                    הן אינן מהוות בדיקת תאימות מלאה ל-WCAG או אישור לעמידה בדרישות החוק.
-                </p>
+                <summary>למה התקבלה תוצאה חיובית אם עדיין קיימת בעיית נגישות?</summary>
+                <p>הבדיקה האוטומטית מחפשת מאפיינים מוגדרים בקוד ואינה יכולה להעריך את כל ההיבטים של נגישות. לדוגמה, היא יכולה לזהות שקיים מאפיין alt לתמונה, אך אינה יודעת אם התיאור מתאים לתמונה.</p>
             </details>
-
             <details>
-                <summary>האם הכלי מזהה גם בעיות עיצוביות?</summary>
-                <p>
-                    הכלי בודק מאפיינים מסוימים שניתן לזהות מתוך קוד ה-HTML.
-                    הוא אינו מריץ את האתר בדפדפן ואינו יכול לבדוק באופן אמין את כל מאפייני העיצוב,
-                    הניגודיות או ההתנהגות של רכיבים אינטראקטיביים.
-                </p>
+                <summary>האם הכלי בודק ניגודיות צבעים?</summary>
+                <p>לא. הכלי אינו מחשב את יחס הניגודיות בין צבע הטקסט לרקע. לצורך כך יש להשתמש בכלי ייעודי לבדיקת ניגודיות.</p>
             </details>
-
             <details>
-                <summary>האם אפשר להשתמש בכלי גם אם אני לא מתכנת?</summary>
-                <p>
-                    בהחלט. ההסברים מוצגים בשפה פשוטה ומציעים כיוונים ראשוניים לתיקון הבעיות.
-                </p>
+                <summary>האם הכלי בודק ניווט באמצעות מקלדת?</summary>
+                <p>לא. הכלי בודק מאפיינים מסוימים בקוד, אך אינו מדמה ניווט בפועל באמצעות מקלדת. מומלץ לבצע בדיקה ידנית של כל הרכיבים האינטראקטיביים.</p>
             </details>
-
             <details>
-                <summary>האם הכלי בודק גם את גרסת המובייל?</summary>
-                <p>
-                    הכלי בודק את קוד ה-HTML שהתקבל מהשרת. הוא אינו מדמה מכשירים
-                    ואינו בודק באופן מלא את ההתנהגות של האתר במסכים בגדלים שונים.
-                </p>
+                <summary>האם הכלי בודק תוכן שנוצר באמצעות JavaScript?</summary>
+                <p>לא באופן מלא. הבדיקה מנתחת את קוד ה-HTML שהתקבל מהשרת ואינה מריצה את האתר בדפדפן. לכן רכיבים שנוצרים לאחר טעינת העמוד עשויים שלא להיכלל בתוצאות.</p>
             </details>
-
             <details>
-                <summary>האם הבדיקה שומרת מידע על האתר שלי?</summary>
-                <p>
-                    הכלי אינו שומר עותק של הדף במערכת האתר. עם זאת, כתובת האתר
-                    ותוכן הבקשה מועברים לשירות Corsproxy.io לצורך טעינת העמוד,
-                    בהתאם למדיניות הפרטיות ולתנאי השימוש של השירות.
-                </p>
+                <summary>האם אפשר להוריד את תוצאות הבדיקה?</summary>
+                <p>כן. לאחר השלמת הבדיקה ניתן ללחוץ על כפתור הורדת הדוח ולקבל קובץ PDF עם הממצאים וההמלצות.</p>
             </details>
-
+            <details>
+                <summary>האם הבדיקה מחליפה בדיקת נגישות מקצועית?</summary>
+                <p>לא. בדיקה אוטומטית יכולה לסייע בזיהוי בעיות מסוימות, אך היא אינה מחליפה בדיקה ידנית או בדיקה מקצועית של התאמת האתר לדרישות הנגישות הרלוונטיות.</p>
+            </details>
+            <details>
+                <summary>האם הכלי שומר את המידע של האתר?</summary>
+                <p>הכלי אינו שומר עותק של העמוד במערכת האתר. עם זאת, כתובת האתר ותוכן הבקשה מועברים לשירות Corsproxy.io לצורך טעינת העמוד. יש לעיין במדיניות הפרטיות ובתנאי השימוש של השירות כדי להבין כיצד הוא מטפל בבקשות.</p>
+            </details>
         </section>
+
+        <h2>כלים נוספים לשיפור נגישות האתר</h2>
+        <p>
+            לצד בדיקת קוד האתר, אפשר להיעזר גם
+            <a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar" style="font-weight:bold;text-decoration:underline;color:blue;">בתוסף הנגישות שלי</a>,
+            שמאפשר להוסיף אפשרויות תצוגה ושימוש שונות למבקרים באתר.
+            חשוב לזכור שתוסף נגישות אינו הופך אתר לנגיש באופן אוטומטי ואינו
+            מחליף התאמה של הקוד והתוכן.
+        </p>
 
     </div>
 
@@ -830,131 +940,106 @@ const CORSPROXY_API_KEY = "4b9024c9";
 
 /* בדיקות נגישות */
 
+function getLabelledByText(element, doc) {
+    const ids = (element.getAttribute("aria-labelledby") || "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+    if (!ids.length) return "";
+
+    const referenced = ids.map(id => doc.getElementById(id));
+    if (referenced.some(node => !node)) return "";
+
+    return referenced
+        .map(node => (node.innerText || node.textContent || "").trim())
+        .filter(Boolean)
+        .join(" ")
+        .trim();
+}
+
 const accessibilityChecks = {
 
     headings: {
-        check: (doc) => {
-            const headings = [...doc.querySelectorAll("h1")];
-            return headings.length === 1;
-        },
-        message: "כותרת ראשית (H1)",
-        success: "נמצאה כותרת H1 אחת בדף.",
-        fix: "הגדירו כותרת H1 מרכזית אחת שמתארת את הנושא העיקרי של העמוד."
+        check: (doc) => doc.querySelectorAll("h1").length >= 1,
+        message: "קיום כותרת ראשית (H1)",
+        success: "נמצאה בעמוד לפחות כותרת H1 אחת. הבדיקה אינה מעריכה אם הכותרת מתארת היטב את תוכן העמוד.",
+        fix: "בדקו שלעמוד יש כותרת ראשית ברורה שמתארת את הנושא המרכזי שלו. אין להסיק ממספר כותרות H1 בלבד אם העמוד נגיש או לא."
     },
 
     headingHierarchy: {
         check: (doc) => {
             const headings = [...doc.querySelectorAll("h1, h2, h3, h4, h5, h6")];
-
             if (!headings.length) return false;
 
             let previousLevel = 0;
-
             for (const heading of headings) {
                 const currentLevel = Number(heading.tagName.substring(1));
-
-                if (previousLevel && currentLevel > previousLevel + 1) {
-                    return false;
-                }
-
+                if (previousLevel && currentLevel > previousLevel + 1) return false;
                 previousLevel = currentLevel;
             }
-
             return true;
         },
-        message: "היררכיית כותרות",
-        success: "לא נמצאו דילוגים ברמות הכותרות.",
-        fix: "סדרו את הכותרות בהיררכיה הגיונית. לדוגמה, מעבר מ-H2 ל-H3 ולא ישירות ל-H4."
+        message: "רצף רמות הכותרות",
+        success: "לא זוהה דילוג של יותר מרמה אחת ברצף הכותרות. הבדיקה אינה מעריכה את איכות ההיררכיה או את התאמת הכותרות לתוכן.",
+        fix: "עברו על מבנה הכותרות ובדקו שהוא משקף את חלוקת התוכן. דילוג ברמות עשוי להקשות על הבנת המבנה, אך יש לבחון אותו בהקשר של העמוד."
     },
 
     imgAlt: {
-        check: (doc) => {
-            const images = [...doc.querySelectorAll("img")];
-
-            return images.every(img => img.hasAttribute("alt"));
-        },
-        message: "טקסט חלופי לתמונות",
-        success: "לכל התמונות נמצא מאפיין alt.",
-        fix: "הוסיפו מאפיין alt לתמונות משמעותיות שמתאר מה מופיע בהן. לתמונות דקורטיביות השתמשו ב-alt ריק."
+        check: (doc) => [...doc.querySelectorAll("img")].every(img => img.hasAttribute("alt")),
+        message: "מאפיין טקסט חלופי לתמונות",
+        success: "לכל התמונות שנמצאו בקוד קיים מאפיין alt. לא נבדקה התאמת התיאור לתמונה.",
+        fix: "הוסיפו alt שמתאר את המידע או התפקיד של תמונות משמעותיות. לתמונות דקורטיביות שאינן מוסיפות מידע השתמשו ב-alt ריק (alt=\"\")."
     },
 
     linksTitle: {
         check: (doc) => {
+            const genericTexts = ["לחץ כאן", "לחצו כאן", "קרא עוד", "לחצו לפרטים", "click here", "read more"];
             const links = [...doc.querySelectorAll("a")];
 
             return links.every(link => {
-
+                const labelledBy = getLabelledByText(link, doc);
+                const ariaLabel = (link.getAttribute("aria-label") || "").trim();
                 const text = (link.innerText || link.textContent || "").trim();
-                const ariaLabel = link.getAttribute("aria-label");
-                const labelledBy = link.getAttribute("aria-labelledby");
-
                 const imageAlt = [...link.querySelectorAll("img")]
-                    .map(img => img.getAttribute("alt") || "")
-                    .join("")
+                    .map(img => (img.getAttribute("alt") || "").trim())
+                    .filter(Boolean)
+                    .join(" ")
                     .trim();
 
-                const accessibleName = text || ariaLabel || labelledBy || imageAlt;
-
+                const accessibleName = labelledBy || ariaLabel || text || imageAlt;
                 if (!accessibleName) return false;
-
-                const genericTexts = [
-                    "לחץ כאן",
-                    "לחצו כאן",
-                    "קרא עוד",
-                    "לחצו לפרטים",
-                    "click here",
-                    "read more"
-                ];
-
                 return !genericTexts.includes(accessibleName.toLowerCase());
             });
         },
-        message: "שמות ברורים לקישורים",
-        success: "לא נמצאו קישורים ריקים או ביטויים כלליים נפוצים.",
-        fix: "תנו לכל קישור שם ברור שמתאר את היעד או הפעולה שלו. ודאו שהשם מובן גם מחוץ להקשר העמוד."
+        message: "שמות נגישים לקישורים",
+        success: "לא זוהו קישורים ללא שם או עם אחד מהביטויים הכלליים שנבדקים. הבדיקה אינה קובעת אם כל שם קישור ברור בהקשרו.",
+        fix: "תנו לכל קישור שם ברור שמתאר את היעד או הפעולה שלו. בדקו שהשם מובן גם כאשר קוראים את רשימת הקישורים בנפרד מהטקסט שסביבם."
     },
 
     labels: {
         check: (doc) => {
             const fields = [...doc.querySelectorAll("input, textarea, select")];
-
             return fields.every(field => {
-
                 const type = (field.getAttribute("type") || "").toLowerCase();
-
-                const excludedTypes = [
-                    "hidden",
-                    "submit",
-                    "button",
-                    "reset",
-                    "image"
-                ];
-
-                if (excludedTypes.includes(type)) return true;
+                if (["hidden", "submit", "button", "reset", "image"].includes(type)) return true;
 
                 const hasLabel = field.labels && field.labels.length > 0;
-                const hasAriaLabel = !!field.getAttribute("aria-label");
-                const hasAriaLabelledBy = !!field.getAttribute("aria-labelledby");
-                const hasTitle = !!field.getAttribute("title");
-
-                return hasLabel || hasAriaLabel || hasAriaLabelledBy || hasTitle;
+                const hasAriaLabel = !!(field.getAttribute("aria-label") || "").trim();
+                const hasAriaLabelledBy = !!getLabelledByText(field, doc);
+                return hasLabel || hasAriaLabel || hasAriaLabelledBy;
             });
         },
-        message: "תוויות לשדות טופס",
-        success: "לשדות הטופס נמצאו תוויות או שמות נגישים.",
-        fix: "הוסיפו label המקושר לשדה או שם נגיש באמצעות aria-label או aria-labelledby."
+        message: "שמות נגישים לשדות טופס",
+        success: "לשדות הטופס שנבדקו נמצאה תווית מקושרת או הפניה לשם נגיש. לא נבדקה איכות הניסוח.",
+        fix: "הוסיפו label המקושר לשדה באמצעות for ו-id, או השתמשו בשם נגיש תקין באמצעות aria-label או aria-labelledby. מאפיין title לבדו אינו נחשב בבדיקה זו לתחליף לתווית."
     },
 
     landmarks: {
-        check: (doc) => {
-            const hasMain = !!doc.querySelector("main, [role='main']");
-            const hasNavigation = !!doc.querySelector("nav, [role='navigation']");
-
-            return hasMain && hasNavigation;
-        },
-        message: "אזורים סמנטיים בדף",
-        success: "נמצאו אזור תוכן ראשי ואזור ניווט.",
-        fix: "השתמשו באזורים סמנטיים מתאימים, כגון main ו-nav, בהתאם למבנה העמוד."
+        check: (doc) => !!doc.querySelector("main, [role='main']"),
+        message: "אזור תוכן ראשי",
+        success: "נמצא אזור תוכן ראשי באמצעות main או role=\"main\". הבדיקה אינה מעריכה את המבנה הסמנטי המלא של העמוד.",
+        fix: "בדקו אם נכון לסמן את התוכן המרכזי באמצעות תגית main או role=\"main\". אזור nav עשוי להיות שימושי, אך אינו נדרש בכל עמוד."
     },
 
     language: {
@@ -963,95 +1048,58 @@ const accessibilityChecks = {
             return !!lang && lang.trim().length > 0;
         },
         message: "הגדרת שפת העמוד",
-        success: "נמצאה הגדרת שפה בתגית HTML.",
-        fix: "הוסיפו לתגית html מאפיין lang עם קוד השפה המתאים, לדוגמה lang='he'."
+        success: "נמצא מאפיין lang בתגית HTML. הבדיקה אינה מאמתת שהקוד מתאים לשפה בפועל.",
+        fix: "הוסיפו לתגית html מאפיין lang עם קוד השפה המתאים לתוכן העיקרי, לדוגמה lang=\"he\" לעברית."
     },
 
     tabIndex: {
-        check: (doc) => {
-            const elements = [...doc.querySelectorAll("[tabindex]")];
-
-            return !elements.some(el => {
-                const value = Number(el.getAttribute("tabindex"));
-                return value > 0;
-            });
-        },
+        check: (doc) => [...doc.querySelectorAll("[tabindex]")].every(el => {
+            const rawValue = (el.getAttribute("tabindex") || "").trim();
+            return rawValue === "" || !Number.isFinite(Number(rawValue)) || Number(rawValue) <= 0;
+        }),
         message: "שימוש בערכי tabindex",
-        success: "לא נמצאו ערכי tabindex חיוביים.",
-        fix: "הימנעו מערכי tabindex חיוביים. ערך tabindex='-1' יכול להיות תקין ונחוץ לניהול מיקוד."
+        success: "לא זוהו ערכי tabindex חיוביים. הבדיקה אינה בודקת את סדר המיקוד בפועל.",
+        fix: "הימנעו מערכי tabindex חיוביים, שעלולים ליצור סדר ניווט לא צפוי. ערכים 0 ו--1 עשויים להיות שימושיים בהתאם למבנה הרכיב."
     },
 
     ariaLabels: {
-        check: (doc) => {
-            const elements = [...doc.querySelectorAll("[aria-label], [aria-labelledby]")];
-
-            return !elements.some(el => {
-                const label = el.getAttribute("aria-label");
-                const labelledBy = el.getAttribute("aria-labelledby");
-
-                return (label !== null && !label.trim()) ||
-                       (labelledBy !== null && !labelledBy.trim());
-            });
-        },
-        message: "שימוש בסיסי במאפייני ARIA",
-        success: "לא נמצאו מאפייני aria-label או aria-labelledby ריקים.",
-        fix: "ודאו שמאפייני ARIA מכילים ערכים תקינים ומתארים את הרכיב. עצם קיומם אינו מעיד בהכרח על נגישות."
+        check: (doc) => [...doc.querySelectorAll("[aria-label], [aria-labelledby]")].every(el => {
+            if (el.hasAttribute("aria-label") && !(el.getAttribute("aria-label") || "").trim()) return false;
+            if (el.hasAttribute("aria-labelledby") && !getLabelledByText(el, doc)) return false;
+            return true;
+        }),
+        message: "בדיקה בסיסית של מאפייני ARIA",
+        success: "לא זוהו ערכי aria-label ריקים או הפניות aria-labelledby שלא ניתן לפתור. הבדיקה אינה מאמתת את המשמעות או את ההתאמה של המאפיינים.",
+        fix: "ודאו שמאפייני ARIA מכילים ערכים משמעותיים ושכל מזהה שמופיע ב-aria-labelledby מתייחס לאלמנט קיים עם טקסט מתאים. השתמשו ב-ARIA רק כאשר הוא נחוץ."
     },
 
     skipLink: {
-        check: (doc) => {
-            const links = [...doc.querySelectorAll("a[href^='#']")];
-
-            return links.some(link => {
-
-                const text = (link.textContent || "").trim().toLowerCase();
-                const href = link.getAttribute("href");
-
-                const looksLikeSkipLink =
-                    text.includes("דלג") ||
-                    text.includes("דילוג") ||
-                    text.includes("skip");
-
-                if (!looksLikeSkipLink || !href || href === "#") {
-                    return false;
-                }
-
-                const targetId = href.substring(1);
-
-                try {
-                    return !!doc.getElementById(decodeURIComponent(targetId));
-                } catch {
-                    return !!doc.getElementById(targetId);
-                }
-            });
-        },
+        check: (doc) => [...doc.querySelectorAll("a[href^='#']")].some(link => {
+            const text = (link.textContent || "").trim().toLowerCase();
+            const href = link.getAttribute("href");
+            const looksLikeSkipLink = text.includes("דלג") || text.includes("דילוג") || text.includes("skip");
+            if (!looksLikeSkipLink || !href || href === "#") return false;
+            const targetId = href.substring(1);
+            try {
+                return !!doc.getElementById(decodeURIComponent(targetId));
+            } catch {
+                return !!doc.getElementById(targetId);
+            }
+        }),
         message: "קישור דילוג לתוכן",
-        success: "נמצא קישור דילוג שמפנה ליעד קיים בעמוד.",
-        fix: "הוסיפו בתחילת העמוד קישור שמאפשר למשתמשי מקלדת לדלג ישירות לתוכן המרכזי."
+        success: "נמצא קישור שנראה כמו קישור דילוג ומפנה למזהה קיים. הבדיקה אינה בודקת את נראות הקישור או את העברת המיקוד בפועל.",
+        fix: "בדקו אם כדאי להוסיף בתחילת העמוד קישור שמאפשר למשתמשי מקלדת לדלג לתוכן המרכזי. אם קיים קישור כזה, ודאו שהוא נגיש בפוקוס ומעביר את המשתמש ליעד הנכון."
     },
 
     tableHeaders: {
-        check: (doc) => {
-            const tables = [...doc.querySelectorAll("table")];
-
-            return tables.every(table => {
-
-                const isLayoutTable =
-                    table.getAttribute("role") === "presentation" ||
-                    table.getAttribute("role") === "none";
-
-                if (isLayoutTable) return true;
-
-                const hasHeaders = !!table.querySelector(
-                    "th, [role='columnheader'], [role='rowheader']"
-                );
-
-                return hasHeaders;
-            });
-        },
-        message: "כותרות בטבלאות",
-        success: "לא נמצאו טבלאות ללא כותרות מזוהות.",
-        fix: "בטבלאות נתונים, הגדירו כותרות באמצעות th וקשרו אותן לתאים המתאימים. טבלאות פריסה אינן מחויבות בכותרות."
+        check: (doc) => [...doc.querySelectorAll("table")].every(table => {
+            const role = table.getAttribute("role");
+            if (role === "presentation" || role === "none") return true;
+            return !!table.querySelector("th, [role='columnheader'], [role='rowheader']");
+        }),
+        message: "כותרות בטבלאות נתונים",
+        success: "לא זוהו טבלאות נתונים ללא אף כותרת מזוהה. הבדיקה אינה בודקת אם הכותרות משויכות לתאים הנכונים.",
+        fix: "בטבלאות נתונים, הגדירו כותרות באמצעות th ושייכו אותן לתאים המתאימים. בדקו את המבנה והקשרים בין הכותרות לנתונים. טבלאות פריסה אינן זקוקות לכותרות נתונים."
     }
 
 };
@@ -1206,7 +1254,7 @@ function runAccessibilityCheck(doc, pageUrl) {
     const summary = document.createElement("p");
     summary.className = "report-summary";
     summary.textContent =
-        "הבדיקה הסתיימה. לפניכם פירוט הממצאים והמלצות לתיקון.";
+        "הבדיקה הסתיימה. לפניכם ממצאים ראשוניים והמלצות להמשך בדיקה ושיפור הנגישות.";
 
     report.appendChild(summary);
 
@@ -1230,8 +1278,8 @@ function runAccessibilityCheck(doc, pageUrl) {
             (result.passed ? "success" : "error");
 
         status.textContent = result.passed
-            ? "תקין"
-            : "דורש טיפול";
+            ? "לא זוהתה בעיה בבדיקה האוטומטית"
+            : "נמצאה נקודה לבדיקה";
 
         heading.append(title, status);
 
@@ -1240,7 +1288,7 @@ function runAccessibilityCheck(doc, pageUrl) {
 
         description.textContent = result.passed
             ? result.success
-            : "נמצאה בעיה שדורשת בדיקה או תיקון.";
+            : "הבדיקה זיהתה ממצא שכדאי לבדוק. אין בכך בהכרח הוכחה להפרת דרישות הנגישות.";
 
         const fixSection = document.createElement("div");
         fixSection.className = "fix-section";
@@ -1253,7 +1301,7 @@ function runAccessibilityCheck(doc, pageUrl) {
         fixText.className = "fix-text";
 
         fixText.textContent = result.passed
-            ? "לא נדרש תיקון. " + result.success
+            ? "לא זוהה צורך בתיקון בבדיקה זו. " + result.success
             : result.fix;
 
         fixSection.append(fixTitle, fixText);
@@ -1285,8 +1333,10 @@ async function generatePDF() {
     printScore.innerHTML = `
         <h2>דוח בדיקת נגישות</h2>
         <p style="margin-bottom:20px;">
-            הדוח מציג ממצאים ראשוניים והמלצות לשיפור נגישות האתר.
-            הוא אינו מהווה אישור לעמידה בדרישות הנגישות.
+            הדוח מציג ממצאים ראשוניים מתוך בדיקה אוטומטית של קוד ה-HTML שהתקבל מהשרת.
+            הבדיקה מכסה מספר מאפיינים בלבד ואינה בודקת את כל דרישות הנגישות.
+            תוצאה חיובית אינה מעידה על עמידה מלאה בתקן או בדרישות החוק.
+            מומלץ להשלים את הבדיקה בבחינה ידנית ובאמצעי בדיקה נוספים.
         </p>
     `;
 
@@ -1330,7 +1380,9 @@ async function generatePDF() {
         const heading = document.createElement("h3");
 
         heading.textContent = title +
-            (isPassed ? " - תקין" : " - דורש טיפול");
+            (isPassed
+                ? " - לא זוהתה בעיה בבדיקה האוטומטית"
+                : " - נמצאה נקודה לבדיקה");
 
         heading.style.marginBottom = "8px";
         heading.style.fontSize = "16px";
