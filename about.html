@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>אודות רותם קנון - מקדם SEO & GEO | Tools by Rotem</title>
+  <meta name="description" content="שלום! אני רותם קנון, מקדם SEO & GEO ומפתח ספריית הכלים. קראו על הניסיון המקצועי, פיתוח הכלים והגישה לעולם החיפוש והדיגיטל.">
+  <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/about">
+  <meta property="og:title" content="אודות רותם קנון | Tools by Rotem">
+  <meta property="og:description" content="שלום! אני רותם קנון, מקדם SEO & GEO ומפתח ספריית הכלים. קראו על הניסיון המקצועי, פיתוח הכלים והגישה לעולם החיפוש והדיגיטל.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://tools-by-rotem.github.io/webtools/about">
+  <meta property="og:image" content="https://tools-by-rotem.github.io/webtools/images/rotem-kanon.webp">
+
+  <link rel="icon" href="https://tools-by-rotem.github.io/webtools/site-favicon.ico">
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --hover: #4f46e5;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #f5f5f5, #e0e7ff);
+    }
+
+    .main-header {
+      background: #2d3436;
+      padding: 14px 20px;
+      text-align: center;
+    }
+
+    .logo img {
+      height: 54px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 28px 16px 10px;
+    }
+
+    .about-container {
+      max-width: 850px;
+      margin: 0 auto 30px;
+    }
+
+    .about-card {
+      background: #fff;
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 8px 16px #0000000d;
+      line-height: 1.8;
+    }
+
+    .about-card h1 {
+      color: #111827;
+      font-size: 27px;
+      margin: 0 0 14px;
+    }
+
+    .about-card h2 {
+      color: #111827;
+      font-size: 20px;
+      margin: 30px 0 10px;
+    }
+
+    .about-card p {
+      margin: 8px 0 14px;
+      color: #374151;
+      font-size: 15px;
+    }
+
+    .profile-section {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding: 25px;
+      margin-bottom: 24px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 16px #0000000d;
+    }
+
+    .profile-image {
+      width: 125px;
+      height: 125px;
+      flex-shrink: 0;
+    }
+
+    .profile-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .profile-info h1 {
+      font-size: 25px;
+      color: #111827;
+      margin: 0 0 4px;
+    }
+
+    .profile-role {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .experience-badge {
+      display: inline-block;
+      padding: 5px 11px;
+      background: #eef2ff;
+      color: #4338ca;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .profile-info p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #4b5563;
+    }
+
+    .experience-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .experience-item {
+      padding: 17px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .experience-item strong {
+      display: block;
+      font-size: 15px;
+      color: #111827;
+      margin-bottom: 5px;
+    }
+
+    .experience-item span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .principle-list {
+      padding-right: 22px;
+      margin: 12px 0 18px;
+    }
+
+    .principle-list li {
+      margin: 9px 0;
+      padding-right: 3px;
+      color: #374151;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .contact-section {
+      margin-top: 30px;
+      padding: 22px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .contact-section h2 {
+      margin-top: 0;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .social-links a {
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+
+    .main-footer {
+      background: #2d3436;
+      color: #fff;
+      padding: 35px 18px 15px;
+      margin-top: 20px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 25px;
+    }
+
+    .footer-section p {
+      font-weight: bold;
+      margin: 0 0 12px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-section li {
+      margin: 7px 0;
+    }
+
+    .footer-section a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer-section a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-icons img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 25px auto 0;
+      padding-top: 15px;
+      border-top: 1px solid #555;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* Mobile */
+
+    @media (max-width: 600px) {
+      .main-content {
+        padding: 18px 10px 5px;
+      }
+
+      .about-card {
+        padding: 22px 17px;
+      }
+
+      .about-card h1 {
+        font-size: 23px;
+      }
+
+      .about-card h2 {
+        font-size: 19px;
+      }
+
+      .profile-section {
+        padding: 18px;
+        gap: 14px;
+        align-items: flex-start;
+      }
+
+      .profile-image {
+        width: 80px;
+        height: 80px;
+      }
+
+      .profile-info h1 {
+        font-size: 20px;
+      }
+
+      .profile-info p {
+        font-size: 13px;
+      }
+
+      .experience-list {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .social-icons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+
+  <header class="main-header">
+    <a href="https://tools-by-rotem.github.io/webtools/" class="logo">
+      <img
+        src="https://tools-by-rotem.github.io/webtools/site-logo.webp"
+        alt="Tools by Rotem"
+      >
+    </a>
+  </header>
+
+  <!-- Main content -->
+
+  <main class="main-content">
+    <div class="about-container">
+
+      <!-- Author profile -->
+
+      <section class="profile-section" aria-labelledby="author-name">
+
+        <div class="profile-image">
+          <img
+            src="https://tools-by-rotem.github.io/webtools/images/rotem-kanon.webp"
+            alt="רותם קנון, מקדם SEO & GEO"
+            width="125"
+            height="125"
+            fetchpriority="high"
+          >
+        </div>
+
+        <div class="profile-info">
+
+          <div class="profile-label">נעים להכיר, אני</div>
+
+          <h1 id="author-name">רותם קנון</h1>
+
+          <div class="profile-role">מקדם SEO & GEO</div>
+
+          <div class="experience-badge">
+            <span id="experience-years">4</span> שנות ניסיון
+          </div>
+
+          <p>
+            עוסק בקידום אתרים אורגני ובניהול פרויקטים בתחום
+            הדיגיטל. מפתח את ספריית הכלים במטרה להנגיש
+            פתרונות דיגיטליים פשוטים, שימושיים וחינמיים.
+          </p>
+
+        </div>
+      </section>
+
+      <article class="about-card">
+
+        <h1>אודות ספריית הכלים של רותם</h1>
+
+        <p>
+          ספריית הכלים של רותם היא פרויקט עצמאי שנולד מתוך
+          העבודה היומיומית שלי בתחום קידום האתרים והשיווק
+          הדיגיטלי. מטרת הפרויקט היא להפוך משימות דיגיטליות
+          חוזרות לפשוטות, מהירות ונגישות יותר, באמצעות
+          כלים שאפשר להשתמש בהם ישירות בדפדפן וללא תשלום.
+        </p>
+
+        <h2>הניסיון המקצועי שלי</h2>
+
+        <p>
+          אני עוסק בקידום אתרים אורגני ובניהול פרויקטים
+          בתחום הדיגיטל, עם <span id="experience-years-text">4</span>
+          שנות ניסיון בעבודה עם אתרים ולקוחות.
+          במסגרת עבודתי אני מתמקד בתכנון אסטרטגיות קידום,
+          מחקר מילות מפתח, ניתוח נתונים ודוחות, זיהוי בעיות
+          טכניות ושיפור ביצועי אתרים במנועי החיפוש.
+        </p>
+
+        <p>
+          בשנים האחרונות עולם החיפוש משתנה במהירות.
+          לצד מנועי החיפוש המסורתיים, מתפתחים מנועי תשובות
+          וכלים מבוססי בינה מלאכותית שמשנים את הדרך שבה
+          משתמשים מחפשים מידע וצורכים אותו.
+          תחום ה-GEO (Generative Engine Optimization)
+          עוסק בהתאמת תוכן ונוכחות דיגיטלית למציאות החיפוש
+          המתפתחת, והוא חלק מתחומי העניין והעיסוק המקצועי שלי.
+        </p>
+
+        <div class="experience-list">
+
+          <div class="experience-item">
+            <strong>אסטרטגיית SEO</strong>
+            <span>
+              מחקר מילות מפתח, תכנון תהליכי קידום
+              והתאמת תוכן לכוונת החיפוש.
+            </span>
+          </div>
+
+          <div class="experience-item">
+            <strong>ניתוח נתונים</strong>
+            <span>
+              עבודה עם נתוני ביצועים, דוחות,
+              זיהוי מגמות והפקת תובנות.
+            </span>
+          </div>
+
+          <div class="experience-item">
+            <strong>SEO טכני</strong>
+            <span>
+              איתור בעיות טכניות, בדיקות אתרים
+              ושיפור תשתיות לקידום אורגני.
+            </span>
+          </div>
+
+          <div class="experience-item">
+            <strong>SEO & GEO</strong>
+            <span>
+              מעקב אחר התפתחות עולם החיפוש
+              והתאמת אסטרטגיות למציאות המשתנה.
+            </span>
+          </div>
+
+        </div>
+
+        <h2>למה הקמתי את ספריית הכלים?</h2>
+
+        <p>
+          במהלך העבודה המקצועית נתקלתי לא פעם במשימות
+          שחוזרות על עצמן ודורשות שימוש במספר מערכות,
+          ביצוע חישובים ידניים או רכישת תוכנות ייעודיות.
+          בחלק גדול מהמקרים אפשר לפתור את אותן משימות
+          באמצעות כלי קטן וממוקד.
+        </p>
+
+        <p>
+          החלטתי להתחיל לפתח פתרונות כאלה בעצמי.
+          הספרייה נועדה לספק מענה לאנשי SEO, אנשי שיווק,
+          בעלי אתרים, מפתחים ומשתמשים פרטיים שרוצים לבצע
+          פעולות דיגיטליות בצורה פשוטה ויעילה יותר.
+        </p>
+
+        <p>
+          אני מאמין שלא כל פעולה צריכה לדרוש רכישת תוכנה,
+          פתיחת חשבון בשירות חיצוני או ידע טכני מתקדם.
+          לפעמים כל מה שצריך הוא כלי אחד שעושה את העבודה.
+        </p>
+
+        <h2>איך הכלים באתר עובדים?</h2>
+
+        <p>
+          רוב הכלים בספרייה פועלים ישירות בדפדפן באמצעות
+          HTML, CSS ו-JavaScript, ללא צורך בהתקנת תוכנה
+          או ביצירת חשבון משתמש.
+        </p>
+
+        <p>
+          האתר מבוסס על טכנולוגיות צד לקוח, ללא שרת ייעודי
+          או מסד נתונים לאחסון מידע אישי של המשתמשים.
+          המשמעות היא שחלק גדול מהפעולות מתבצע ישירות
+          במכשיר של המשתמש.
+        </p>
+
+        <p>
+          עם זאת, חלק מהכלים נעזרים בממשקי API ובשירותים
+          חיצוניים כדי לקבל נתונים או לבצע פעולות מסוימות.
+          במקרים כאלה, אופן הפעולה וזמינות התוצאות עשויים
+          להיות תלויים בשירות החיצוני ובמגבלות שלו.
+        </p>
+
+        <h2>מקצועיות, שקיפות ואמינות</h2>
+
+        <p>
+          אני מאמין שכלי מקצועי צריך לא רק להציג תוצאה,
+          אלא גם להסביר למשתמש מה עומד מאחוריה.
+          לכן חשוב לי להציג את אופן הפעולה של הכלים,
+          את מקורות הנתונים ואת המגבלות שלהם ככל שניתן.
+        </p>
+
+        <p>
+          חשוב לזכור שלא כל תוצאה שמציג כלי אוטומטי
+          היא נתון רשמי או מדויק לחלוטין.
+          חלק מהכלים מבוססים על נתונים ממקורות חיצוניים,
+          חלקם מבצעים חישובים וחלקם מציגים הערכות
+          המבוססות על הנחות מוגדרות.
+        </p>
+
+        <p>
+          לדוגמה, כלי להערכת תנועה אורגנית אינו יכול
+          להבטיח כמה כניסות יקבל אתר בעקבות שיפור במיקום.
+          התוצאה תלויה בין היתר בנפח החיפוש, בכוונת המשתמש,
+          בתחרות, במודעות וברכיבים נוספים בדף התוצאות.
+        </p>
+
+        <p>
+          כאשר מדובר בבדיקות SEO, חשוב להצליב את התוצאות
+          עם נתונים ממקורות רשמיים כמו Google Search Console
+          ולבחון כל מקרה בהתאם לנסיבות שלו.
+        </p>
+
+        <p>
+          המטרה שלי היא לספק כלים שימושיים ושקופים,
+          ולא להציג הערכות או סימולציות כעובדות מוחלטות.
+        </p>
+
+        <h2>פרויקט עצמאי שמתפתח כל הזמן</h2>
+
+        <p>
+          ספריית הכלים היא פרויקט אישי שאני מפתח ומתחזק.
+          הכלים מתעדכנים בהתאם לצרכים שעולים מהעבודה המקצועית,
+          לתקלות שמתגלות, להצעות של משתמשים ולרעיונות חדשים.
+        </p>
+
+        <p>
+          אני ממשיך ללמוד, להתנסות בטכנולוגיות חדשות
+          ולחפש דרכים להפוך משימות דיגיטליות מורכבות
+          לפתרונות פשוטים שכל אחד יכול להשתמש בהם.
+        </p>
+
+        <div class="contact-section">
+
+          <h2>יש לכם רעיון או הצעה לשיפור?</h2>
+
+          <p>
+            מצאתם תקלה באחד הכלים? יש לכם רעיון לכלי חדש?
+            נתקלתם במשימה שחוזרת על עצמה והייתם רוצים
+            להפוך אותה לפשוטה יותר?
+          </p>
+
+          <p>
+            אשמח לשמוע מכם ולבחון רעיונות לשיפור הספרייה.
+            אפשר למצוא אותי גם ברשתות החברתיות.
+          </p>
+
+          <div class="social-links">
+
+            <a href="https://www.linkedin.com/in/rotem-kanon/"
+               target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+
+            <a href="https://github.com/tools-by-rotem"
+               target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+
+            <a href="https://www.tiktok.com/@rotemkanon"
+               target="_blank" rel="noopener noreferrer">
+              TikTok
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+
+    <div class="footer-container">
+
+      <div class="footer-section">
+        <p>רשתות חברתיות</p>
+
+        <div class="social-icons">
+
+          <a href="https://www.linkedin.com/in/rotem-kanon/"
+             target="_blank" rel="noopener noreferrer">
+            <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png"
+                 alt="LinkedIn">
+          </a>
+
+          <a href="https://github.com/tools-by-rotem"
+             target="_blank" rel="noopener noreferrer">
+            <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png"
+                 alt="GitHub">
+          </a>
+
+          <a href="https://www.tiktok.com/@rotemkanon"
+             target="_blank" rel="noopener noreferrer">
+            <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png"
+                 alt="TikTok">
+          </a>
+
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <p>ניווט באתר</p>
+        <ul>
+          <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/about">אודות</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <p>כמויות חיפושים</p>
+        <ul>
+          <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <p>תצוגה מקדימה</p>
+        <ul>
+          <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <p>אופטימיזציה</p>
+        <ul>
+          <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
+          <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ תמונה</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="current-year"></span> כל הזכויות שמורות לרותם קנון
+    </div>
+
+  </footer>
+
+  <!-- Dynamic experience and copyright year -->
+
+  <script>
+    (function () {
+
+      // שנת תחילת הניסיון המקצועי
+      const experienceStartYear = 2022;
+
+      // חודש יוני הוא 5 ב-JavaScript
+      const experienceStartMonth = 5;
+
+      // יום תחילת הניסיון
+      const experienceStartDay = 1;
+
+      function updateExperience() {
+        const today = new Date();
+
+        let years =
+          today.getFullYear() - experienceStartYear;
+
+        const anniversary = new Date(
+          today.getFullYear(),
+          experienceStartMonth,
+          experienceStartDay
+        );
+
+        // לפני יום השנה, מפחיתים שנה אחת
+        if (today < anniversary) {
+          years--;
+        }
+
+        const badge = document.getElementById('experience-years');
+        const paragraph = document.getElementById('experience-years-text');
+
+        if (badge) {
+          badge.textContent = years;
+        }
+
+        if (paragraph) {
+          paragraph.textContent = years;
+        }
+      }
+
+      function updateCopyrightYear() {
+        const yearElement = document.getElementById('current-year');
+
+        if (yearElement) {
+          yearElement.textContent = new Date().getFullYear();
+        }
+      }
+
+      updateExperience();
+      updateCopyrightYear();
+
+    })();
+  </script>
+
+</body>
+</html>
